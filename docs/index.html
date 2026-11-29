@@ -168,7 +168,7 @@
         '<td><div class="b">' + icon + "<span>" + esc(r.display) + "</span></div></td>" +
         "<td>" + r.wins + "</td><td>" + r.losses + "</td><td" + drawNote + ">" + r.games + "</td>" +
         '<td class="pct' + cls + '">' + fmtPct(p) + "</td>" +
-        "<td" + (r.kdGames ? ' title="' + r.kills + " kills / " + r.deaths + " deaths in " + r.kdGames + ' tracked games"' : "") + ">" +
+        "<td" + (r.kdGames ? ' title="' + r.kills + " kills / " + r.deaths + " deaths in " + r.kdGames + ' games"' : "") + ">" +
         (kd(r) === null ? "–" : kd(r).toFixed(2)) + "</td>" +
         "<td>" + (r.starPlayers || 0) + "</td></tr>";
     }).join("");
@@ -205,7 +205,7 @@
       if (t.draws) foot.push("Draws count as games but not toward win %.");
       foot.push("Faded: " + FEW + " or fewer games.");
       if (s.startingGames && !s.startingStarPlayers) foot.push("Star Player counts tracked games only.");
-      if (s.startingGames) foot.push("K/D counts tracked games only.");
+      if (s.startingGames && !s.startingKDGames) foot.push("K/D counts tracked games only.");
       if (s.startingGames) foot.push("Includes " + s.startingGames + " games from before " + new Date(s.cutoff).toLocaleDateString() + ".");
       if (s.possibleGaps) foot.push(s.possibleGaps + " possible gap" + (s.possibleGaps > 1 ? "s" : "") + " in tracking.");
       document.getElementById("foot").textContent = foot.join(" ");

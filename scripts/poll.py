@@ -334,6 +334,29 @@ def build_stats(config, battles, brawler_list, tag):
         starting_row(raw_name, "startingStarPlayers")["starPlayers"] += n_stars
         starting_stars += n_stars
 
+    # Starting kills/deaths cover the same pre-cutoff games as startingTotals,
+    # so those games count toward kdGames for that brawler.
+    starting_games_by_name = {}
+    for raw_name, rec in (config.get("startingTotals") or {}).items():
+        try:
+            starting_games_by_name[norm_name(raw_name)] = sum(parse_record(rec))
+        except ValueError:
+            pass
+    starting_kd_games = 0
+    for raw_name, rec in (config.get("startingKD") or {}).items():
+        parts = [int(x) for x in re.findall(r"\d+", str(rec))]
+        if len(parts) != 2:
+            log("warning", "startingKD[%r]: expected \"kills/deaths\", got %r; ignored" % (raw_name, rec))
+            continue
+        row = starting_row(raw_name, "startingKD")
+        n_games = starting_games_by_name.get(norm_name(raw_name), 0)
+        if not n_games:
+            log("warning", "startingKD[%r]: no matching startingTotals entry" % raw_name)
+        row["kills"] += parts[0]
+        row["deaths"] += parts[1]
+        row["kdGames"] += n_games
+        starting_kd_games += n_games
+
     brawlers = sorted(rows.values(), key=lambda r: (-r["games"], r["name"]))
     totals = {k: sum(r[k] for r in brawlers) for k in ("wins", "losses", "draws", "games", "starPlayers")}
     return {
@@ -342,6 +365,7 @@ def build_stats(config, battles, brawler_list, tag):
         "trackedGames": tracked,
         "startingGames": starting,
         "startingStarPlayers": starting_stars,
+        "startingKDGames": starting_kd_games,
         "newestBattle": iso(newest) if newest else None,
         "totals": totals,
         "brawlers": brawlers,
