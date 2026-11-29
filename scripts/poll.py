@@ -346,7 +346,7 @@ def build_stats(config, battles, brawler_list, tag):
     def row_for(bid, name):
         key = str(bid) if bid else "name:" + norm_name(name)
         if key not in rows:
-            rows[key] = {"id": bid, "name": name, "wins": 0, "losses": 0, "draws": 0, "games": 0, "starPlayers": 0,
+            rows[key] = {"id": bid, "name": name, "wins": 0, "losses": 0, "draws": 0, "games": 0, "starPlayers": 0, "starGames": 0,
                          "kills": 0, "deaths": 0, "kdGames": 0}
             name_index[norm_name(name)] = key
         return rows[key]
@@ -373,9 +373,12 @@ def build_stats(config, battles, brawler_list, tag):
         row[{"victory": "wins", "defeat": "losses", "draw": "draws"}[result]] += 1
         row["games"] += 1
         # Star Player is only set on the deciding game of a set; null otherwise.
+        # starGames = games that awarded a Star Player to anyone: the denominator for Star %.
         star = (b.get("battle") or {}).get("starPlayer") or {}
-        if star.get("tag") and norm_tag(star["tag"]) == tag:
-            row["starPlayers"] += 1
+        if star.get("tag"):
+            row["starGames"] += 1
+            if norm_tag(star["tag"]) == tag:
+                row["starPlayers"] += 1
         st = me.get("stats") or {}
         if isinstance(st.get("kills"), int) and isinstance(st.get("deaths"), int):
             row["kills"] += st["kills"]
@@ -441,6 +444,11 @@ def build_stats(config, battles, brawler_list, tag):
         row["losses"] += l
         row["draws"] += d
         row["games"] += w + l + d
+        # Pre-tracking games have no per-game Star Player data. When Star Player counts are
+        # given for them, every one of those games is treated as having awarded one
+        # (they were mostly pre-Mythic, where each game awards a Star Player).
+        if config.get("startingStarPlayers"):
+            row["starGames"] += w + l + d
         starting += w + l + d
 
     starting_stars = 0
@@ -485,7 +493,7 @@ def build_stats(config, battles, brawler_list, tag):
         map_rows.append(mp)
 
     brawlers = sorted(rows.values(), key=lambda r: (-r["games"], r["name"]))
-    totals = {k: sum(r[k] for r in brawlers) for k in ("wins", "losses", "draws", "games", "starPlayers")}
+    totals = {k: sum(r[k] for r in brawlers) for k in ("wins", "losses", "draws", "games", "starPlayers", "starGames")}
     return {
         "player": tag,
         "cutoff": config.get("cutoff"),
