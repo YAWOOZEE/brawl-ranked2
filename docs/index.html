@@ -72,6 +72,17 @@
   .pct.bad { color: var(--bad); }
   .sm { display: none; }
   .foot { font-size: 12px; color: var(--muted); margin: 12px 2px 0; }
+  .tabs {
+    display: inline-flex; gap: 2px; padding: 3px; margin-bottom: 12px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  }
+  .tabs button {
+    font: inherit; font-size: 13px; font-weight: 600; color: var(--muted);
+    background: none; border: 0; border-radius: 7px; padding: 6px 14px; cursor: pointer;
+  }
+  .tabs button:hover { color: var(--text); }
+  .tabs button[aria-selected="true"] { background: var(--hover); color: var(--text); }
+  .empty { padding: 16px 10px; color: var(--muted); font-size: 13px; text-align: left; }
   @media (max-width: 420px) {
     table { font-size: 14px; }
     th, td { padding: 8px 4px; }
@@ -100,8 +111,14 @@
     <div class="meta" id="meta">Loading…</div>
   </header>
 
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="brawlers" aria-selected="true">Brawlers</button>
+    <button type="button" role="tab" data-tab="matchups" aria-selected="false">Matchups</button>
+  </div>
+
+  <section id="tab-brawlers" role="tabpanel">
   <div class="wrap">
-    <table>
+    <table id="t-brawlers">
       <thead>
         <tr>
           <th data-k="name">Brawler</th>
@@ -113,18 +130,35 @@
           <th data-k="star" title="Star Player rate: Star Players ÷ games played"><span class="lg">Star %</span><span class="sm">★%</span></th>
         </tr>
       </thead>
-      <tbody id="rows"></tbody>
+      <tbody></tbody>
     </table>
   </div>
   <p class="foot" id="foot"></p>
+  </section>
+
+  <section id="tab-matchups" role="tabpanel" hidden>
+  <div class="wrap">
+    <table id="t-matchups">
+      <thead>
+        <tr>
+          <th data-k="name">Enemy brawler</th>
+          <th data-k="games">Games</th>
+          <th data-k="wins">W</th>
+          <th data-k="losses">L</th>
+          <th data-k="pct">Win %</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="foot" id="foot-m"></p>
+  </section>
 </main>
 
 <script>
 (function () {
   var FEW = 5;
   var STALE_HOURS = 6;
-  var rows = [];
-  var sort = { k: "games", dir: -1 };
 
   function pct(r) {
     var d = r.wins + r.losses;
@@ -149,9 +183,40 @@
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   }
 
-  function render() {
-    var k = sort.k, dir = sort.dir;
-    rows.sort(function (a, b) {
+  function brawlerCell(r) {
+    var icon = r.id
+      ? '<img src="https://cdn.brawlify.com/brawlers/borderless/' + r.id + '.png" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=ph>' + esc(r.display[0]) + '</span>\'">'
+      : '<span class="ph">' + esc(r.display[0]) + "</span>";
+    return '<td><div class="b">' + icon + "<span>" + esc(r.display) + "</span></div></td>";
+  }
+  function pctCell(r) {
+    var p = pct(r);
+    var cls = p === null ? "" : p >= 0.55 ? " good" : p < 0.45 ? " bad" : "";
+    return '<td class="pct' + cls + '">' + fmtPct(p) + "</td>";
+  }
+  function gamesCell(r) {
+    var drawNote = r.draws ? ' title="' + r.draws + (r.draws === 1 ? " draw" : " draws") + '"' : "";
+    return "<td" + drawNote + ">" + r.games + "</td>";
+  }
+
+  // A sortable table: same sort rules, dimming and header arrows for every table.
+  function Table(id, rowHtml) {
+    var self = this;
+    this.el = document.getElementById(id);
+    this.rows = [];
+    this.sort = { k: "games", dir: -1 };
+    this.rowHtml = rowHtml;
+    this.el.querySelectorAll("thead th").forEach(function (th) {
+      th.addEventListener("click", function () {
+        var k = th.dataset.k, s = self.sort;
+        self.sort = s.k === k ? { k: k, dir: -s.dir } : { k: k, dir: k === "name" ? 1 : -1 };
+        self.render();
+      });
+    });
+  }
+  Table.prototype.render = function () {
+    var k = this.sort.k, dir = this.sort.dir, self = this;
+    this.rows.sort(function (a, b) {
       var x = val(a, k), y = val(b, k);
       if (k === "name") return dir * a.display.localeCompare(b.display);
       if (x === null && y !== null) return 1;
@@ -159,34 +224,46 @@
       if (x !== y) return dir * (x - y);
       return (b.games - a.games) || a.display.localeCompare(b.display);
     });
-    document.querySelectorAll("thead th").forEach(function (th) {
+    this.el.querySelectorAll("thead th").forEach(function (th) {
       if (th.dataset.k === k) th.setAttribute("aria-sort", dir < 0 ? "descending" : "ascending");
       else th.removeAttribute("aria-sort");
     });
-    document.getElementById("rows").innerHTML = rows.map(function (r) {
-      var p = pct(r);
-      var cls = p === null ? "" : p >= 0.55 ? " good" : p < 0.45 ? " bad" : "";
-      var icon = r.id
-        ? '<img src="https://cdn.brawlify.com/brawlers/borderless/' + r.id + '.png" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=ph>' + esc(r.display[0]) + '</span>\'">'
-        : '<span class="ph">' + esc(r.display[0]) + "</span>";
-      var drawNote = r.draws ? ' title="' + r.draws + (r.draws === 1 ? " draw" : " draws") + '"' : "";
-      return '<tr class="' + (r.games <= FEW ? "few" : "") + '">' +
-        '<td><div class="b">' + icon + "<span>" + esc(r.display) + "</span></div></td>" +
-        "<td>" + r.wins + "</td><td>" + r.losses + "</td><td" + drawNote + ">" + r.games + "</td>" +
-        '<td class="pct' + cls + '">' + fmtPct(p) + "</td>" +
-        "<td" + (r.kdGames ? ' title="' + r.kills + " kills / " + r.deaths + " deaths in " + r.kdGames + ' games"' : "") + ">" +
-        (kd(r) === null ? "–" : kd(r).toFixed(2)) + "</td>" +
-        '<td title="' + (r.starPlayers || 0) + " Star Player in " + r.games + ' games">' + fmtPct(star(r)) + "</td></tr>";
-    }).join("");
-  }
+    var cols = this.el.querySelectorAll("thead th").length;
+    this.el.querySelector("tbody").innerHTML = this.rows.length
+      ? this.rows.map(function (r) {
+          return '<tr class="' + (r.games <= FEW ? "few" : "") + '">' + self.rowHtml(r) + "</tr>";
+        }).join("")
+      : '<tr><td class="empty" colspan="' + cols + '">No games yet.</td></tr>';
+  };
 
-  document.querySelectorAll("thead th").forEach(function (th) {
-    th.addEventListener("click", function () {
-      var k = th.dataset.k;
-      sort = sort.k === k ? { k: k, dir: -sort.dir } : { k: k, dir: k === "name" ? 1 : -1 };
-      render();
+  var brawlers = new Table("t-brawlers", function (r) {
+    return brawlerCell(r) +
+      "<td>" + r.wins + "</td><td>" + r.losses + "</td>" + gamesCell(r) +
+      pctCell(r) +
+      "<td" + (r.kdGames ? ' title="' + r.kills + " kills / " + r.deaths + " deaths in " + r.kdGames + ' games"' : "") + ">" +
+      (kd(r) === null ? "–" : kd(r).toFixed(2)) + "</td>" +
+      '<td title="' + (r.starPlayers || 0) + " Star Player in " + r.games + ' games">' + fmtPct(star(r)) + "</td>";
+  });
+  var matchups = new Table("t-matchups", function (r) {
+    return brawlerCell(r) + gamesCell(r) +
+      "<td>" + r.wins + "</td><td>" + r.losses + "</td>" + pctCell(r);
+  });
+
+  // Tabs; #matchups in the URL opens that tab directly.
+  function showTab(name) {
+    document.querySelectorAll(".tabs button").forEach(function (b) {
+      b.setAttribute("aria-selected", b.dataset.tab === name ? "true" : "false");
+    });
+    document.getElementById("tab-brawlers").hidden = name !== "brawlers";
+    document.getElementById("tab-matchups").hidden = name !== "matchups";
+  }
+  document.querySelectorAll(".tabs button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      showTab(b.dataset.tab);
+      try { history.replaceState(null, "", b.dataset.tab === "matchups" ? "#matchups" : location.pathname + location.search); } catch (e) {}
     });
   });
+  showTab(location.hash === "#matchups" ? "matchups" : "brawlers");
 
   fetch("stats.json?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
@@ -217,8 +294,17 @@
       if (s.possibleGaps) foot.push(s.possibleGaps + " possible gap" + (s.possibleGaps > 1 ? "s" : "") + " in tracking.");
       document.getElementById("foot").textContent = foot.join(" ");
 
-      rows = s.brawlers.map(function (r) { r.display = title(r.name); return r; });
-      render();
+      brawlers.rows = s.brawlers.map(function (r) { r.display = title(r.name); return r; });
+      brawlers.render();
+
+      var m = s.matchups || [];
+      var mFoot = ["Win % against each enemy brawler, from tracked games only (" + (s.trackedGames || 0) + " games)." +
+                   " Each enemy brawler counts once per game; teammates are never counted."];
+      if (m.some(function (r) { return r.draws; })) mFoot.push("Draws count as games but not toward win %.");
+      mFoot.push("Faded: " + FEW + " or fewer games.");
+      document.getElementById("foot-m").textContent = mFoot.join(" ");
+      matchups.rows = m.map(function (r) { r.display = title(r.name); return r; });
+      matchups.render();
     })
     .catch(function (e) {
       document.getElementById("meta").innerHTML = '<span class="warn">Could not load stats (' + esc(e.message) + ")</span>";

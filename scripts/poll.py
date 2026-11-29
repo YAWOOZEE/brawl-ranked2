@@ -202,6 +202,25 @@ def find_me(item, tag):
     return None
 
 
+def enemy_brawlers(item, tag):
+    """Brawlers on every team that does NOT contain my tag (each brawler once).
+    Returns [] when my team can't be identified, so nothing is miscounted."""
+    teams = (item.get("battle") or {}).get("teams") or []
+    if not any(norm_tag(p.get("tag", "")) == tag for t in teams for p in t):
+        return []
+    seen, out = set(), []
+    for team in teams:
+        if any(norm_tag(p.get("tag", "")) == tag for p in team):
+            continue  # my team: never counted
+        for p in team:
+            br = p.get("brawler") or {}
+            key = br.get("id") or br.get("name")
+            if key and key not in seen:
+                seen.add(key)
+                out.append(br)
+    return out
+
+
 def merge_ranked(items, tag, stored):
     """Add new ranked games. Returns the number added."""
     known = {battle_key(b) for b in stored}
@@ -263,6 +282,7 @@ def build_stats(config, battles, brawler_list, tag):
     id_by_name = {norm_name(b["name"]): b["id"] for b in brawler_list}
 
     tracked = 0
+    matchups = {}  # enemy brawler key -> {id, name, wins, losses, draws, games}; tracked games only
     newest = None
     for b in battles:
         bt = parse_battle_time(b["battleTime"])
@@ -287,6 +307,13 @@ def build_stats(config, battles, brawler_list, tag):
             row["kills"] += st["kills"]
             row["deaths"] += st["deaths"]
             row["kdGames"] += 1
+        outcome = {"victory": "wins", "defeat": "losses", "draw": "draws"}[result]
+        for eb in enemy_brawlers(b, tag):
+            mkey = str(eb.get("id") or "name:" + norm_name(eb.get("name", "?")))
+            m = matchups.setdefault(mkey, {"id": eb.get("id"), "name": eb.get("name", "?"),
+                                           "wins": 0, "losses": 0, "draws": 0, "games": 0})
+            m[outcome] += 1
+            m["games"] += 1
         tracked += 1
 
     def starting_row(raw_name, section):
@@ -369,6 +396,7 @@ def build_stats(config, battles, brawler_list, tag):
         "newestBattle": iso(newest) if newest else None,
         "totals": totals,
         "brawlers": brawlers,
+        "matchups": sorted(matchups.values(), key=lambda r: (-r["games"], r["name"])),
     }
 
 
