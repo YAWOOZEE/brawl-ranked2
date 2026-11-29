@@ -1,18 +1,27 @@
 {
  "player": "#QUJL8CLUC",
  "cutoff": "2026-11-28T23:49:27Z",
- "trackedGames": 25,
+ "trackedGames": 38,
  "startingGames": 40,
  "startingStarPlayers": 12,
- "newestBattle": "2026-11-29T01:12:54Z",
+ "newestBattle": "2026-11-29T04:39:52Z",
  "totals": {
-  "wins": 31,
-  "losses": 33,
+  "wins": 36,
+  "losses": 41,
   "draws": 1,
-  "games": 65,
-  "starPlayers": 17
+  "games": 78,
+  "starPlayers": 18
  },
  "brawlers": [
+  {
+   "id": 16000067,
+   "name": "WILLOW",
+   "wins": 5,
+   "losses": 6,
+   "draws": 0,
+   "games": 11,
+   "starPlayers": 0
+  },
   {
    "id": 16000050,
    "name": "GRIFF",
@@ -23,13 +32,31 @@
    "starPlayers": 2
   },
   {
-   "id": 16000067,
-   "name": "WILLOW",
-   "wins": 4,
-   "losses": 4,
+   "id": 16000023,
+   "name": "LEON",
+   "wins": 3,
+   "losses": 5,
    "draws": 0,
    "games": 8,
-   "starPlayers": 0
+   "starPlayers": 2
+  },
+  {
+   "id": 16000031,
+   "name": "MR. P",
+   "wins": 3,
+   "losses": 5,
+   "draws": 0,
+   "games": 8,
+   "starPlayers": 1
+  },
+  {
+   "id": 16000045,
+   "name": "STU",
+   "wins": 5,
+   "losses": 3,
+   "draws": 0,
+   "games": 8,
+   "starPlayers": 3
   },
   {
    "id": 16000064,
@@ -39,33 +66,6 @@
    "draws": 0,
    "games": 6,
    "starPlayers": 3
-  },
-  {
-   "id": 16000023,
-   "name": "LEON",
-   "wins": 3,
-   "losses": 3,
-   "draws": 0,
-   "games": 6,
-   "starPlayers": 2
-  },
-  {
-   "id": 16000031,
-   "name": "MR. P",
-   "wins": 3,
-   "losses": 3,
-   "draws": 0,
-   "games": 6,
-   "starPlayers": 1
-  },
-  {
-   "id": 16000045,
-   "name": "STU",
-   "wins": 3,
-   "losses": 3,
-   "draws": 0,
-   "games": 6,
-   "starPlayers": 2
   },
   {
    "id": 16000003,
@@ -122,10 +122,28 @@
    "starPlayers": 0
   },
   {
+   "id": 16000041,
+   "name": "LOU",
+   "wins": 0,
+   "losses": 2,
+   "draws": 0,
+   "games": 2,
+   "starPlayers": 0
+  },
+  {
    "id": 16000005,
    "name": "SPIKE",
    "wins": 1,
    "losses": 1,
+   "draws": 0,
+   "games": 2,
+   "starPlayers": 0
+  },
+  {
+   "id": 16000017,
+   "name": "TARA",
+   "wins": 2,
+   "losses": 0,
    "draws": 0,
    "games": 2,
    "starPlayers": 0
@@ -203,7 +221,7 @@
    "starPlayers": 1
   }
  ],
- "lastChecked": "2026-11-29T03:44:14Z",
+ "lastChecked": "2026-11-29T04:40:33Z",
  "lastError": null,
  "possibleGaps": 0
 }
