@@ -1,0 +1,449 @@
+{
+ "fetchedAt": "2026-11-29T03:29:22Z",
+ "items": [
+  {
+   "id": 16000000,
+   "name": "SHELLY"
+  },
+  {
+   "id": 16000001,
+   "name": "COLT"
+  },
+  {
+   "id": 16000002,
+   "name": "BULL"
+  },
+  {
+   "id": 16000003,
+   "name": "BROCK"
+  },
+  {
+   "id": 16000004,
+   "name": "RICO"
+  },
+  {
+   "id": 16000005,
+   "name": "SPIKE"
+  },
+  {
+   "id": 16000006,
+   "name": "BARLEY"
+  },
+  {
+   "id": 16000007,
+   "name": "JESSIE"
+  },
+  {
+   "id": 16000008,
+   "name": "NITA"
+  },
+  {
+   "id": 16000009,
+   "name": "DYNAMIKE"
+  },
+  {
+   "id": 16000010,
+   "name": "EL PRIMO"
+  },
+  {
+   "id": 16000011,
+   "name": "MORTIS"
+  },
+  {
+   "id": 16000012,
+   "name": "CROW"
+  },
+  {
+   "id": 16000013,
+   "name": "POCO"
+  },
+  {
+   "id": 16000014,
+   "name": "BO"
+  },
+  {
+   "id": 16000015,
+   "name": "PIPER"
+  },
+  {
+   "id": 16000016,
+   "name": "PAM"
+  },
+  {
+   "id": 16000017,
+   "name": "TARA"
+  },
+  {
+   "id": 16000018,
+   "name": "DARRYL"
+  },
+  {
+   "id": 16000019,
+   "name": "PENNY"
+  },
+  {
+   "id": 16000020,
+   "name": "FRANK"
+  },
+  {
+   "id": 16000021,
+   "name": "GENE"
+  },
+  {
+   "id": 16000022,
+   "name": "TICK"
+  },
+  {
+   "id": 16000023,
+   "name": "LEON"
+  },
+  {
+   "id": 16000024,
+   "name": "ROSA"
+  },
+  {
+   "id": 16000025,
+   "name": "CARL"
+  },
+  {
+   "id": 16000026,
+   "name": "BIBI"
+  },
+  {
+   "id": 16000027,
+   "name": "8-BIT"
+  },
+  {
+   "id": 16000028,
+   "name": "SANDY"
+  },
+  {
+   "id": 16000029,
+   "name": "BEA"
+  },
+  {
+   "id": 16000030,
+   "name": "EMZ"
+  },
+  {
+   "id": 16000031,
+   "name": "MR. P"
+  },
+  {
+   "id": 16000032,
+   "name": "MAX"
+  },
+  {
+   "id": 16000034,
+   "name": "JACKY"
+  },
+  {
+   "id": 16000035,
+   "name": "GALE"
+  },
+  {
+   "id": 16000036,
+   "name": "NANI"
+  },
+  {
+   "id": 16000037,
+   "name": "SPROUT"
+  },
+  {
+   "id": 16000038,
+   "name": "SURGE"
+  },
+  {
+   "id": 16000039,
+   "name": "COLETTE"
+  },
+  {
+   "id": 16000040,
+   "name": "AMBER"
+  },
+  {
+   "id": 16000041,
+   "name": "LOU"
+  },
+  {
+   "id": 16000042,
+   "name": "BYRON"
+  },
+  {
+   "id": 16000043,
+   "name": "EDGAR"
+  },
+  {
+   "id": 16000044,
+   "name": "RUFFS"
+  },
+  {
+   "id": 16000045,
+   "name": "STU"
+  },
+  {
+   "id": 16000046,
+   "name": "BELLE"
+  },
+  {
+   "id": 16000047,
+   "name": "SQUEAK"
+  },
+  {
+   "id": 16000048,
+   "name": "GROM"
+  },
+  {
+   "id": 16000049,
+   "name": "BUZZ"
+  },
+  {
+   "id": 16000050,
+   "name": "GRIFF"
+  },
+  {
+   "id": 16000051,
+   "name": "ASH"
+  },
+  {
+   "id": 16000052,
+   "name": "MEG"
+  },
+  {
+   "id": 16000053,
+   "name": "LOLA"
+  },
+  {
+   "id": 16000054,
+   "name": "FANG"
+  },
+  {
+   "id": 16000056,
+   "name": "EVE"
+  },
+  {
+   "id": 16000057,
+   "name": "JANET"
+  },
+  {
+   "id": 16000058,
+   "name": "BONNIE"
+  },
+  {
+   "id": 16000059,
+   "name": "OTIS"
+  },
+  {
+   "id": 16000060,
+   "name": "SAM"
+  },
+  {
+   "id": 16000061,
+   "name": "GUS"
+  },
+  {
+   "id": 16000062,
+   "name": "BUSTER"
+  },
+  {
+   "id": 16000063,
+   "name": "CHESTER"
+  },
+  {
+   "id": 16000064,
+   "name": "GRAY"
+  },
+  {
+   "id": 16000065,
+   "name": "MANDY"
+  },
+  {
+   "id": 16000066,
+   "name": "R-T"
+  },
+  {
+   "id": 16000067,
+   "name": "WILLOW"
+  },
+  {
+   "id": 16000068,
+   "name": "MAISIE"
+  },
+  {
+   "id": 16000069,
+   "name": "HANK"
+  },
+  {
+   "id": 16000070,
+   "name": "CORDELIUS"
+  },
+  {
+   "id": 16000071,
+   "name": "DOUG"
+  },
+  {
+   "id": 16000072,
+   "name": "PEARL"
+  },
+  {
+   "id": 16000073,
+   "name": "CHUCK"
+  },
+  {
+   "id": 16000074,
+   "name": "CHARLIE"
+  },
+  {
+   "id": 16000075,
+   "name": "MICO"
+  },
+  {
+   "id": 16000076,
+   "name": "KIT"
+  },
+  {
+   "id": 16000077,
+   "name": "LARRY & LAWRIE"
+  },
+  {
+   "id": 16000078,
+   "name": "MELODIE"
+  },
+  {
+   "id": 16000079,
+   "name": "ANGELO"
+  },
+  {
+   "id": 16000080,
+   "name": "DRACO"
+  },
+  {
+   "id": 16000081,
+   "name": "LILY"
+  },
+  {
+   "id": 16000082,
+   "name": "BERRY"
+  },
+  {
+   "id": 16000083,
+   "name": "CLANCY"
+  },
+  {
+   "id": 16000084,
+   "name": "MOE"
+  },
+  {
+   "id": 16000085,
+   "name": "KENJI"
+  },
+  {
+   "id": 16000086,
+   "name": "SHADE"
+  },
+  {
+   "id": 16000087,
+   "name": "JUJU"
+  },
+  {
+   "id": 16000089,
+   "name": "MEEPLE"
+  },
+  {
+   "id": 16000090,
+   "name": "OLLIE"
+  },
+  {
+   "id": 16000091,
+   "name": "LUMI"
+  },
+  {
+   "id": 16000092,
+   "name": "FINX"
+  },
+  {
+   "id": 16000093,
+   "name": "JAE-YONG"
+  },
+  {
+   "id": 16000094,
+   "name": "KAZE"
+  },
+  {
+   "id": 16000095,
+   "name": "ALLI"
+  },
+  {
+   "id": 16000096,
+   "name": "TRUNK"
+  },
+  {
+   "id": 16000097,
+   "name": "MINA"
+  },
+  {
+   "id": 16000098,
+   "name": "ZIGGY"
+  },
+  {
+   "id": 16000099,
+   "name": "PIERCE"
+  },
+  {
+   "id": 16000100,
+   "name": "GIGI"
+  },
+  {
+   "id": 16000101,
+   "name": "GLOWY"
+  },
+  {
+   "id": 16000102,
+   "name": "SIRIUS"
+  },
+  {
+   "id": 16000103,
+   "name": "NAJIA"
+  },
+  {
+   "id": 16000104,
+   "name": "DAMIAN"
+  },
+  {
+   "id": 16000105,
+   "name": "STARR NOVA"
+  },
+  {
+   "id": 16000106,
+   "name": "BOLT"
+  },
+  {
+   "id": 16000107,
+   "name": "NORI"
+  },
+  {
+   "id": 16000108,
+   "name": "WENDY"
+  },
+  {
+   "id": 16000109,
+   "name": "COSMO"
+  },
+  {
+   "id": 16000110,
+   "name": "VINCE"
+  },
+  {
+   "id": 16000111,
+   "name": "THUNDER FROGS"
+  },
+  {
+   "id": 16000112,
+   "name": "REY"
+  },
+  {
+   "id": 16000113,
+   "name": "RUBY"
+  }
+ ]
+}
