@@ -1,18 +1,20 @@
 # Ranked Stats
 
-Personal Brawl Stars ranked win rates per brawler. GitHub Actions polls the battlelog every 15 minutes, stores every ranked game permanently, and publishes a static page on GitHub Pages.
+Brawl Stars ranked stats for two duo partners. GitHub Actions polls both players' battlelogs on a schedule, stores every ranked game permanently, and publishes a static page on GitHub Pages with a tab per player plus a Duo tab.
 
 ## How it works
 
 - `.github/workflows/poll.yml` runs `scripts/poll.py` on a schedule.
-- The script fetches `/players/{tag}/battlelog` through RoyaleAPI's proxy (`bsproxy.royaleapi.dev`), keeps games where `battle.type == "soloRanked"`, and appends new ones to `data/battles/YYYY-MM.json` (full battle objects, deduplicated by player tag + `battleTime`).
+- Players are listed in `config.json` (`players`). For each one the script fetches `/players/{tag}/battlelog` through RoyaleAPI's proxy (`bsproxy.royaleapi.dev`), keeps games where `battle.type == "soloRanked"`, and appends new ones to `data/players/<TAG>/YYYY-MM.json` (full battle objects, deduplicated by player tag + `battleTime`). One player's fetch failing never stops the other's.
+- Cross-fill: a ranked game in one player's store that includes the other player is copied into the other's store too (marked `backfilledFrom`), so duo games are kept even while one fetch is failing.
+- Duo games are ranked games where both players were on the same team, merged from both stores and counted once (key: `battleTime` + both tags).
 - It then rebuilds `docs/stats.json`, which `docs/index.html` reads.
 - Each game in a ranked set is its own battlelog entry, so it counts once.
 - Win = `victory`. A draw counts as a game played but not toward win %: win % = wins / (wins + losses).
 
 ## Starting totals
 
-`config.json` holds ranked totals from before tracking started. They cover every game before `cutoff`, and tracked games count only from `cutoff` onward, so nothing is double counted. Edit and push. The site rebuilds on its own.
+Each player in `config.json` can have ranked totals from before tracking started. They cover every game before `cutoff`, and tracked games count only from `cutoff` onward, so nothing is double counted. Edit and push. The site rebuilds on its own.
 
 ## What keeps it running
 
@@ -28,6 +30,6 @@ The page shows "last fetch failed" and GitHub emails you. Usually RoyaleAPI's pr
 ## Local test
 
 ```bash
-BATTLELOG_FILE=battlelog.json python3 scripts/poll.py
+BATTLELOG_DIR=. python3 scripts/poll.py   # reads battlelog-<TAG>.json files
 python3 -m http.server 8765 --directory docs
 ```

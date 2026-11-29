@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""Fetch the battlelog, permanently store new ranked games, and rebuild docs/stats.json.
+"""Fetch each player's battlelog, permanently store new ranked games, and rebuild docs/stats.json.
+
+Players come from config.json ("players"). Each player's battles live in data/players/<TAG>/.
 
 Safety rules:
 - Stored battles are only ever added to, never removed or overwritten with less data.
-- A failed or malformed fetch changes nothing except the error status.
+- A failed or malformed fetch changes nothing except that player's error status;
+  other players are still fetched and stored.
 - Transient failures exit 0. Auth errors, and repeated failures, exit 1 so GitHub emails you.
 
 Env vars:
-  BS_API_KEY      API key (required unless BATTLELOG_FILE is set)
+  BS_API_KEY      API key (required unless BATTLELOG_DIR is set)
   BS_API_BASE     default https://bsproxy.royaleapi.dev/v1
-  BATTLELOG_FILE  local testing: read the battlelog from this file instead of the API
+  BATTLELOG_DIR   local testing: read battlelog-<TAG>.json files from this folder instead of
+                  the API (a missing file behaves like a failed fetch for that player)
 """
 import json
 import os
@@ -24,7 +28,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config.json"
-BATTLE_DIR = ROOT / "data" / "battles"
+LEGACY_BATTLE_DIR = ROOT / "data" / "battles"   # single-player layout, migrated automatically
+PLAYERS_DIR = ROOT / "data" / "players"
+NAMES = ROOT / "data" / "players.json"
 BRAWLERS = ROOT / "data" / "brawlers.json"
 STATE = ROOT / "data" / "poll-state.json"
 STATS = ROOT / "docs" / "stats.json"
@@ -138,9 +144,12 @@ def api_get(path, key, attempts=3):
 
 
 def fetch_battlelog(tag, key):
-    local = os.environ.get("BATTLELOG_FILE")
-    if local:
-        with open(local, encoding="utf-8") as f:
+    local_dir = os.environ.get("BATTLELOG_DIR")
+    if local_dir:
+        path = Path(local_dir) / ("battlelog-%s.json" % tag.lstrip("#"))
+        if not path.exists():
+            raise FetchError("local test: %s not found" % path.name)
+        with open(path, encoding="utf-8") as f:
             data = json.load(f)
     else:
         data = api_get("/players/%s/battlelog" % urllib.parse.quote(tag, safe=""), key)
@@ -172,18 +181,74 @@ def refresh_brawlers(key):
         return current
 
 
+def refresh_names(tags, key):
+    """Current in-game names from each player's profile (tab labels). Refreshed daily, or
+    when a player is added; a failed lookup keeps the old name."""
+    current = read_json(NAMES, {})
+    names = dict(current.get("names") or {})
+    fetched = current.get("fetchedAt")
+    due = not fetched or now_utc() - parse_iso(fetched) >= timedelta(days=1) or any(t not in names for t in tags)
+    if not due or not key:
+        return names
+    ok = False
+    for tag in tags:
+        try:
+            prof = api_get("/players/%s" % urllib.parse.quote(tag, safe=""), key, attempts=2)
+            if prof.get("name"):
+                names[tag] = prof["name"]
+                ok = True
+        except FetchError as e:
+            log("warning", "Profile lookup for %s failed, keeping old name: %s" % (tag, e))
+    if ok:
+        write_if_changed(NAMES, {"fetchedAt": iso(now_utc()), "names": names})
+    return names
+
+
 # ---------- storage ----------
 
-def month_file(battle_time):
-    return BATTLE_DIR / ("%s-%s.json" % (battle_time[0:4], battle_time[4:6]))
+def player_dir(tag):
+    return PLAYERS_DIR / tag.lstrip("#")
 
 
-def load_all_battles():
+def month_file(battle_time, tag):
+    return player_dir(tag) / ("%s-%s.json" % (battle_time[0:4], battle_time[4:6]))
+
+
+def load_all_battles(tag):
     battles = []
-    if BATTLE_DIR.exists():
-        for p in sorted(BATTLE_DIR.glob("*.json")):
+    d = player_dir(tag)
+    if d.exists():
+        for p in sorted(d.glob("*.json")):
             battles.extend(read_json(p, []))
     return battles
+
+
+def migrate_legacy():
+    """Move battles from the old single-player data/battles/ into data/players/<TAG>/,
+    routed by each record's own "player" tag. Old files are deleted only after every
+    record is confirmed present in the new location."""
+    if not LEGACY_BATTLE_DIR.exists():
+        return
+    files = sorted(LEGACY_BATTLE_DIR.glob("*.json"))
+    records = [r for p in files for r in read_json(p, [])]
+    by_tag = {}
+    for r in records:
+        by_tag.setdefault(norm_tag(r.get("player", "")), []).append(r)
+    for tag, recs in by_tag.items():
+        stored = load_all_battles(tag)
+        merge_ranked(recs, tag, stored, keep_record=True)
+    missing = [r.get("battleTime") for r in records
+               if battle_key(r) not in {battle_key(b) for b in load_all_battles(norm_tag(r.get("player", "")))}]
+    if missing:
+        log("error", "Migration incomplete, keeping data/battles/: %d record(s) not found after move" % len(missing))
+        return
+    for p in files:
+        p.unlink()
+    try:
+        LEGACY_BATTLE_DIR.rmdir()
+    except OSError:
+        pass
+    log("notice", "Migrated %d stored battles from data/battles/ to data/players/" % len(records))
 
 
 def battle_key(b):
@@ -221,8 +286,10 @@ def enemy_brawlers(item, tag):
     return out
 
 
-def merge_ranked(items, tag, stored):
-    """Add new ranked games. Returns the number added."""
+def merge_ranked(items, tag, stored, source=None, keep_record=False):
+    """Add new ranked games to this player's store. Returns the number added.
+    source: tag of the other player whose stored log this came from (cross-fill).
+    keep_record: store the record exactly as given (migration of already-stored records)."""
     known = {battle_key(b) for b in stored}
     by_month = {}
     added = 0
@@ -239,12 +306,17 @@ def merge_ranked(items, tag, stored):
         except ValueError:
             log("warning", "Unparseable battleTime %r; skipped" % bt)
             continue
-        rec = dict(item)
-        rec["player"] = tag
+        if keep_record:
+            rec = dict(item)
+        else:
+            rec = {k: v for k, v in item.items() if k not in ("player", "backfilledFrom")}
+            rec["player"] = tag
+            if source:
+                rec["backfilledFrom"] = source
         if battle_key(rec) in known:
             continue
         known.add(battle_key(rec))
-        by_month.setdefault(month_file(bt), []).append(rec)
+        by_month.setdefault(month_file(bt, tag), []).append(rec)
         added += 1
     for path, new in by_month.items():
         existing = read_json(path, [])
@@ -430,70 +502,189 @@ def build_stats(config, battles, brawler_list, tag):
     }
 
 
+# ---------- duo ----------
+
+def team_with(item, *tags):
+    """The team list containing ALL the given tags, or None if they weren't teammates."""
+    for team in (item.get("battle") or {}).get("teams") or []:
+        team_tags = {norm_tag(p.get("tag", "")) for p in team}
+        if all(t in team_tags for t in tags):
+            return team
+    return None
+
+
+def build_duo(a, b, stores):
+    """Ranked games where a and b were on the same team, merged from both players'
+    stores and counted once per game (key: battleTime + both tags)."""
+    seen = set()
+    totals = {"wins": 0, "losses": 0, "draws": 0, "games": 0}
+    pairs, thirds = {}, {}
+    newest = None
+    for item in stores.get(a, []) + stores.get(b, []):
+        bt = item.get("battleTime")
+        result = (item.get("battle") or {}).get("result")
+        team = team_with(item, a, b)
+        if not bt or team is None or result not in RESULTS:
+            continue
+        key = (bt, a, b)
+        if key in seen:
+            continue
+        seen.add(key)
+        newest = max(newest, bt) if newest else bt
+        outcome = {"victory": "wins", "defeat": "losses", "draw": "draws"}[result]
+        totals[outcome] += 1
+        totals["games"] += 1
+        by_tag = {norm_tag(p.get("tag", "")): p for p in team}
+        ba = (by_tag[a].get("brawler") or {})
+        bb = (by_tag[b].get("brawler") or {})
+        pk = "%s+%s" % (ba.get("id") or ba.get("name"), bb.get("id") or bb.get("name"))
+        pr = pairs.setdefault(pk, {"id": ba.get("id"), "name": ba.get("name", "?"),
+                                   "id2": bb.get("id"), "name2": bb.get("name", "?"),
+                                   "wins": 0, "losses": 0, "draws": 0, "games": 0})
+        pr[outcome] += 1
+        pr["games"] += 1
+        for t, p in by_tag.items():
+            if t in (a, b):
+                continue  # the random third: whoever else was on our team
+            br = p.get("brawler") or {}
+            tk = str(br.get("id") or "name:" + norm_name(br.get("name", "?")))
+            th = thirds.setdefault(tk, {"id": br.get("id"), "name": br.get("name", "?"),
+                                        "wins": 0, "losses": 0, "draws": 0, "games": 0})
+            th[outcome] += 1
+            th["games"] += 1
+    order = lambda r: (-r["games"], r["name"], r.get("name2", ""))
+    return {
+        "players": [a, b],
+        "newestBattle": iso(parse_battle_time(newest)) if newest else None,
+        "totals": totals,
+        "pairs": sorted(pairs.values(), key=order),
+        "thirds": sorted(thirds.values(), key=order),
+    }
+
+
 # ---------- main ----------
+
+def player_configs(config):
+    """New layout: config["players"] list. Old layout: top-level playerTag + starting totals."""
+    if config.get("players"):
+        return config["players"]
+    if config.get("playerTag"):
+        legacy = {k: v for k, v in config.items() if k != "playerTag"}
+        legacy["tag"] = config["playerTag"]
+        return [legacy]
+    return []
+
+
+def load_state(tags):
+    raw = read_json(STATE, {})
+    if "players" not in raw:  # old single-player state belongs to the first player
+        raw = {"players": {tags[0]: raw}} if raw else {"players": {}}
+    for t in tags:
+        raw["players"].setdefault(t, {})
+        for k, v in (("consecutiveFailures", 0), ("lastError", None), ("lastSuccess", None), ("gaps", [])):
+            raw["players"][t].setdefault(k, v)
+    return raw
+
+
+def fallback_name(tag, battles):
+    for b in sorted(battles, key=lambda x: x.get("battleTime", ""), reverse=True):
+        p = find_me(b, tag)
+        if p and p.get("name"):
+            return p["name"]
+    return tag
+
+
+def strip_times(stats):
+    """Stats without 'last checked' times, to tell a real change from a quiet run."""
+    s = {k: v for k, v in stats.items() if k != "lastChecked"}
+    s["players"] = [{k: v for k, v in p.items() if k != "lastChecked"} for p in stats.get("players", [])]
+    return s
+
 
 def main():
     config = read_json(CONFIG, None)
-    if not config or not config.get("playerTag"):
-        log("error", "config.json missing or has no playerTag")
+    pcfgs = player_configs(config or {})
+    if not pcfgs or not all(p.get("tag") for p in pcfgs):
+        log("error", "config.json missing or has no players")
         return 1
-    tag = norm_tag(config["playerTag"])
+    tags = [norm_tag(p["tag"]) for p in pcfgs]
     key = os.environ.get("BS_API_KEY", "").strip()
-    if not key and not os.environ.get("BATTLELOG_FILE"):
+    if not key and not os.environ.get("BATTLELOG_DIR"):
         log("error", "BS_API_KEY is not set. Add it under Settings > Secrets and variables > Actions.")
         return 1
 
-    state = read_json(STATE, {"consecutiveFailures": 0, "lastError": None, "lastSuccess": None, "gaps": []})
-    stored = load_all_battles()
-    newest_before = max((b["battleTime"] for b in stored), default=None)
+    migrate_legacy()
+    state = load_state(tags)
+    stores = {t: load_all_battles(t) for t in tags}
     started = now_utc()
-
     exit_code = 0
-    try:
-        items = fetch_battlelog(tag, key)
-    except FetchError as e:
-        state["consecutiveFailures"] = state.get("consecutiveFailures", 0) + 1
-        state["lastError"] = "%s: %s" % (iso(started), e)
-        n = state["consecutiveFailures"]
-        log("error" if e.auth else "warning", "Fetch failed (%d in a row): %s" % (n, e))
-        write_if_changed(STATE, state)
-        alert = (e.auth and n == 1) or n == FAIL_ALERT_AT or (n > FAIL_ALERT_AT and n % FAIL_ALERT_EVERY == 0)
-        items = None
-        exit_code = 1 if alert else 0
 
-    if items is not None:
+    # Each player is fetched on its own: one failing never stops the others.
+    for tag in tags:
+        st = state["players"][tag]
+        stored = stores[tag]
+        newest_before = max((b["battleTime"] for b in stored), default=None)
+        try:
+            items = fetch_battlelog(tag, key)
+        except FetchError as e:
+            st["consecutiveFailures"] += 1
+            st["lastError"] = "%s: %s" % (iso(started), e)
+            n = st["consecutiveFailures"]
+            log("error" if e.auth else "warning", "%s: fetch failed (%d in a row): %s" % (tag, n, e))
+            if (e.auth and n == 1) or n == FAIL_ALERT_AT or (n > FAIL_ALERT_AT and n % FAIL_ALERT_EVERY == 0):
+                exit_code = 1
+            continue
         # Gap check: a full log whose oldest entry is newer than our newest stored game
         # means games may have been played and rotated out between polls.
         times = sorted(i["battleTime"] for i in items if i.get("battleTime"))
         if newest_before and len(items) >= 25 and times and times[0] > newest_before:
             gap = "%s..%s" % (newest_before, times[0])
-            log("warning", "Possible missed games between %s" % gap)
-            state.setdefault("gaps", []).append(gap)
+            log("warning", "%s: possible missed games between %s" % (tag, gap))
+            st["gaps"].append(gap)
         added = merge_ranked(items, tag, stored)
-        log("notice", "Fetched %d battles, %d new ranked games stored (total %d)" % (len(items), added, len(stored)))
-        state["consecutiveFailures"] = 0
-        state["lastError"] = None
-        state["lastSuccess"] = iso(started)
-        # poll-state.json is written below, only alongside a stats rewrite or a real
-        # state change, so a quiet run with no new games doesn't create a commit.
+        log("notice", "%s: fetched %d battles, %d new ranked games stored (total %d)" % (tag, len(items), added, len(stored)))
+        st["consecutiveFailures"] = 0
+        st["lastError"] = None
+        st["lastSuccess"] = iso(started)
+        if len(tags) > 1:
+            time.sleep(1)  # be gentle with the shared proxy between players
+
+    # Cross-fill: a ranked game in one player's store that includes another tracked player
+    # is that player's game too. Keeps duo games even while one player's fetch is failing.
+    for tag in tags:
+        for other in tags:
+            if other != tag:
+                n = merge_ranked([b for b in stores[other] if find_me(b, tag)], tag, stores[tag], source=other)
+                if n:
+                    log("notice", "%s: %d ranked game(s) filled in from %s's log" % (tag, n, other))
 
     brawler_list = refresh_brawlers(key).get("items", [])
-    stats = build_stats(config, stored, brawler_list, tag)
-    stats["lastChecked"] = state.get("lastSuccess")
-    stats["lastError"] = state.get("lastError")
-    stats["possibleGaps"] = len(state.get("gaps", []))
+    names = refresh_names(tags, key)
+    players = []
+    for pcfg, tag in zip(pcfgs, tags):
+        st = state["players"][tag]
+        ps = build_stats(pcfg, stores[tag], brawler_list, tag)
+        ps["name"] = names.get(tag) or fallback_name(tag, stores[tag])
+        ps["lastChecked"] = st.get("lastSuccess")
+        ps["lastError"] = st.get("lastError")
+        ps["possibleGaps"] = len(st.get("gaps", []))
+        players.append(ps)
+    stats = {"players": players}
+    if len(tags) >= 2:
+        stats["duo"] = build_duo(tags[0], tags[1], stores)
 
     old = read_json(STATS, {})
-    same_except_time = {k: v for k, v in old.items() if k != "lastChecked"} == \
-                       {k: v for k, v in stats.items() if k != "lastChecked"}
-    old_checked = old.get("lastChecked")
-    fresh = old_checked and stats["lastChecked"] and \
-        parse_iso(stats["lastChecked"]) - parse_iso(old_checked) < HEARTBEAT
-    if same_except_time and fresh:
+    olds = old.get("players") or []
+    fresh = len(olds) == len(players) and all(
+        o.get("lastChecked") and p.get("lastChecked") and
+        parse_iso(p["lastChecked"]) - parse_iso(o["lastChecked"]) < HEARTBEAT
+        for o, p in zip(olds, players))
+    if "players" in old and strip_times(old) == strip_times(stats) and fresh:
         log("notice", "No changes; skipping stats rewrite (heartbeat every %s)" % HEARTBEAT)
+        # poll-state.json only changes on a quiet run if something besides lastSuccess changed.
         old_state = read_json(STATE, {})
-        if {k: v for k, v in old_state.items() if k != "lastSuccess"} != \
-           {k: v for k, v in state.items() if k != "lastSuccess"}:
+        drop = lambda s: {t: {k: v for k, v in p.items() if k != "lastSuccess"} for t, p in (s.get("players") or {}).items()}
+        if drop(old_state) != drop(state):
             write_if_changed(STATE, state)
     else:
         write_if_changed(STATS, stats)

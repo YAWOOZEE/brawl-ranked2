@@ -82,6 +82,16 @@
   }
   .tabs button:hover { color: var(--text); }
   .tabs button[aria-selected="true"] { background: var(--hover); color: var(--text); }
+  .tabs.views { display: flex; margin: 0 0 16px; }
+  .tabs.views button { flex: 1; font-size: 14px; padding: 8px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .summary.three { grid-template-columns: repeat(3, 1fr); }
+  .pair { display: flex; align-items: center; gap: 4px; }
+  .pair .plus { color: var(--muted); font-size: 12px; }
+  .pair .names { margin-left: 6px; }
+  .pair img, .pair .ph {
+    width: 30px; height: 30px; border-radius: 6px; flex: none; object-fit: cover; background: var(--hover);
+  }
+  .pair .ph { display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--muted); }
   .empty { padding: 16px 10px; color: var(--muted); font-size: 13px; text-align: left; }
   .mode { display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; }
   .mode img { width: 20px; height: 20px; object-fit: contain; flex: none; }
@@ -108,6 +118,8 @@
     .stat { padding: 10px 12px; }
     .stat .v { font-size: 22px; }
     tr.detail > td { padding: 0 6px 10px 14px; }
+    .pair img, .pair .ph { width: 26px; height: 26px; }
+    .pair .names { margin-left: 4px; }
     .sub td, .sub th { padding: 6px 5px; }
   }
 </style>
@@ -116,6 +128,14 @@
 <main>
   <header>
     <h1 id="title">Ranked</h1>
+    <div class="tabs views" role="tablist" id="views">
+      <button type="button" role="tab" data-view="me" aria-selected="true">Me</button>
+      <button type="button" role="tab" data-view="partner" aria-selected="false">Partner</button>
+      <button type="button" role="tab" data-view="duo" aria-selected="false">Duo</button>
+    </div>
+  </header>
+
+  <div id="view-player">
     <div class="summary">
       <div class="stat"><div class="v" id="wr">–</div><div class="l">Win rate</div></div>
       <div class="stat"><div class="v" id="games">–</div><div class="l">Ranked games</div></div>
@@ -123,9 +143,8 @@
       <div class="stat"><div class="v" id="stars">–</div><div class="l">Star Player rate</div></div>
     </div>
     <div class="meta" id="meta">Loading…</div>
-  </header>
 
-  <div class="tabs" role="tablist">
+  <div class="tabs" role="tablist" id="subtabs">
     <button type="button" role="tab" data-tab="brawlers" aria-selected="true">Brawlers</button>
     <button type="button" role="tab" data-tab="matchups" aria-selected="false">Matchups</button>
     <button type="button" role="tab" data-tab="maps" aria-selected="false">Maps</button>
@@ -187,6 +206,56 @@
   </div>
   <p class="foot" id="foot-maps"></p>
   </section>
+  </div>
+
+  <div id="view-duo" hidden>
+    <div class="summary three">
+      <div class="stat"><div class="v" id="d-wr">–</div><div class="l">Duo win rate</div></div>
+      <div class="stat"><div class="v" id="d-games">–</div><div class="l">Duo games</div></div>
+      <div class="stat"><div class="v" id="d-record">–</div><div class="l">W – L</div></div>
+    </div>
+    <div class="meta" id="d-meta"></div>
+
+    <div class="tabs" role="tablist" id="duotabs">
+      <button type="button" role="tab" data-tab="pairs" aria-selected="true">Pairs</button>
+      <button type="button" role="tab" data-tab="thirds" aria-selected="false">Random third</button>
+    </div>
+
+    <section id="tab-pairs" role="tabpanel">
+    <div class="wrap">
+      <table id="t-pairs">
+        <thead>
+          <tr>
+            <th data-k="name" id="pair-head">Pair</th>
+            <th data-k="games">Games</th>
+            <th data-k="wins">W</th>
+            <th data-k="losses">L</th>
+            <th data-k="pct">Win %</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    </section>
+
+    <section id="tab-thirds" role="tabpanel" hidden>
+    <div class="wrap">
+      <table id="t-thirds">
+        <thead>
+          <tr>
+            <th data-k="name">Random third's brawler</th>
+            <th data-k="games">Games</th>
+            <th data-k="wins">W</th>
+            <th data-k="losses">L</th>
+            <th data-k="pct">Win %</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    </section>
+    <p class="foot" id="foot-duo"></p>
+  </div>
 </main>
 
 <script>
@@ -356,26 +425,128 @@
     }
   });
 
-  // Tabs; #matchups or #maps in the URL opens that tab directly.
-  var TABS = ["brawlers", "matchups", "maps"];
-  function showTab(name) {
-    document.querySelectorAll(".tabs button").forEach(function (b) {
-      b.setAttribute("aria-selected", b.dataset.tab === name ? "true" : "false");
-    });
-    TABS.forEach(function (t) { document.getElementById("tab-" + t).hidden = t !== name; });
+  // Duo tables.
+  function pairCell(r) {
+    var icon = function (id, name) {
+      return id ? '<img src="https://cdn.brawlify.com/brawlers/borderless/' + id + '.png" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=ph>' + esc(name[0]) + '</span>\'">'
+                : '<span class="ph">' + esc(name[0]) + "</span>";
+    };
+    return '<td><div class="pair">' + icon(r.id, r.display1) + '<span class="plus">+</span>' + icon(r.id2, r.display2) +
+      '<span class="names">' + esc(r.display) + "</span></div></td>";
   }
-  document.querySelectorAll(".tabs button").forEach(function (b) {
+  var pairs = new Table("t-pairs", function (r) {
+    return pairCell(r) + gamesCell(r) + "<td>" + r.wins + "</td><td>" + r.losses + "</td>" + pctCell(r);
+  });
+  var thirds = new Table("t-thirds", function (r) {
+    return brawlerCell(r) + gamesCell(r) + "<td>" + r.wins + "</td><td>" + r.losses + "</td>" + pctCell(r);
+  });
+
+  // Routing: #me, #partner, #duo, optionally with a sub-tab (#partner/maps, #duo/thirds).
+  // Old links (#matchups, #maps) still open my tab.
+  var SUBS = { player: ["brawlers", "matchups", "maps"], duo: ["pairs", "thirds"] };
+  var data = null;
+  var route = parseHash();
+  function parseHash() {
+    var h = location.hash.slice(1).split("/");
+    if (SUBS.player.indexOf(h[0]) >= 0) return { view: "me", sub: h[0] };
+    var view = ["me", "partner", "duo"].indexOf(h[0]) >= 0 ? h[0] : "me";
+    var subs = view === "duo" ? SUBS.duo : SUBS.player;
+    return { view: view, sub: subs.indexOf(h[1]) >= 0 ? h[1] : subs[0] };
+  }
+  function writeHash() {
+    var first = route.view === "duo" ? "pairs" : "brawlers";
+    var h = route.view === "me" && route.sub === "brawlers" ? "" : "#" + route.view + (route.sub === first ? "" : "/" + route.sub);
+    try { history.replaceState(null, "", h || location.pathname + location.search); } catch (e) {}
+  }
+  function selectButtons(groupId, attr, value) {
+    document.querySelectorAll("#" + groupId + " button").forEach(function (b) {
+      b.setAttribute("aria-selected", b.dataset[attr] === value ? "true" : "false");
+    });
+  }
+  function show() {
+    var duo = route.view === "duo";
+    selectButtons("views", "view", route.view);
+    document.getElementById("view-player").hidden = duo;
+    document.getElementById("view-duo").hidden = !duo;
+    var subs = duo ? SUBS.duo : SUBS.player;
+    selectButtons(duo ? "duotabs" : "subtabs", "tab", route.sub);
+    subs.forEach(function (t) { document.getElementById("tab-" + t).hidden = t !== route.sub; });
+    if (data && !duo) renderPlayer(data.players[route.view === "partner" ? 1 : 0] || data.players[0]);
+  }
+  document.querySelectorAll("#views button").forEach(function (b) {
     b.addEventListener("click", function () {
-      showTab(b.dataset.tab);
-      try { history.replaceState(null, "", b.dataset.tab === "brawlers" ? location.pathname + location.search : "#" + b.dataset.tab); } catch (e) {}
+      var keepSub = (b.dataset.view === "duo") === (route.view === "duo");
+      route = { view: b.dataset.view, sub: keepSub ? route.sub : (b.dataset.view === "duo" ? "pairs" : "brawlers") };
+      show(); writeHash();
     });
   });
-  var fromHash = location.hash.slice(1);
-  showTab(TABS.indexOf(fromHash) > 0 ? fromHash : "brawlers");
+  ["subtabs", "duotabs"].forEach(function (g) {
+    document.querySelectorAll("#" + g + " button").forEach(function (b) {
+      b.addEventListener("click", function () { route.sub = b.dataset.tab; show(); writeHash(); });
+    });
+  });
+  show();
+
+  function metaHtml(lastChecked, newest, lastError, newestLabel) {
+    var meta = [];
+    if (lastChecked) {
+      var stale = (Date.now() - Date.parse(lastChecked)) / 3600000 > STALE_HOURS;
+      var when = '<span title="' + new Date(lastChecked).toLocaleString() + '">' + ago(lastChecked) + "</span>";
+      meta.push(stale ? '<span class="warn">Not updated since ' + when + "</span>" : "Updated " + when);
+    }
+    if (newest) meta.push(newestLabel + " " + ago(newest));
+    if (lastError) meta.push('<span class="warn">' + lastError + "</span>");
+    return meta.join(" · ");
+  }
+
+  function renderDuo(d, players) {
+    var t = d.totals;
+    document.getElementById("d-wr").textContent = fmtPct(pct(t));
+    document.getElementById("d-games").textContent = t.games;
+    document.getElementById("d-record").textContent = t.wins + "–" + t.losses;
+    // Duo data is only as fresh as the staler of the two players.
+    var checks = players.map(function (p) { return p.lastChecked; });
+    var oldest = checks.indexOf(null) >= 0 ? null : checks.slice().sort()[0];
+    var failed = players.filter(function (p) { return p.lastError; }).map(function (p) { return esc(p.name); });
+    document.getElementById("d-meta").innerHTML = metaHtml(oldest, d.newestBattle,
+      failed.length ? "last fetch failed for " + failed.join(", ") : null, "last duo game");
+    var n1 = esc(players[0].name), n2 = esc(players[1].name);
+    document.getElementById("pair-head").textContent = players[0].name + " + " + players[1].name;
+    var foot = ["Duo games: ranked games where " + n1 + " and " + n2 + " were on the same team, counted once each (" + t.games + " games)." +
+                " Random third: whoever else was on your team."];
+    if (t.draws) foot.push("Draws count as games but not toward win %.");
+    foot.push("Faded: " + FEW + " or fewer games.");
+    document.getElementById("foot-duo").textContent = foot.join(" ");
+    pairs.rows = d.pairs.map(function (r) {
+      r.display1 = title(r.name); r.display2 = title(r.name2);
+      r.display = r.display1 + " + " + r.display2;
+      return r;
+    });
+    pairs.render();
+    thirds.rows = d.thirds.map(function (r) { r.display = title(r.name); return r; });
+    thirds.render();
+  }
 
   fetch("stats.json?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (s) {
+      // Older single-player stats.json: treat it as one player.
+      data = s.players ? s : { players: [s] };
+      var btns = document.querySelectorAll("#views button");
+      btns[0].textContent = data.players[0].name || "Me";
+      if (data.players[1]) btns[1].textContent = data.players[1].name || "Partner";
+      btns[1].hidden = !data.players[1];
+      btns[2].hidden = !data.duo;
+      if ((route.view === "partner" && !data.players[1]) || (route.view === "duo" && !data.duo)) route = { view: "me", sub: "brawlers" };
+      if (data.duo) renderDuo(data.duo, data.players);
+      show();
+    })
+    .catch(function (e) {
+      document.getElementById("meta").innerHTML = '<span class="warn">Could not load stats (' + esc(e.message) + ")</span>";
+    });
+
+  // One player's view: identical for every player (cards, Brawlers, Matchups, Maps).
+  function renderPlayer(s) {
       var t = s.totals;
       document.getElementById("wr").textContent = fmtPct(pct(t));
       document.getElementById("games").textContent = t.games;
@@ -383,15 +554,7 @@
       document.getElementById("stars").textContent = fmtPct(star(t));
       document.getElementById("stars").title = (t.starPlayers || 0) + " Star Player in " + t.games + " games";
 
-      var meta = [];
-      if (s.lastChecked) {
-        var stale = (Date.now() - Date.parse(s.lastChecked)) / 3600000 > STALE_HOURS;
-        var when = '<span title="' + new Date(s.lastChecked).toLocaleString() + '">' + ago(s.lastChecked) + "</span>";
-        meta.push(stale ? '<span class="warn">Not updated since ' + when + "</span>" : "Updated " + when);
-      }
-      if (s.newestBattle) meta.push("last game " + ago(s.newestBattle));
-      if (s.lastError) meta.push('<span class="warn">last fetch failed</span>');
-      document.getElementById("meta").innerHTML = meta.join(" · ");
+      document.getElementById("meta").innerHTML = metaHtml(s.lastChecked, s.newestBattle, s.lastError ? "last fetch failed" : null, "last game");
 
       var foot = [];
       if (t.draws) foot.push("Draws count as games but not toward win %.");
@@ -416,7 +579,7 @@
 
       var mp = s.maps || [];
       var pFoot = ["Win % on each map from tracked games only (" + (s.trackedGames || 0) + " games)." +
-                   " Tap a map to see your brawlers on it."];
+                   " Tap a map to see the brawlers played on it."];
       if (mp.some(function (r) { return r.draws; })) pFoot.push("Draws count as games but not toward win %.");
       pFoot.push("Faded: " + FEW + " or fewer games.");
       if (s.mapsSkipped) pFoot.push(s.mapsSkipped + " game" + (s.mapsSkipped > 1 ? "s" : "") + " had no map name and " + (s.mapsSkipped > 1 ? "are" : "is") + " not shown here.");
@@ -428,10 +591,7 @@
         return r;
       });
       maps.render();
-    })
-    .catch(function (e) {
-      document.getElementById("meta").innerHTML = '<span class="warn">Could not load stats (' + esc(e.message) + ")</span>";
-    });
+  }
 })();
 </script>
 </body>
