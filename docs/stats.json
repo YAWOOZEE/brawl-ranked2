@@ -1,16 +1,16 @@
 {
  "player": "#QUJL8CLUC",
  "cutoff": "2026-11-28T23:49:27Z",
- "trackedGames": 38,
+ "trackedGames": 54,
  "startingGames": 40,
  "startingStarPlayers": 12,
- "newestBattle": "2026-11-29T04:39:52Z",
+ "newestBattle": "2026-11-29T05:39:57Z",
  "totals": {
-  "wins": 36,
-  "losses": 41,
+  "wins": 41,
+  "losses": 52,
   "draws": 1,
-  "games": 78,
-  "starPlayers": 18
+  "games": 94,
+  "starPlayers": 20
  },
  "brawlers": [
   {
@@ -23,13 +23,31 @@
    "starPlayers": 0
   },
   {
+   "id": 16000064,
+   "name": "GRAY",
+   "wins": 4,
+   "losses": 5,
+   "draws": 0,
+   "games": 9,
+   "starPlayers": 3
+  },
+  {
    "id": 16000050,
    "name": "GRIFF",
-   "wins": 5,
+   "wins": 6,
    "losses": 2,
    "draws": 1,
-   "games": 8,
-   "starPlayers": 2
+   "games": 9,
+   "starPlayers": 3
+  },
+  {
+   "id": 16000045,
+   "name": "STU",
+   "wins": 6,
+   "losses": 3,
+   "draws": 0,
+   "games": 9,
+   "starPlayers": 4
   },
   {
    "id": 16000023,
@@ -50,22 +68,31 @@
    "starPlayers": 1
   },
   {
-   "id": 16000045,
-   "name": "STU",
-   "wins": 5,
-   "losses": 3,
+   "id": 16000041,
+   "name": "LOU",
+   "wins": 1,
+   "losses": 4,
    "draws": 0,
-   "games": 8,
-   "starPlayers": 3
+   "games": 5,
+   "starPlayers": 0
   },
   {
-   "id": 16000064,
-   "name": "GRAY",
-   "wins": 3,
+   "id": 16000012,
+   "name": "CROW",
+   "wins": 0,
+   "losses": 4,
+   "draws": 0,
+   "games": 4,
+   "starPlayers": 0
+  },
+  {
+   "id": 16000081,
+   "name": "LILY",
+   "wins": 1,
    "losses": 3,
    "draws": 0,
-   "games": 6,
-   "starPlayers": 3
+   "games": 4,
+   "starPlayers": 0
   },
   {
    "id": 16000003,
@@ -86,13 +113,13 @@
    "starPlayers": 2
   },
   {
-   "id": 16000081,
-   "name": "LILY",
+   "id": 16000042,
+   "name": "BYRON",
    "wins": 1,
    "losses": 2,
    "draws": 0,
    "games": 3,
-   "starPlayers": 0
+   "starPlayers": 1
   },
   {
    "id": 16000049,
@@ -104,28 +131,10 @@
    "starPlayers": 0
   },
   {
-   "id": 16000042,
-   "name": "BYRON",
-   "wins": 0,
-   "losses": 2,
-   "draws": 0,
-   "games": 2,
-   "starPlayers": 1
-  },
-  {
-   "id": 16000012,
-   "name": "CROW",
-   "wins": 0,
-   "losses": 2,
-   "draws": 0,
-   "games": 2,
-   "starPlayers": 0
-  },
-  {
-   "id": 16000041,
-   "name": "LOU",
-   "wins": 0,
-   "losses": 2,
+   "id": 16000076,
+   "name": "KIT",
+   "wins": 1,
+   "losses": 1,
    "draws": 0,
    "games": 2,
    "starPlayers": 0
@@ -146,6 +155,15 @@
    "losses": 0,
    "draws": 0,
    "games": 2,
+   "starPlayers": 0
+  },
+  {
+   "id": 16000046,
+   "name": "BELLE",
+   "wins": 0,
+   "losses": 1,
+   "draws": 0,
+   "games": 1,
    "starPlayers": 0
   },
   {
@@ -194,10 +212,10 @@
    "starPlayers": 0
   },
   {
-   "id": 16000076,
-   "name": "KIT",
-   "wins": 1,
-   "losses": 0,
+   "id": 16000052,
+   "name": "MEG",
+   "wins": 0,
+   "losses": 1,
    "draws": 0,
    "games": 1,
    "starPlayers": 0
@@ -219,9 +237,18 @@
    "draws": 0,
    "games": 1,
    "starPlayers": 1
+  },
+  {
+   "id": 16000047,
+   "name": "SQUEAK",
+   "wins": 0,
+   "losses": 1,
+   "draws": 0,
+   "games": 1,
+   "starPlayers": 0
   }
  ],
- "lastChecked": "2026-11-29T04:40:33Z",
+ "lastChecked": "2026-11-29T05:42:09Z",
  "lastError": null,
  "possibleGaps": 0
 }
