@@ -73,7 +73,12 @@
   .sm { display: none; }
   .foot { font-size: 12px; color: var(--muted); margin: 12px 2px 0; }
   @media (max-width: 420px) {
-    th, td { padding: 8px 6px; }
+    table { font-size: 14px; }
+    th, td { padding: 8px 4px; }
+    th:first-child, td:first-child { padding-left: 8px; }
+    th:last-child, td:last-child { padding-right: 8px; }
+    .b { gap: 8px; }
+    .b img, .b .ph { width: 26px; height: 26px; }
     .summary { gap: 8px; grid-template-columns: repeat(2, 1fr); }
     .lg { display: none; }
     .sm { display: inline; }
@@ -90,7 +95,7 @@
       <div class="stat"><div class="v" id="wr">–</div><div class="l">Win rate</div></div>
       <div class="stat"><div class="v" id="games">–</div><div class="l">Ranked games</div></div>
       <div class="stat"><div class="v" id="record">–</div><div class="l">W – L</div></div>
-      <div class="stat"><div class="v" id="stars">–</div><div class="l">Star Player</div></div>
+      <div class="stat"><div class="v" id="stars">–</div><div class="l">Star Player rate</div></div>
     </div>
     <div class="meta" id="meta">Loading…</div>
   </header>
@@ -105,7 +110,7 @@
           <th data-k="games">Games</th>
           <th data-k="pct">Win %</th>
           <th data-k="kd" title="Total kills ÷ total deaths (tracked games)">K/D</th>
-          <th data-k="starPlayers" title="Star Player"><span class="lg">Star Player</span><span class="sm">★</span></th>
+          <th data-k="star" title="Star Player rate: Star Players ÷ games played"><span class="lg">Star %</span><span class="sm">★%</span></th>
         </tr>
       </thead>
       <tbody id="rows"></tbody>
@@ -127,7 +132,8 @@
   }
   // No deaths counts as 1 death, so K/D shows the kill total (the usual convention).
   function kd(r) { return r.kdGames ? r.kills / Math.max(r.deaths, 1) : null; }
-  function val(r, k) { return k === "pct" ? pct(r) : k === "kd" ? kd(r) : r[k]; }
+  function star(r) { return r.games ? (r.starPlayers || 0) / r.games : null; }
+  function val(r, k) { return k === "pct" ? pct(r) : k === "kd" ? kd(r) : k === "star" ? star(r) : r[k]; }
   function fmtPct(p) { return p === null ? "–" : Math.round(p * 100) + "%"; }
   function title(s) {
     return String(s).toLowerCase().replace(/(^|[\s\-.&])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
@@ -170,7 +176,7 @@
         '<td class="pct' + cls + '">' + fmtPct(p) + "</td>" +
         "<td" + (r.kdGames ? ' title="' + r.kills + " kills / " + r.deaths + " deaths in " + r.kdGames + ' games"' : "") + ">" +
         (kd(r) === null ? "–" : kd(r).toFixed(2)) + "</td>" +
-        "<td>" + (r.starPlayers || 0) + "</td></tr>";
+        '<td title="' + (r.starPlayers || 0) + " Star Player in " + r.games + ' games">' + fmtPct(star(r)) + "</td></tr>";
     }).join("");
   }
 
@@ -189,7 +195,8 @@
       document.getElementById("wr").textContent = fmtPct(pct(t));
       document.getElementById("games").textContent = t.games;
       document.getElementById("record").textContent = t.wins + "–" + t.losses;
-      document.getElementById("stars").textContent = t.starPlayers || 0;
+      document.getElementById("stars").textContent = fmtPct(star(t));
+      document.getElementById("stars").title = (t.starPlayers || 0) + " Star Player in " + t.games + " games";
 
       var meta = [];
       if (s.lastChecked) {
