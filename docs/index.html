@@ -104,6 +104,7 @@
           <th data-k="losses">L</th>
           <th data-k="games">Games</th>
           <th data-k="pct">Win %</th>
+          <th data-k="kd" title="Total kills ÷ total deaths (tracked games)">K/D</th>
           <th data-k="starPlayers" title="Star Player"><span class="lg">Star Player</span><span class="sm">★</span></th>
         </tr>
       </thead>
@@ -124,6 +125,9 @@
     var d = r.wins + r.losses;
     return d ? r.wins / d : null;
   }
+  // No deaths counts as 1 death, so K/D shows the kill total (the usual convention).
+  function kd(r) { return r.kdGames ? r.kills / Math.max(r.deaths, 1) : null; }
+  function val(r, k) { return k === "pct" ? pct(r) : k === "kd" ? kd(r) : r[k]; }
   function fmtPct(p) { return p === null ? "–" : Math.round(p * 100) + "%"; }
   function title(s) {
     return String(s).toLowerCase().replace(/(^|[\s\-.&])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
@@ -142,7 +146,7 @@
   function render() {
     var k = sort.k, dir = sort.dir;
     rows.sort(function (a, b) {
-      var x = k === "pct" ? pct(a) : a[k], y = k === "pct" ? pct(b) : b[k];
+      var x = val(a, k), y = val(b, k);
       if (k === "name") return dir * a.display.localeCompare(b.display);
       if (x === null && y !== null) return 1;
       if (y === null && x !== null) return -1;
@@ -164,6 +168,8 @@
         '<td><div class="b">' + icon + "<span>" + esc(r.display) + "</span></div></td>" +
         "<td>" + r.wins + "</td><td>" + r.losses + "</td><td" + drawNote + ">" + r.games + "</td>" +
         '<td class="pct' + cls + '">' + fmtPct(p) + "</td>" +
+        "<td" + (r.kdGames ? ' title="' + r.kills + " kills / " + r.deaths + " deaths in " + r.kdGames + ' tracked games"' : "") + ">" +
+        (kd(r) === null ? "–" : kd(r).toFixed(2)) + "</td>" +
         "<td>" + (r.starPlayers || 0) + "</td></tr>";
     }).join("");
   }
@@ -199,6 +205,7 @@
       if (t.draws) foot.push("Draws count as games but not toward win %.");
       foot.push("Faded: " + FEW + " or fewer games.");
       if (s.startingGames && !s.startingStarPlayers) foot.push("Star Player counts tracked games only.");
+      if (s.startingGames) foot.push("K/D counts tracked games only.");
       if (s.startingGames) foot.push("Includes " + s.startingGames + " games from before " + new Date(s.cutoff).toLocaleDateString() + ".");
       if (s.possibleGaps) foot.push(s.possibleGaps + " possible gap" + (s.possibleGaps > 1 ? "s" : "") + " in tracking.");
       document.getElementById("foot").textContent = foot.join(" ");

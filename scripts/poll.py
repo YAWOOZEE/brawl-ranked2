@@ -255,7 +255,8 @@ def build_stats(config, battles, brawler_list, tag):
     def row_for(bid, name):
         key = str(bid) if bid else "name:" + norm_name(name)
         if key not in rows:
-            rows[key] = {"id": bid, "name": name, "wins": 0, "losses": 0, "draws": 0, "games": 0, "starPlayers": 0}
+            rows[key] = {"id": bid, "name": name, "wins": 0, "losses": 0, "draws": 0, "games": 0, "starPlayers": 0,
+                         "kills": 0, "deaths": 0, "kdGames": 0}
             name_index[norm_name(name)] = key
         return rows[key]
 
@@ -281,6 +282,11 @@ def build_stats(config, battles, brawler_list, tag):
         star = (b.get("battle") or {}).get("starPlayer") or {}
         if star.get("tag") and norm_tag(star["tag"]) == tag:
             row["starPlayers"] += 1
+        st = me.get("stats") or {}
+        if isinstance(st.get("kills"), int) and isinstance(st.get("deaths"), int):
+            row["kills"] += st["kills"]
+            row["deaths"] += st["deaths"]
+            row["kdGames"] += 1
         tracked += 1
 
     def starting_row(raw_name, section):
