@@ -1,0 +1,7 @@
+battlelog.json
+battlelog-raw.txt
+fetch-once.sh
+.claude/
+*.tmp
+__pycache__/
+.DS_Store

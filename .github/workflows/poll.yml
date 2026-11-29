@@ -1,0 +1,79 @@
+name: Poll battlelog
+
+on:
+  schedule:
+    # Every 15 min, offset from :00 where GitHub's scheduler is most congested.
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["config.json", "docs/**", "scripts/**", ".github/workflows/**"]
+
+permissions:
+  contents: write   # commit new battles
+  actions: write    # keep this workflow enabled
+  pages: write
+  id-token: write
+
+concurrency:
+  group: poll
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch battlelog and rebuild stats
+        env:
+          BS_API_KEY: ${{ secrets.BS_API_KEY }}
+        run: python3 scripts/poll.py
+
+      - name: Commit changes
+        id: commit
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -q -m "Update ranked battles"
+          for i in 1 2 3; do
+            git pull -q --rebase && git push -q && break
+            sleep 5
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # GitHub disables schedules after 60 days without repo activity.
+      # Re-enabling every run resets that, even if you stop playing.
+      - name: Keep schedule enabled
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/poll.yml/enable" || echo "::warning::Could not re-enable workflow"
+
+  deploy:
+    needs: poll
+    if: ${{ !cancelled() && (needs.poll.outputs.changed == 'true' || github.event_name != 'schedule') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4

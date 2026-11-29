@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranked Stats</title>
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg: #f6f6f4;
+    --surface: #ffffff;
+    --text: #1b1b1f;
+    --muted: #6b6b73;
+    --line: #e4e4e0;
+    --accent: #3a5bd9;
+    --good: #1f8a4c;
+    --bad: #c2412d;
+    --hover: #f0f0ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121215;
+      --surface: #1b1b20;
+      --text: #ececef;
+      --muted: #9a9aa3;
+      --line: #2c2c33;
+      --accent: #8aa2ff;
+      --good: #4cc27d;
+      --bad: #ff7a63;
+      --hover: #24242b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  header h1 { font-size: 15px; font-weight: 600; margin: 0 0 16px; color: var(--muted); letter-spacing: .02em; }
+  .summary { display: flex; gap: 12px; margin-bottom: 8px; }
+  .stat { flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .stat { min-width: 0; }
+  .stat .v { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .stat .l { font-size: 12px; color: var(--muted); }
+  .meta { font-size: 12px; color: var(--muted); margin: 8px 2px 20px; }
+  .meta .warn { color: var(--bad); }
+  .wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 10px; text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; width: 100%; }
+  thead th {
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    border-bottom: 1px solid var(--line); cursor: pointer; user-select: none;
+  }
+  thead th:hover { color: var(--text); }
+  thead th[aria-sort] { color: var(--text); }
+  thead th[aria-sort="descending"]::after { content: " ↓"; }
+  thead th[aria-sort="ascending"]::after { content: " ↑"; }
+  tbody tr + tr td { border-top: 1px solid var(--line); }
+  tbody tr:hover { background: var(--hover); }
+  tr.few { opacity: .45; }
+  .b { display: flex; align-items: center; gap: 10px; }
+  .b img, .b .ph {
+    width: 30px; height: 30px; border-radius: 6px; flex: none; object-fit: cover; background: var(--hover);
+  }
+  .b .ph { display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .pct { font-weight: 600; min-width: 3.5em; }
+  .pct.good { color: var(--good); }
+  .pct.bad { color: var(--bad); }
+  .foot { font-size: 12px; color: var(--muted); margin: 12px 2px 0; }
+  @media (max-width: 420px) {
+    th, td { padding: 8px 6px; }
+    .summary { gap: 8px; }
+    .stat { padding: 10px 12px; }
+    .stat .v { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">Ranked</h1>
+    <div class="summary">
+      <div class="stat"><div class="v" id="wr">–</div><div class="l">Win rate</div></div>
+      <div class="stat"><div class="v" id="games">–</div><div class="l">Ranked games</div></div>
+      <div class="stat"><div class="v" id="record">–</div><div class="l">W – L</div></div>
+    </div>
+    <div class="meta" id="meta">Loading…</div>
+  </header>
+
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th data-k="name">Brawler</th>
+          <th data-k="wins">W</th>
+          <th data-k="losses">L</th>
+          <th data-k="games">Games</th>
+          <th data-k="pct">Win %</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="foot" id="foot"></p>
+</main>
+
+<script>
+(function () {
+  var FEW = 5;
+  var STALE_HOURS = 6;
+  var rows = [];
+  var sort = { k: "games", dir: -1 };
+
+  function pct(r) {
+    var d = r.wins + r.losses;
+    return d ? r.wins / d : null;
+  }
+  function fmtPct(p) { return p === null ? "–" : Math.round(p * 100) + "%"; }
+  function title(s) {
+    return String(s).toLowerCase().replace(/(^|[\s\-.&])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
+  }
+  function ago(iso) {
+    var s = (Date.now() - Date.parse(iso)) / 1000;
+    if (s < 90) return "just now";
+    if (s < 3600) return Math.round(s / 60) + " min ago";
+    if (s < 86400 * 2) return Math.round(s / 3600) + " h ago";
+    return Math.round(s / 86400) + " days ago";
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+
+  function render() {
+    var k = sort.k, dir = sort.dir;
+    rows.sort(function (a, b) {
+      var x = k === "pct" ? pct(a) : a[k], y = k === "pct" ? pct(b) : b[k];
+      if (k === "name") return dir * a.display.localeCompare(b.display);
+      if (x === null && y !== null) return 1;
+      if (y === null && x !== null) return -1;
+      if (x !== y) return dir * (x - y);
+      return (b.games - a.games) || a.display.localeCompare(b.display);
+    });
+    document.querySelectorAll("thead th").forEach(function (th) {
+      if (th.dataset.k === k) th.setAttribute("aria-sort", dir < 0 ? "descending" : "ascending");
+      else th.removeAttribute("aria-sort");
+    });
+    document.getElementById("rows").innerHTML = rows.map(function (r) {
+      var p = pct(r);
+      var cls = p === null ? "" : p >= 0.55 ? " good" : p < 0.45 ? " bad" : "";
+      var icon = r.id
+        ? '<img src="https://cdn.brawlify.com/brawlers/borderless/' + r.id + '.png" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=ph>' + esc(r.display[0]) + '</span>\'">'
+        : '<span class="ph">' + esc(r.display[0]) + "</span>";
+      var drawNote = r.draws ? ' title="' + r.draws + (r.draws === 1 ? " draw" : " draws") + '"' : "";
+      return '<tr class="' + (r.games <= FEW ? "few" : "") + '">' +
+        '<td><div class="b">' + icon + "<span>" + esc(r.display) + "</span></div></td>" +
+        "<td>" + r.wins + "</td><td>" + r.losses + "</td><td" + drawNote + ">" + r.games + "</td>" +
+        '<td class="pct' + cls + '">' + fmtPct(p) + "</td></tr>";
+    }).join("");
+  }
+
+  document.querySelectorAll("thead th").forEach(function (th) {
+    th.addEventListener("click", function () {
+      var k = th.dataset.k;
+      sort = sort.k === k ? { k: k, dir: -sort.dir } : { k: k, dir: k === "name" ? 1 : -1 };
+      render();
+    });
+  });
+
+  fetch("stats.json?t=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (s) {
+      var t = s.totals;
+      document.getElementById("wr").textContent = fmtPct(pct(t));
+      document.getElementById("games").textContent = t.games;
+      document.getElementById("record").textContent = t.wins + "–" + t.losses;
+
+      var meta = [];
+      if (s.lastChecked) {
+        var stale = (Date.now() - Date.parse(s.lastChecked)) / 3600000 > STALE_HOURS;
+        var when = '<span title="' + new Date(s.lastChecked).toLocaleString() + '">' + ago(s.lastChecked) + "</span>";
+        meta.push(stale ? '<span class="warn">Not updated since ' + when + "</span>" : "Updated " + when);
+      }
+      if (s.newestBattle) meta.push("last game " + ago(s.newestBattle));
+      if (s.lastError) meta.push('<span class="warn">last fetch failed</span>');
+      document.getElementById("meta").innerHTML = meta.join(" · ");
+
+      var foot = [];
+      if (t.draws) foot.push("Draws count as games but not toward win %.");
+      foot.push("Faded: " + FEW + " or fewer games.");
+      if (s.startingGames) foot.push("Includes " + s.startingGames + " games from before " + new Date(s.cutoff).toLocaleDateString() + ".");
+      if (s.possibleGaps) foot.push(s.possibleGaps + " possible gap" + (s.possibleGaps > 1 ? "s" : "") + " in tracking.");
+      document.getElementById("foot").textContent = foot.join(" ");
+
+      rows = s.brawlers.map(function (r) { r.display = title(r.name); return r; });
+      render();
+    })
+    .catch(function (e) {
+      document.getElementById("meta").innerHTML = '<span class="warn">Could not load stats (' + esc(e.message) + ")</span>";
+    });
+})();
+</script>
+</body>
+</html>

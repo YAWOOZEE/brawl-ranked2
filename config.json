@@ -1,0 +1,31 @@
+{
+  "playerTag": "#QUJL8CLUC",
+
+  "_cutoffHelp": "Starting totals cover every ranked game BEFORE this time (UTC). Tracked battles count only AT or AFTER it.",
+  "cutoff": "2026-11-28T23:49:27Z",
+
+  "_startingTotalsHelp": "Brawler name: \"wins-losses\" or \"wins-losses-draws\". Names are matched loosely (case, spaces and dots ignored).",
+  "startingTotals": {
+    "Mr. P": "1-1",
+    "Brock": "1-2",
+    "Gray": "3-3",
+    "Lily": "1-0",
+    "Sandy": "1-0",
+    "Buzz": "1-1",
+    "Gale": "0-1",
+    "Leon": "2-1",
+    "Jacky": "0-1",
+    "Bull": "2-1",
+    "Crow": "0-2",
+    "Spike": "1-1",
+    "Willow": "2-1",
+    "Stu": "0-1",
+    "Darryl": "0-1",
+    "Kit": "1-0",
+    "Colt": "1-0",
+    "Ruffs": "0-1",
+    "Byron": "0-2",
+    "Griff": "1-1",
+    "Eve": "1-0"
+  }
+}
