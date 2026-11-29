@@ -26,7 +26,7 @@ jobs:
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Fetch battlelog and rebuild stats
         env:
@@ -40,17 +40,24 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data docs
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-            echo "changed=false" >> "$GITHUB_OUTPUT"
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Update ranked battles"
+            for i in 1 2 3; do
+              git pull -q --rebase && git push -q && break
+              sleep 5
+            done
+            echo "changed=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git commit -q -m "Update ranked battles"
-          for i in 1 2 3; do
-            git pull -q --rebase && git push -q && break
-            sleep 5
-          done
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "No changes to commit"
+          # Self-heal: if an earlier deploy failed, the live page lags the repo. Redeploy then.
+          live="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/stats.json?t=$(date +%s)"
+          if curl -sf "$live" | cmp -s - docs/stats.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Live stats.json differs from the repo; redeploying"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       # GitHub disables schedules after 60 days without repo activity.
       # Re-enabling every run resets that, even if you stop playing.
@@ -69,11 +76,21 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.repository.default_branch }}
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
+      - id: first_try
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      # Deploys occasionally fail with "No artifacts named github-pages were found"
+      # right after upload. Wait and retry once.
+      - if: ${{ steps.first_try.outcome == 'failure' }}
+        run: sleep 30
+      - id: retry
+        if: ${{ steps.first_try.outcome == 'failure' }}
+        uses: actions/deploy-pages@v5
       - id: deployment
-        uses: actions/deploy-pages@v4
+        run: echo "page_url=${{ steps.first_try.outputs.page_url || steps.retry.outputs.page_url }}" >> "$GITHUB_OUTPUT"
