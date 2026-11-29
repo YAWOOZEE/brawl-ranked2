@@ -255,7 +255,7 @@ def build_stats(config, battles, brawler_list, tag):
     def row_for(bid, name):
         key = str(bid) if bid else "name:" + norm_name(name)
         if key not in rows:
-            rows[key] = {"id": bid, "name": name, "wins": 0, "losses": 0, "draws": 0, "games": 0}
+            rows[key] = {"id": bid, "name": name, "wins": 0, "losses": 0, "draws": 0, "games": 0, "starPlayers": 0}
             name_index[norm_name(name)] = key
         return rows[key]
 
@@ -277,6 +277,10 @@ def build_stats(config, battles, brawler_list, tag):
         id_by_name.setdefault(norm_name(row["name"]), row["id"])
         row[{"victory": "wins", "defeat": "losses", "draw": "draws"}[result]] += 1
         row["games"] += 1
+        # Star Player is only set on the deciding game of a set; null otherwise.
+        star = (b.get("battle") or {}).get("starPlayer") or {}
+        if star.get("tag") and norm_tag(star["tag"]) == tag:
+            row["starPlayers"] += 1
         tracked += 1
 
     starting = 0
@@ -311,7 +315,7 @@ def build_stats(config, battles, brawler_list, tag):
         starting += w + l + d
 
     brawlers = sorted(rows.values(), key=lambda r: (-r["games"], r["name"]))
-    totals = {k: sum(r[k] for r in brawlers) for k in ("wins", "losses", "draws", "games")}
+    totals = {k: sum(r[k] for r in brawlers) for k in ("wins", "losses", "draws", "games", "starPlayers")}
     return {
         "player": tag,
         "cutoff": config.get("cutoff"),
@@ -367,7 +371,8 @@ def main():
         state["consecutiveFailures"] = 0
         state["lastError"] = None
         state["lastSuccess"] = iso(started)
-        write_if_changed(STATE, state)
+        # poll-state.json is written below, only alongside a stats rewrite or a real
+        # state change, so a quiet run with no new games doesn't create a commit.
 
     brawler_list = refresh_brawlers(key).get("items", [])
     stats = build_stats(config, stored, brawler_list, tag)
@@ -383,8 +388,13 @@ def main():
         parse_iso(stats["lastChecked"]) - parse_iso(old_checked) < HEARTBEAT
     if same_except_time and fresh:
         log("notice", "No changes; skipping stats rewrite (heartbeat every %s)" % HEARTBEAT)
+        old_state = read_json(STATE, {})
+        if {k: v for k, v in old_state.items() if k != "lastSuccess"} != \
+           {k: v for k, v in state.items() if k != "lastSuccess"}:
+            write_if_changed(STATE, state)
     else:
         write_if_changed(STATS, stats)
+        write_if_changed(STATE, state)
     return exit_code
 
 
