@@ -1,15 +1,15 @@
 {
  "player": "#QUJL8CLUC",
  "cutoff": "2026-11-28T23:49:27Z",
- "trackedGames": 54,
+ "trackedGames": 55,
  "startingGames": 40,
  "startingStarPlayers": 12,
- "newestBattle": "2026-11-29T05:39:57Z",
+ "newestBattle": "2026-11-29T05:43:29Z",
  "totals": {
   "wins": 41,
-  "losses": 52,
+  "losses": 53,
   "draws": 1,
-  "games": 94,
+  "games": 95,
   "starPlayers": 20
  },
  "brawlers": [
@@ -122,6 +122,15 @@
    "starPlayers": 1
   },
   {
+   "id": 16000005,
+   "name": "SPIKE",
+   "wins": 1,
+   "losses": 2,
+   "draws": 0,
+   "games": 3,
+   "starPlayers": 0
+  },
+  {
    "id": 16000049,
    "name": "BUZZ",
    "wins": 1,
@@ -133,15 +142,6 @@
   {
    "id": 16000076,
    "name": "KIT",
-   "wins": 1,
-   "losses": 1,
-   "draws": 0,
-   "games": 2,
-   "starPlayers": 0
-  },
-  {
-   "id": 16000005,
-   "name": "SPIKE",
    "wins": 1,
    "losses": 1,
    "draws": 0,
@@ -248,7 +248,7 @@
    "starPlayers": 0
   }
  ],
- "lastChecked": "2026-11-29T05:42:09Z",
+ "lastChecked": "2026-11-29T05:48:01Z",
  "lastError": null,
  "possibleGaps": 0
 }
