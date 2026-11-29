@@ -20,7 +20,10 @@
    "losses": 6,
    "draws": 0,
    "games": 11,
-   "starPlayers": 0
+   "starPlayers": 0,
+   "kills": 14,
+   "deaths": 13,
+   "kdGames": 8
   },
   {
    "id": 16000064,
@@ -29,7 +32,10 @@
    "losses": 5,
    "draws": 0,
    "games": 9,
-   "starPlayers": 3
+   "starPlayers": 3,
+   "kills": 3,
+   "deaths": 6,
+   "kdGames": 3
   },
   {
    "id": 16000050,
@@ -38,7 +44,10 @@
    "losses": 2,
    "draws": 1,
    "games": 9,
-   "starPlayers": 3
+   "starPlayers": 3,
+   "kills": 41,
+   "deaths": 12,
+   "kdGames": 7
   },
   {
    "id": 16000045,
@@ -47,7 +56,10 @@
    "losses": 3,
    "draws": 0,
    "games": 9,
-   "starPlayers": 4
+   "starPlayers": 4,
+   "kills": 30,
+   "deaths": 11,
+   "kdGames": 8
   },
   {
    "id": 16000023,
@@ -56,7 +68,10 @@
    "losses": 5,
    "draws": 0,
    "games": 8,
-   "starPlayers": 2
+   "starPlayers": 2,
+   "kills": 10,
+   "deaths": 8,
+   "kdGames": 5
   },
   {
    "id": 16000031,
@@ -65,7 +80,10 @@
    "losses": 5,
    "draws": 0,
    "games": 8,
-   "starPlayers": 1
+   "starPlayers": 1,
+   "kills": 16,
+   "deaths": 12,
+   "kdGames": 6
   },
   {
    "id": 16000041,
@@ -74,7 +92,10 @@
    "losses": 4,
    "draws": 0,
    "games": 5,
-   "starPlayers": 0
+   "starPlayers": 0,
+   "kills": 17,
+   "deaths": 9,
+   "kdGames": 5
   },
   {
    "id": 16000012,
@@ -83,7 +104,10 @@
    "losses": 4,
    "draws": 0,
    "games": 4,
-   "starPlayers": 0
+   "starPlayers": 0,
+   "kills": 8,
+   "deaths": 8,
+   "kdGames": 2
   },
   {
    "id": 16000081,
@@ -92,7 +116,10 @@
    "losses": 3,
    "draws": 0,
    "games": 4,
-   "starPlayers": 0
+   "starPlayers": 0,
+   "kills": 5,
+   "deaths": 7,
+   "kdGames": 3
   },
   {
    "id": 16000003,
@@ -101,7 +128,10 @@
    "losses": 2,
    "draws": 0,
    "games": 3,
-   "starPlayers": 2
+   "starPlayers": 2,
+   "kills": 0,
+   "deaths": 0,
+   "kdGames": 0
   },
   {
    "id": 16000002,
@@ -110,7 +140,10 @@
    "losses": 1,
    "draws": 0,
    "games": 3,
-   "starPlayers": 2
+   "starPlayers": 2,
+   "kills": 0,
+   "deaths": 0,
+   "kdGames": 0
   },
   {
    "id": 16000042,
@@ -119,7 +152,10 @@
    "losses": 2,
    "draws": 0,
    "games": 3,
-   "starPlayers": 1
+   "starPlayers": 1,
+   "kills": 2,
+   "deaths": 0,
+   "kdGames": 1
   },
   {
    "id": 16000005,
@@ -128,7 +164,10 @@
    "losses": 2,
    "draws": 0,
    "games": 3,
-   "starPlayers": 0
+   "starPlayers": 0,
+   "kills": 5,
+   "deaths": 3,
+   "kdGames": 1
   },
   {
    "id": 16000049,
@@ -137,7 +176,10 @@
    "losses": 1,
    "draws": 0,
    "games": 2,
-   "starPlayers": 0
+   "starPlayers": 0,
+   "kills": 0,
+   "deaths": 0,
+   "kdGames": 0
   },
   {
    "id": 16000076,
@@ -146,7 +188,10 @@
    "losses": 1,
    "draws": 0,
    "games": 2,
-   "starPlayers": 0
+   "starPlayers": 0,
+   "kills": 0,
+   "deaths": 2,
+   "kdGames": 1
   },
   {
    "id": 16000017,
@@ -155,7 +200,10 @@
    "losses": 0,
    "draws": 0,
    "games": 2,
-   "starPlayers": 0
+   "starPlayers": 0,
+   "kills": 8,
+   "deaths": 8,
+   "kdGames": 2
   },
   {
    "id": 16000046,
@@ -164,7 +212,10 @@
    "losses": 1,
    "draws": 0,
    "games": 1,
-   "starPlayers": 0
+   "starPlayers": 0,
+   "kills": 2,
+   "deaths": 2,
+   "kdGames": 1
   },
   {
    "id": 16000001,
@@ -173,7 +224,10 @@
    "losses": 0,
    "draws": 0,
    "games": 1,
-   "starPlayers": 1
+   "starPlayers": 1,
+   "kills": 0,
+   "deaths": 0,
+   "kdGames": 0
   },
   {
    "id": 16000018,
@@ -182,7 +236,10 @@
    "losses": 1,
    "draws": 0,
    "games": 1,
-   "starPlayers": 0
+   "starPlayers": 0,
+   "kills": 0,
+   "deaths": 0,
+   "kdGames": 0
   },
   {
    "id": 16000056,
@@ -191,7 +248,10 @@
    "losses": 0,
    "draws": 0,
    "games": 1,
-   "starPlayers": 0
+   "starPlayers": 0,
+   "kills": 0,
+   "deaths": 0,
+   "kdGames": 0
   },
   {
    "id": 16000035,
@@ -200,7 +260,10 @@
    "losses": 1,
    "draws": 0,
    "games": 1,
-   "starPlayers": 0
+   "starPlayers": 0,
+   "kills": 0,
+   "deaths": 0,
+   "kdGames": 0
   },
   {
    "id": 16000034,
@@ -209,7 +272,10 @@
    "losses": 1,
    "draws": 0,
    "games": 1,
-   "starPlayers": 0
+   "starPlayers": 0,
+   "kills": 0,
+   "deaths": 0,
+   "kdGames": 0
   },
   {
    "id": 16000052,
@@ -218,7 +284,10 @@
    "losses": 1,
    "draws": 0,
    "games": 1,
-   "starPlayers": 0
+   "starPlayers": 0,
+   "kills": 4,
+   "deaths": 2,
+   "kdGames": 1
   },
   {
    "id": 16000044,
@@ -227,7 +296,10 @@
    "losses": 1,
    "draws": 0,
    "games": 1,
-   "starPlayers": 0
+   "starPlayers": 0,
+   "kills": 0,
+   "deaths": 0,
+   "kdGames": 0
   },
   {
    "id": 16000028,
@@ -236,7 +308,10 @@
    "losses": 0,
    "draws": 0,
    "games": 1,
-   "starPlayers": 1
+   "starPlayers": 1,
+   "kills": 0,
+   "deaths": 0,
+   "kdGames": 0
   },
   {
    "id": 16000047,
@@ -245,10 +320,13 @@
    "losses": 1,
    "draws": 0,
    "games": 1,
-   "starPlayers": 0
+   "starPlayers": 0,
+   "kills": 5,
+   "deaths": 2,
+   "kdGames": 1
   }
  ],
- "lastChecked": "2026-11-29T19:24:35Z",
+ "lastChecked": "2026-11-29T20:39:15Z",
  "lastError": null,
  "possibleGaps": 0
 }
