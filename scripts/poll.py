@@ -283,13 +283,7 @@ def build_stats(config, battles, brawler_list, tag):
             row["starPlayers"] += 1
         tracked += 1
 
-    starting = 0
-    for raw_name, rec in (config.get("startingTotals") or {}).items():
-        try:
-            w, l, d = parse_record(rec)
-        except ValueError as e:
-            log("warning", "startingTotals[%r]: %s; ignored" % (raw_name, e))
-            continue
+    def starting_row(raw_name, section):
         n = norm_name(raw_name)
         bid = id_by_name.get(n)
         canonical = raw_name
@@ -300,7 +294,7 @@ def build_stats(config, battles, brawler_list, tag):
                 bid = id_by_name[cands[0]]
                 n = cands[0]
             else:
-                log("warning", "startingTotals: no brawler named %r found (no icon)" % raw_name)
+                log("warning", "%s: no brawler named %r found (no icon)" % (section, raw_name))
         for b in brawler_list:
             if b["id"] == bid:
                 canonical = b["name"]
@@ -308,11 +302,31 @@ def build_stats(config, battles, brawler_list, tag):
         row = rows.get(key) if key else None
         if row is None:
             row = row_for(bid, canonical)
+        return row
+
+    starting = 0
+    for raw_name, rec in (config.get("startingTotals") or {}).items():
+        try:
+            w, l, d = parse_record(rec)
+        except ValueError as e:
+            log("warning", "startingTotals[%r]: %s; ignored" % (raw_name, e))
+            continue
+        row = starting_row(raw_name, "startingTotals")
         row["wins"] += w
         row["losses"] += l
         row["draws"] += d
         row["games"] += w + l + d
         starting += w + l + d
+
+    starting_stars = 0
+    for raw_name, n_stars in (config.get("startingStarPlayers") or {}).items():
+        try:
+            n_stars = int(n_stars)
+        except (TypeError, ValueError):
+            log("warning", "startingStarPlayers[%r]: expected a number, got %r; ignored" % (raw_name, n_stars))
+            continue
+        starting_row(raw_name, "startingStarPlayers")["starPlayers"] += n_stars
+        starting_stars += n_stars
 
     brawlers = sorted(rows.values(), key=lambda r: (-r["games"], r["name"]))
     totals = {k: sum(r[k] for r in brawlers) for k in ("wins", "losses", "draws", "games", "starPlayers")}
@@ -321,6 +335,7 @@ def build_stats(config, battles, brawler_list, tag):
         "cutoff": config.get("cutoff"),
         "trackedGames": tracked,
         "startingGames": starting,
+        "startingStarPlayers": starting_stars,
         "newestBattle": iso(newest) if newest else None,
         "totals": totals,
         "brawlers": brawlers,

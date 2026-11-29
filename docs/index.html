@@ -198,7 +198,7 @@
       var foot = [];
       if (t.draws) foot.push("Draws count as games but not toward win %.");
       foot.push("Faded: " + FEW + " or fewer games.");
-      if (s.startingGames) foot.push("Star Player counts tracked games only.");
+      if (s.startingGames && !s.startingStarPlayers) foot.push("Star Player counts tracked games only.");
       if (s.startingGames) foot.push("Includes " + s.startingGames + " games from before " + new Date(s.cutoff).toLocaleDateString() + ".");
       if (s.possibleGaps) foot.push(s.possibleGaps + " possible gap" + (s.possibleGaps > 1 ? "s" : "") + " in tracking.");
       document.getElementById("foot").textContent = foot.join(" ");

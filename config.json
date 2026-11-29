@@ -27,5 +27,17 @@
     "Byron": "0-2",
     "Griff": "1-1",
     "Eve": "1-0"
+  },
+
+  "_startingStarPlayersHelp": "Ranked Star Players from the same games as startingTotals (before cutoff). Brawler name: count.",
+  "startingStarPlayers": {
+    "Brock": 2,
+    "Sandy": 1,
+    "Leon": 1,
+    "Gray": 3,
+    "Bull": 2,
+    "Colt": 1,
+    "Byron": 1,
+    "Griff": 1
   }
 }
