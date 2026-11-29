@@ -13,7 +13,8 @@
     "losses": 53,
     "draws": 1,
     "games": 95,
-    "starPlayers": 20
+    "starPlayers": 20,
+    "starGames": 69
    },
    "brawlers": [
     {
@@ -24,6 +25,7 @@
      "draws": 0,
      "games": 11,
      "starPlayers": 0,
+     "starGames": 6,
      "kills": 21,
      "deaths": 17,
      "kdGames": 11
@@ -36,6 +38,7 @@
      "draws": 0,
      "games": 9,
      "starPlayers": 3,
+     "starGames": 8,
      "kills": 22,
      "deaths": 17,
      "kdGames": 9
@@ -48,6 +51,7 @@
      "draws": 1,
      "games": 9,
      "starPlayers": 3,
+     "starGames": 5,
      "kills": 48,
      "deaths": 13,
      "kdGames": 9
@@ -60,6 +64,7 @@
      "draws": 0,
      "games": 9,
      "starPlayers": 4,
+     "starGames": 5,
      "kills": 31,
      "deaths": 14,
      "kdGames": 9
@@ -72,6 +77,7 @@
      "draws": 0,
      "games": 8,
      "starPlayers": 2,
+     "starGames": 5,
      "kills": 16,
      "deaths": 13,
      "kdGames": 8
@@ -84,6 +90,7 @@
      "draws": 0,
      "games": 8,
      "starPlayers": 1,
+     "starGames": 5,
      "kills": 28,
      "deaths": 23,
      "kdGames": 8
@@ -96,6 +103,7 @@
      "draws": 0,
      "games": 5,
      "starPlayers": 0,
+     "starGames": 2,
      "kills": 17,
      "deaths": 9,
      "kdGames": 5
@@ -108,6 +116,7 @@
      "draws": 0,
      "games": 4,
      "starPlayers": 0,
+     "starGames": 3,
      "kills": 13,
      "deaths": 16,
      "kdGames": 4
@@ -120,6 +129,7 @@
      "draws": 0,
      "games": 4,
      "starPlayers": 0,
+     "starGames": 3,
      "kills": 6,
      "deaths": 9,
      "kdGames": 4
@@ -132,6 +142,7 @@
      "draws": 0,
      "games": 3,
      "starPlayers": 2,
+     "starGames": 3,
      "kills": 7,
      "deaths": 4,
      "kdGames": 3
@@ -144,6 +155,7 @@
      "draws": 0,
      "games": 3,
      "starPlayers": 2,
+     "starGames": 3,
      "kills": 16,
      "deaths": 6,
      "kdGames": 3
@@ -156,6 +168,7 @@
      "draws": 0,
      "games": 3,
      "starPlayers": 1,
+     "starGames": 3,
      "kills": 12,
      "deaths": 7,
      "kdGames": 3
@@ -168,6 +181,7 @@
      "draws": 0,
      "games": 3,
      "starPlayers": 0,
+     "starGames": 3,
      "kills": 19,
      "deaths": 12,
      "kdGames": 3
@@ -180,6 +194,7 @@
      "draws": 0,
      "games": 2,
      "starPlayers": 0,
+     "starGames": 2,
      "kills": 11,
      "deaths": 8,
      "kdGames": 2
@@ -192,6 +207,7 @@
      "draws": 0,
      "games": 2,
      "starPlayers": 0,
+     "starGames": 2,
      "kills": 2,
      "deaths": 5,
      "kdGames": 2
@@ -204,6 +220,7 @@
      "draws": 0,
      "games": 2,
      "starPlayers": 0,
+     "starGames": 1,
      "kills": 8,
      "deaths": 8,
      "kdGames": 2
@@ -216,6 +233,7 @@
      "draws": 0,
      "games": 1,
      "starPlayers": 0,
+     "starGames": 1,
      "kills": 2,
      "deaths": 2,
      "kdGames": 1
@@ -228,6 +246,7 @@
      "draws": 0,
      "games": 1,
      "starPlayers": 1,
+     "starGames": 1,
      "kills": 0,
      "deaths": 0,
      "kdGames": 1
@@ -240,6 +259,7 @@
      "draws": 0,
      "games": 1,
      "starPlayers": 0,
+     "starGames": 1,
      "kills": 2,
      "deaths": 3,
      "kdGames": 1
@@ -252,6 +272,7 @@
      "draws": 0,
      "games": 1,
      "starPlayers": 0,
+     "starGames": 1,
      "kills": 3,
      "deaths": 1,
      "kdGames": 1
@@ -264,6 +285,7 @@
      "draws": 0,
      "games": 1,
      "starPlayers": 0,
+     "starGames": 1,
      "kills": 5,
      "deaths": 4,
      "kdGames": 1
@@ -276,6 +298,7 @@
      "draws": 0,
      "games": 1,
      "starPlayers": 0,
+     "starGames": 1,
      "kills": 3,
      "deaths": 0,
      "kdGames": 1
@@ -288,6 +311,7 @@
      "draws": 0,
      "games": 1,
      "starPlayers": 0,
+     "starGames": 1,
      "kills": 4,
      "deaths": 2,
      "kdGames": 1
@@ -300,6 +324,7 @@
      "draws": 0,
      "games": 1,
      "starPlayers": 0,
+     "starGames": 1,
      "kills": 3,
      "deaths": 2,
      "kdGames": 1
@@ -312,6 +337,7 @@
      "draws": 0,
      "games": 1,
      "starPlayers": 1,
+     "starGames": 1,
      "kills": 4,
      "deaths": 0,
      "kdGames": 1
@@ -324,6 +350,7 @@
      "draws": 0,
      "games": 1,
      "starPlayers": 0,
+     "starGames": 1,
      "kills": 5,
      "deaths": 2,
      "kdGames": 1
@@ -1075,7 +1102,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-11-29T22:56:53Z",
+   "lastChecked": "2026-11-29T23:38:01Z",
    "lastError": null,
    "possibleGaps": 0
   },
@@ -1092,7 +1119,8 @@
     "losses": 32,
     "draws": 1,
     "games": 55,
-    "starPlayers": 0
+    "starPlayers": 0,
+    "starGames": 29
    },
    "brawlers": [
     {
@@ -1103,6 +1131,7 @@
      "draws": 0,
      "games": 8,
      "starPlayers": 0,
+     "starGames": 4,
      "kills": 13,
      "deaths": 14,
      "kdGames": 8
@@ -1115,6 +1144,7 @@
      "draws": 0,
      "games": 6,
      "starPlayers": 0,
+     "starGames": 3,
      "kills": 8,
      "deaths": 9,
      "kdGames": 6
@@ -1127,6 +1157,7 @@
      "draws": 0,
      "games": 5,
      "starPlayers": 0,
+     "starGames": 2,
      "kills": 4,
      "deaths": 10,
      "kdGames": 5
@@ -1139,6 +1170,7 @@
      "draws": 0,
      "games": 5,
      "starPlayers": 0,
+     "starGames": 3,
      "kills": 2,
      "deaths": 5,
      "kdGames": 5
@@ -1151,6 +1183,7 @@
      "draws": 0,
      "games": 4,
      "starPlayers": 0,
+     "starGames": 2,
      "kills": 7,
      "deaths": 9,
      "kdGames": 4
@@ -1163,6 +1196,7 @@
      "draws": 0,
      "games": 4,
      "starPlayers": 0,
+     "starGames": 2,
      "kills": 3,
      "deaths": 7,
      "kdGames": 4
@@ -1175,6 +1209,7 @@
      "draws": 0,
      "games": 4,
      "starPlayers": 0,
+     "starGames": 2,
      "kills": 3,
      "deaths": 10,
      "kdGames": 4
@@ -1187,6 +1222,7 @@
      "draws": 0,
      "games": 3,
      "starPlayers": 0,
+     "starGames": 2,
      "kills": 8,
      "deaths": 3,
      "kdGames": 3
@@ -1199,6 +1235,7 @@
      "draws": 1,
      "games": 3,
      "starPlayers": 0,
+     "starGames": 1,
      "kills": 7,
      "deaths": 3,
      "kdGames": 3
@@ -1211,6 +1248,7 @@
      "draws": 0,
      "games": 3,
      "starPlayers": 0,
+     "starGames": 2,
      "kills": 16,
      "deaths": 7,
      "kdGames": 3
@@ -1223,6 +1261,7 @@
      "draws": 0,
      "games": 3,
      "starPlayers": 0,
+     "starGames": 1,
      "kills": 7,
      "deaths": 4,
      "kdGames": 3
@@ -1235,6 +1274,7 @@
      "draws": 0,
      "games": 2,
      "starPlayers": 0,
+     "starGames": 1,
      "kills": 0,
      "deaths": 2,
      "kdGames": 2
@@ -1247,6 +1287,7 @@
      "draws": 0,
      "games": 2,
      "starPlayers": 0,
+     "starGames": 1,
      "kills": 4,
      "deaths": 5,
      "kdGames": 2
@@ -1259,6 +1300,7 @@
      "draws": 0,
      "games": 1,
      "starPlayers": 0,
+     "starGames": 1,
      "kills": 3,
      "deaths": 7,
      "kdGames": 1
@@ -1271,6 +1313,7 @@
      "draws": 0,
      "games": 1,
      "starPlayers": 0,
+     "starGames": 1,
      "kills": 3,
      "deaths": 4,
      "kdGames": 1
@@ -1283,6 +1326,7 @@
      "draws": 0,
      "games": 1,
      "starPlayers": 0,
+     "starGames": 1,
      "kills": 5,
      "deaths": 3,
      "kdGames": 1
@@ -2042,7 +2086,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-11-29T22:56:53Z",
+   "lastChecked": "2026-11-29T23:38:01Z",
    "lastError": null,
    "possibleGaps": 0
   }
