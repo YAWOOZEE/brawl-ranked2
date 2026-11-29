@@ -3,12 +3,14 @@
  "cutoff": "2026-11-28T23:49:27Z",
  "trackedGames": 25,
  "startingGames": 40,
+ "startingStarPlayers": 12,
  "newestBattle": "2026-11-29T01:12:54Z",
  "totals": {
   "wins": 31,
   "losses": 33,
   "draws": 1,
-  "games": 65
+  "games": 65,
+  "starPlayers": 17
  },
  "brawlers": [
   {
@@ -17,7 +19,8 @@
    "wins": 5,
    "losses": 2,
    "draws": 1,
-   "games": 8
+   "games": 8,
+   "starPlayers": 2
   },
   {
    "id": 16000067,
@@ -25,7 +28,8 @@
    "wins": 4,
    "losses": 4,
    "draws": 0,
-   "games": 8
+   "games": 8,
+   "starPlayers": 0
   },
   {
    "id": 16000064,
@@ -33,7 +37,8 @@
    "wins": 3,
    "losses": 3,
    "draws": 0,
-   "games": 6
+   "games": 6,
+   "starPlayers": 3
   },
   {
    "id": 16000023,
@@ -41,7 +46,8 @@
    "wins": 3,
    "losses": 3,
    "draws": 0,
-   "games": 6
+   "games": 6,
+   "starPlayers": 2
   },
   {
    "id": 16000031,
@@ -49,7 +55,8 @@
    "wins": 3,
    "losses": 3,
    "draws": 0,
-   "games": 6
+   "games": 6,
+   "starPlayers": 1
   },
   {
    "id": 16000045,
@@ -57,7 +64,8 @@
    "wins": 3,
    "losses": 3,
    "draws": 0,
-   "games": 6
+   "games": 6,
+   "starPlayers": 2
   },
   {
    "id": 16000003,
@@ -65,7 +73,8 @@
    "wins": 1,
    "losses": 2,
    "draws": 0,
-   "games": 3
+   "games": 3,
+   "starPlayers": 2
   },
   {
    "id": 16000002,
@@ -73,7 +82,8 @@
    "wins": 2,
    "losses": 1,
    "draws": 0,
-   "games": 3
+   "games": 3,
+   "starPlayers": 2
   },
   {
    "id": 16000081,
@@ -81,7 +91,8 @@
    "wins": 1,
    "losses": 2,
    "draws": 0,
-   "games": 3
+   "games": 3,
+   "starPlayers": 0
   },
   {
    "id": 16000049,
@@ -89,7 +100,8 @@
    "wins": 1,
    "losses": 1,
    "draws": 0,
-   "games": 2
+   "games": 2,
+   "starPlayers": 0
   },
   {
    "id": 16000042,
@@ -97,7 +109,8 @@
    "wins": 0,
    "losses": 2,
    "draws": 0,
-   "games": 2
+   "games": 2,
+   "starPlayers": 1
   },
   {
    "id": 16000012,
@@ -105,7 +118,8 @@
    "wins": 0,
    "losses": 2,
    "draws": 0,
-   "games": 2
+   "games": 2,
+   "starPlayers": 0
   },
   {
    "id": 16000005,
@@ -113,7 +127,8 @@
    "wins": 1,
    "losses": 1,
    "draws": 0,
-   "games": 2
+   "games": 2,
+   "starPlayers": 0
   },
   {
    "id": 16000001,
@@ -121,7 +136,8 @@
    "wins": 1,
    "losses": 0,
    "draws": 0,
-   "games": 1
+   "games": 1,
+   "starPlayers": 1
   },
   {
    "id": 16000018,
@@ -129,7 +145,8 @@
    "wins": 0,
    "losses": 1,
    "draws": 0,
-   "games": 1
+   "games": 1,
+   "starPlayers": 0
   },
   {
    "id": 16000056,
@@ -137,7 +154,8 @@
    "wins": 1,
    "losses": 0,
    "draws": 0,
-   "games": 1
+   "games": 1,
+   "starPlayers": 0
   },
   {
    "id": 16000035,
@@ -145,7 +163,8 @@
    "wins": 0,
    "losses": 1,
    "draws": 0,
-   "games": 1
+   "games": 1,
+   "starPlayers": 0
   },
   {
    "id": 16000034,
@@ -153,7 +172,8 @@
    "wins": 0,
    "losses": 1,
    "draws": 0,
-   "games": 1
+   "games": 1,
+   "starPlayers": 0
   },
   {
    "id": 16000076,
@@ -161,7 +181,8 @@
    "wins": 1,
    "losses": 0,
    "draws": 0,
-   "games": 1
+   "games": 1,
+   "starPlayers": 0
   },
   {
    "id": 16000044,
@@ -169,7 +190,8 @@
    "wins": 0,
    "losses": 1,
    "draws": 0,
-   "games": 1
+   "games": 1,
+   "starPlayers": 0
   },
   {
    "id": 16000028,
@@ -177,10 +199,11 @@
    "wins": 1,
    "losses": 0,
    "draws": 0,
-   "games": 1
+   "games": 1,
+   "starPlayers": 1
   }
  ],
- "lastChecked": "2026-11-29T03:29:21Z",
+ "lastChecked": "2026-11-29T03:44:14Z",
  "lastError": null,
  "possibleGaps": 0
 }
