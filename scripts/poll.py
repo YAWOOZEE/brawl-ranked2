@@ -283,6 +283,8 @@ def build_stats(config, battles, brawler_list, tag):
 
     tracked = 0
     matchups = {}  # enemy brawler key -> {id, name, wins, losses, draws, games}; tracked games only
+    maps = {}      # map key -> {id, map, mode, modeId, W/L/D/games, brawlers: {key -> my brawler row}}
+    maps_skipped = 0
     newest = None
     for b in battles:
         bt = parse_battle_time(b["battleTime"])
@@ -314,6 +316,24 @@ def build_stats(config, battles, brawler_list, tag):
                                            "wins": 0, "losses": 0, "draws": 0, "games": 0})
             m[outcome] += 1
             m["games"] += 1
+        # Map: event.map / event.mode live on the battle entry itself, not inside "battle".
+        ev = b.get("event") or {}
+        map_name = ev.get("map")
+        if map_name:
+            mode = ev.get("mode") or (b.get("battle") or {}).get("mode") or "unknown"
+            mp_key = str(ev.get("id") or "%s|%s" % (map_name, mode))
+            mp = maps.setdefault(mp_key, {"id": ev.get("id"), "map": map_name, "mode": mode,
+                                          "modeId": ev.get("modeId"), "wins": 0, "losses": 0,
+                                          "draws": 0, "games": 0, "brawlers": {}})
+            mp[outcome] += 1
+            mp["games"] += 1
+            bkey = str(br.get("id") or "name:" + norm_name(br.get("name", "?")))
+            mb = mp["brawlers"].setdefault(bkey, {"id": br.get("id"), "name": br.get("name", "?"),
+                                                  "wins": 0, "losses": 0, "draws": 0, "games": 0})
+            mb[outcome] += 1
+            mb["games"] += 1
+        else:
+            maps_skipped += 1
         tracked += 1
 
     def starting_row(raw_name, section):
@@ -384,6 +404,14 @@ def build_stats(config, battles, brawler_list, tag):
         row["kdGames"] += n_games
         starting_kd_games += n_games
 
+    if maps_skipped:
+        log("notice", "Maps: skipped %d ranked game(s) with no map name" % maps_skipped)
+    map_rows = []
+    for mp in sorted(maps.values(), key=lambda r: (-r["games"], r["map"])):
+        mp = dict(mp)
+        mp["brawlers"] = sorted(mp["brawlers"].values(), key=lambda r: (-r["games"], r["name"]))
+        map_rows.append(mp)
+
     brawlers = sorted(rows.values(), key=lambda r: (-r["games"], r["name"]))
     totals = {k: sum(r[k] for r in brawlers) for k in ("wins", "losses", "draws", "games", "starPlayers")}
     return {
@@ -397,6 +425,8 @@ def build_stats(config, battles, brawler_list, tag):
         "totals": totals,
         "brawlers": brawlers,
         "matchups": sorted(matchups.values(), key=lambda r: (-r["games"], r["name"])),
+        "maps": map_rows,
+        "mapsSkipped": maps_skipped,
     }
 
 

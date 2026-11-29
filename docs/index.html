@@ -83,6 +83,18 @@
   .tabs button:hover { color: var(--text); }
   .tabs button[aria-selected="true"] { background: var(--hover); color: var(--text); }
   .empty { padding: 16px 10px; color: var(--muted); font-size: 13px; text-align: left; }
+  .mode { display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; }
+  .mode img { width: 20px; height: 20px; object-fit: contain; flex: none; }
+  tr.expandable { cursor: pointer; }
+  tr.expandable:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .chev { display: inline-block; width: 12px; color: var(--muted); font-size: 11px; transition: transform .15s; }
+  tr[aria-expanded="true"] .chev { transform: rotate(90deg); }
+  tr.detail:hover { background: none; }
+  tr.detail > td { padding: 0 10px 12px 32px; }
+  .sub { border: 1px solid var(--line); border-radius: 8px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+  .sub thead th { font-size: 11px; }
+  .sub td, .sub th { padding: 6px 8px; }
+  .sub .b img, .sub .b .ph { width: 24px; height: 24px; }
   @media (max-width: 420px) {
     table { font-size: 14px; }
     th, td { padding: 8px 4px; }
@@ -95,6 +107,8 @@
     .sm { display: inline; }
     .stat { padding: 10px 12px; }
     .stat .v { font-size: 22px; }
+    tr.detail > td { padding: 0 6px 10px 14px; }
+    .sub td, .sub th { padding: 6px 5px; }
   }
 </style>
 </head>
@@ -114,6 +128,7 @@
   <div class="tabs" role="tablist">
     <button type="button" role="tab" data-tab="brawlers" aria-selected="true">Brawlers</button>
     <button type="button" role="tab" data-tab="matchups" aria-selected="false">Matchups</button>
+    <button type="button" role="tab" data-tab="maps" aria-selected="false">Maps</button>
   </div>
 
   <section id="tab-brawlers" role="tabpanel">
@@ -152,6 +167,25 @@
     </table>
   </div>
   <p class="foot" id="foot-m"></p>
+  </section>
+
+  <section id="tab-maps" role="tabpanel" hidden>
+  <div class="wrap">
+    <table id="t-maps">
+      <thead>
+        <tr>
+          <th data-k="name">Map</th>
+          <th data-k="mode">Mode</th>
+          <th data-k="games">Games</th>
+          <th data-k="wins">W</th>
+          <th data-k="losses">L</th>
+          <th data-k="pct">Win %</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="foot" id="foot-maps"></p>
   </section>
 </main>
 
@@ -200,38 +234,79 @@
   }
 
   // A sortable table: same sort rules, dimming and header arrows for every table.
-  function Table(id, rowHtml) {
-    var self = this;
-    this.el = document.getElementById(id);
-    this.rows = [];
-    this.sort = { k: "games", dir: -1 };
-    this.rowHtml = rowHtml;
-    this.el.querySelectorAll("thead th").forEach(function (th) {
-      th.addEventListener("click", function () {
-        var k = th.dataset.k, s = self.sort;
-        self.sort = s.k === k ? { k: k, dir: -s.dir } : { k: k, dir: k === "name" ? 1 : -1 };
-        self.render();
-      });
-    });
-  }
-  Table.prototype.render = function () {
-    var k = this.sort.k, dir = this.sort.dir, self = this;
-    this.rows.sort(function (a, b) {
+  var TEXT_KEYS = { name: 1, mode: 1 };  // sorted A-Z first; everything else high-to-low first
+  function sortRows(rows, k, dir) {
+    rows.sort(function (a, b) {
+      if (TEXT_KEYS[k]) {
+        var sa = k === "name" ? a.display : a[k + "Display"], sb = k === "name" ? b.display : b[k + "Display"];
+        return dir * sa.localeCompare(sb) || (b.games - a.games) || a.display.localeCompare(b.display);
+      }
       var x = val(a, k), y = val(b, k);
-      if (k === "name") return dir * a.display.localeCompare(b.display);
       if (x === null && y !== null) return 1;
       if (y === null && x !== null) return -1;
       if (x !== y) return dir * (x - y);
       return (b.games - a.games) || a.display.localeCompare(b.display);
     });
-    this.el.querySelectorAll("thead th").forEach(function (th) {
-      if (th.dataset.k === k) th.setAttribute("aria-sort", dir < 0 ? "descending" : "ascending");
+  }
+  function markSorted(ths, attr, k, dir) {
+    ths.forEach(function (th) {
+      if (th.dataset[attr] === k) th.setAttribute("aria-sort", dir < 0 ? "descending" : "ascending");
       else th.removeAttribute("aria-sort");
     });
-    var cols = this.el.querySelectorAll("thead th").length;
-    this.el.querySelector("tbody").innerHTML = this.rows.length
+  }
+  function nextSort(s, k) { return s.k === k ? { k: k, dir: -s.dir } : { k: k, dir: TEXT_KEYS[k] ? 1 : -1 }; }
+
+  // A sortable table: same sort rules, dimming and header arrows for every table.
+  // opts.detailHtml + opts.keyOf make rows expandable (click/Enter/Space toggles a detail row).
+  function Table(id, rowHtml, opts) {
+    var self = this;
+    opts = opts || {};
+    this.el = document.getElementById(id);
+    this.rows = [];
+    this.sort = { k: "games", dir: -1 };
+    this.rowHtml = rowHtml;
+    this.detailHtml = opts.detailHtml;
+    this.keyOf = opts.keyOf;
+    this.expanded = {};
+    this.el.querySelectorAll(":scope > thead th").forEach(function (th) {
+      th.addEventListener("click", function () {
+        self.sort = nextSort(self.sort, th.dataset.k);
+        self.render();
+      });
+    });
+    if (this.detailHtml) {
+      var tbody = this.el.querySelector(":scope > tbody");
+      var toggle = function (tr) {
+        var key = tr.dataset.key;
+        if (self.expanded[key]) delete self.expanded[key]; else self.expanded[key] = true;
+        self.render();
+        var again = tbody.querySelector('tr.expandable[data-key="' + CSS.escape(key) + '"]');
+        if (again) again.focus({ preventScroll: true });
+      };
+      tbody.addEventListener("click", function (e) {
+        if (opts.onDetailClick && opts.onDetailClick(e)) return;
+        var tr = e.target.closest("tr.expandable");
+        if (tr && tr.parentNode === tbody) toggle(tr);
+      });
+      tbody.addEventListener("keydown", function (e) {
+        var tr = e.target.closest("tr.expandable");
+        if (tr && tr.parentNode === tbody && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(tr); }
+      });
+    }
+  }
+  Table.prototype.render = function () {
+    var k = this.sort.k, dir = this.sort.dir, self = this;
+    sortRows(this.rows, k, dir);
+    markSorted(this.el.querySelectorAll(":scope > thead th"), "k", k, dir);
+    var cols = this.el.querySelectorAll(":scope > thead th").length;
+    this.el.querySelector(":scope > tbody").innerHTML = this.rows.length
       ? this.rows.map(function (r) {
-          return '<tr class="' + (r.games <= FEW ? "few" : "") + '">' + self.rowHtml(r) + "</tr>";
+          var few = r.games <= FEW ? "few" : "";
+          if (!self.detailHtml) return '<tr class="' + few + '">' + self.rowHtml(r) + "</tr>";
+          var key = self.keyOf(r), open = !!self.expanded[key];
+          return '<tr class="expandable ' + few + '" tabindex="0" data-key="' + esc(key) + '" aria-expanded="' + open + '">' +
+            self.rowHtml(r) + "</tr>" +
+            (open ? '<tr class="detail"><td colspan="' + cols + '">' + self.detailHtml(r) + "</td></tr>" : "");
         }).join("")
       : '<tr><td class="empty" colspan="' + cols + '">No games yet.</td></tr>';
   };
@@ -249,21 +324,54 @@
       "<td>" + r.wins + "</td><td>" + r.losses + "</td>" + pctCell(r);
   });
 
-  // Tabs; #matchups in the URL opens that tab directly.
+  // Maps: each map row expands into my brawlers on that map (one shared sort for all of them).
+  var subSort = { k: "games", dir: -1 };
+  var SUB_COLS = [["name", "Brawler"], ["games", "Games"], ["wins", "W"], ["losses", "L"], ["pct", "Win %"]];
+  function modeIcon(r) {
+    return r.modeId === null || r.modeId === undefined ? ""
+      : '<img src="https://cdn.brawlify.com/game-modes/regular/' + (48000000 + r.modeId) + '.png" alt="" loading="lazy" onerror="this.remove()">';
+  }
+  var maps = new Table("t-maps", function (r) {
+    return '<td><span class="chev" aria-hidden="true">▸</span> ' + esc(r.display) + "</td>" +
+      '<td title="' + esc(r.modeDisplay) + '"><span class="mode">' + modeIcon(r) + '<span class="lg">' + esc(r.modeDisplay) + "</span></span></td>" +
+      gamesCell(r) + "<td>" + r.wins + "</td><td>" + r.losses + "</td>" + pctCell(r);
+  }, {
+    keyOf: function (r) { return String(r.id || r.map + "|" + r.mode); },
+    detailHtml: function (r) {
+      sortRows(r.brawlers, subSort.k, subSort.dir);
+      return '<table class="sub"><thead><tr>' + SUB_COLS.map(function (c) {
+          var s = c[0] === subSort.k ? ' aria-sort="' + (subSort.dir < 0 ? "descending" : "ascending") + '"' : "";
+          return '<th data-sk="' + c[0] + '"' + s + ">" + c[1] + "</th>";
+        }).join("") + "</tr></thead><tbody>" +
+        r.brawlers.map(function (b) {
+          return '<tr class="' + (b.games <= FEW ? "few" : "") + '">' + brawlerCell(b) + gamesCell(b) +
+            "<td>" + b.wins + "</td><td>" + b.losses + "</td>" + pctCell(b) + "</tr>";
+        }).join("") + "</tbody></table>";
+    },
+    onDetailClick: function (e) {
+      if (!e.target.closest("tr.detail")) return false;  // a map row: let it toggle
+      var th = e.target.closest("th[data-sk]");
+      if (th) { subSort = nextSort(subSort, th.dataset.sk); maps.render(); }
+      return true;  // clicks inside an open panel never collapse it
+    }
+  });
+
+  // Tabs; #matchups or #maps in the URL opens that tab directly.
+  var TABS = ["brawlers", "matchups", "maps"];
   function showTab(name) {
     document.querySelectorAll(".tabs button").forEach(function (b) {
       b.setAttribute("aria-selected", b.dataset.tab === name ? "true" : "false");
     });
-    document.getElementById("tab-brawlers").hidden = name !== "brawlers";
-    document.getElementById("tab-matchups").hidden = name !== "matchups";
+    TABS.forEach(function (t) { document.getElementById("tab-" + t).hidden = t !== name; });
   }
   document.querySelectorAll(".tabs button").forEach(function (b) {
     b.addEventListener("click", function () {
       showTab(b.dataset.tab);
-      try { history.replaceState(null, "", b.dataset.tab === "matchups" ? "#matchups" : location.pathname + location.search); } catch (e) {}
+      try { history.replaceState(null, "", b.dataset.tab === "brawlers" ? location.pathname + location.search : "#" + b.dataset.tab); } catch (e) {}
     });
   });
-  showTab(location.hash === "#matchups" ? "matchups" : "brawlers");
+  var fromHash = location.hash.slice(1);
+  showTab(TABS.indexOf(fromHash) > 0 ? fromHash : "brawlers");
 
   fetch("stats.json?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
@@ -305,6 +413,21 @@
       document.getElementById("foot-m").textContent = mFoot.join(" ");
       matchups.rows = m.map(function (r) { r.display = title(r.name); return r; });
       matchups.render();
+
+      var mp = s.maps || [];
+      var pFoot = ["Win % on each map from tracked games only (" + (s.trackedGames || 0) + " games)." +
+                   " Tap a map to see your brawlers on it."];
+      if (mp.some(function (r) { return r.draws; })) pFoot.push("Draws count as games but not toward win %.");
+      pFoot.push("Faded: " + FEW + " or fewer games.");
+      if (s.mapsSkipped) pFoot.push(s.mapsSkipped + " game" + (s.mapsSkipped > 1 ? "s" : "") + " had no map name and " + (s.mapsSkipped > 1 ? "are" : "is") + " not shown here.");
+      document.getElementById("foot-maps").textContent = pFoot.join(" ");
+      maps.rows = mp.map(function (r) {
+        r.display = r.map;
+        r.modeDisplay = title(String(r.mode).replace(/([a-z])([A-Z])/g, "$1 $2"));
+        r.brawlers.forEach(function (b) { b.display = title(b.name); });
+        return r;
+      });
+      maps.render();
     })
     .catch(function (e) {
       document.getElementById("meta").innerHTML = '<span class="warn">Could not load stats (' + esc(e.message) + ")</span>";
