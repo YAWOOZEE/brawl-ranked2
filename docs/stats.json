@@ -327,7 +327,377 @@
    "kdGames": 1
   }
  ],
- "lastChecked": "2026-11-29T20:51:38Z",
+ "matchups": [
+  {
+   "id": 16000081,
+   "name": "LILY",
+   "wins": 5,
+   "losses": 7,
+   "draws": 0,
+   "games": 12
+  },
+  {
+   "id": 16000005,
+   "name": "SPIKE",
+   "wins": 5,
+   "losses": 6,
+   "draws": 0,
+   "games": 11
+  },
+  {
+   "id": 16000061,
+   "name": "GUS",
+   "wins": 4,
+   "losses": 6,
+   "draws": 0,
+   "games": 10
+  },
+  {
+   "id": 16000050,
+   "name": "GRIFF",
+   "wins": 3,
+   "losses": 6,
+   "draws": 0,
+   "games": 9
+  },
+  {
+   "id": 16000065,
+   "name": "MANDY",
+   "wins": 1,
+   "losses": 8,
+   "draws": 0,
+   "games": 9
+  },
+  {
+   "id": 16000003,
+   "name": "BROCK",
+   "wins": 1,
+   "losses": 6,
+   "draws": 0,
+   "games": 7
+  },
+  {
+   "id": 16000004,
+   "name": "RICO",
+   "wins": 3,
+   "losses": 2,
+   "draws": 1,
+   "games": 6
+  },
+  {
+   "id": 16000002,
+   "name": "BULL",
+   "wins": 3,
+   "losses": 2,
+   "draws": 0,
+   "games": 5
+  },
+  {
+   "id": 16000063,
+   "name": "CHESTER",
+   "wins": 2,
+   "losses": 2,
+   "draws": 1,
+   "games": 5
+  },
+  {
+   "id": 16000039,
+   "name": "COLETTE",
+   "wins": 4,
+   "losses": 1,
+   "draws": 0,
+   "games": 5
+  },
+  {
+   "id": 16000064,
+   "name": "GRAY",
+   "wins": 2,
+   "losses": 3,
+   "draws": 0,
+   "games": 5
+  },
+  {
+   "id": 16000001,
+   "name": "COLT",
+   "wins": 2,
+   "losses": 2,
+   "draws": 0,
+   "games": 4
+  },
+  {
+   "id": 16000089,
+   "name": "MEEPLE",
+   "wins": 0,
+   "losses": 4,
+   "draws": 0,
+   "games": 4
+  },
+  {
+   "id": 16000075,
+   "name": "MICO",
+   "wins": 3,
+   "losses": 1,
+   "draws": 0,
+   "games": 4
+  },
+  {
+   "id": 16000103,
+   "name": "NAJIA",
+   "wins": 2,
+   "losses": 2,
+   "draws": 0,
+   "games": 4
+  },
+  {
+   "id": 16000107,
+   "name": "NORI",
+   "wins": 2,
+   "losses": 2,
+   "draws": 0,
+   "games": 4
+  },
+  {
+   "id": 16000047,
+   "name": "SQUEAK",
+   "wins": 3,
+   "losses": 0,
+   "draws": 1,
+   "games": 4
+  },
+  {
+   "id": 16000025,
+   "name": "CARL",
+   "wins": 2,
+   "losses": 1,
+   "draws": 0,
+   "games": 3
+  },
+  {
+   "id": 16000018,
+   "name": "DARRYL",
+   "wins": 1,
+   "losses": 2,
+   "draws": 0,
+   "games": 3
+  },
+  {
+   "id": 16000054,
+   "name": "FANG",
+   "wins": 0,
+   "losses": 3,
+   "draws": 0,
+   "games": 3
+  },
+  {
+   "id": 16000023,
+   "name": "LEON",
+   "wins": 0,
+   "losses": 3,
+   "draws": 0,
+   "games": 3
+  },
+  {
+   "id": 16000041,
+   "name": "LOU",
+   "wins": 1,
+   "losses": 2,
+   "draws": 0,
+   "games": 3
+  },
+  {
+   "id": 16000013,
+   "name": "POCO",
+   "wins": 3,
+   "losses": 0,
+   "draws": 0,
+   "games": 3
+  },
+  {
+   "id": 16000038,
+   "name": "SURGE",
+   "wins": 1,
+   "losses": 2,
+   "draws": 0,
+   "games": 3
+  },
+  {
+   "id": 16000022,
+   "name": "TICK",
+   "wins": 0,
+   "losses": 3,
+   "draws": 0,
+   "games": 3
+  },
+  {
+   "id": 16000110,
+   "name": "VINCE",
+   "wins": 2,
+   "losses": 1,
+   "draws": 0,
+   "games": 3
+  },
+  {
+   "id": 16000082,
+   "name": "BERRY",
+   "wins": 2,
+   "losses": 0,
+   "draws": 0,
+   "games": 2
+  },
+  {
+   "id": 16000014,
+   "name": "BO",
+   "wins": 1,
+   "losses": 1,
+   "draws": 0,
+   "games": 2
+  },
+  {
+   "id": 16000049,
+   "name": "BUZZ",
+   "wins": 0,
+   "losses": 2,
+   "draws": 0,
+   "games": 2
+  },
+  {
+   "id": 16000043,
+   "name": "EDGAR",
+   "wins": 0,
+   "losses": 2,
+   "draws": 0,
+   "games": 2
+  },
+  {
+   "id": 16000030,
+   "name": "EMZ",
+   "wins": 2,
+   "losses": 0,
+   "draws": 0,
+   "games": 2
+  },
+  {
+   "id": 16000007,
+   "name": "JESSIE",
+   "wins": 1,
+   "losses": 1,
+   "draws": 0,
+   "games": 2
+  },
+  {
+   "id": 16000097,
+   "name": "MINA",
+   "wins": 2,
+   "losses": 0,
+   "draws": 0,
+   "games": 2
+  },
+  {
+   "id": 16000015,
+   "name": "PIPER",
+   "wins": 0,
+   "losses": 2,
+   "draws": 0,
+   "games": 2
+  },
+  {
+   "id": 16000045,
+   "name": "STU",
+   "wins": 0,
+   "losses": 2,
+   "draws": 0,
+   "games": 2
+  },
+  {
+   "id": 16000017,
+   "name": "TARA",
+   "wins": 0,
+   "losses": 2,
+   "draws": 0,
+   "games": 2
+  },
+  {
+   "id": 16000051,
+   "name": "ASH",
+   "wins": 0,
+   "losses": 1,
+   "draws": 0,
+   "games": 1
+  },
+  {
+   "id": 16000029,
+   "name": "BEA",
+   "wins": 1,
+   "losses": 0,
+   "draws": 0,
+   "games": 1
+  },
+  {
+   "id": 16000046,
+   "name": "BELLE",
+   "wins": 0,
+   "losses": 1,
+   "draws": 0,
+   "games": 1
+  },
+  {
+   "id": 16000073,
+   "name": "CHUCK",
+   "wins": 0,
+   "losses": 1,
+   "draws": 0,
+   "games": 1
+  },
+  {
+   "id": 16000070,
+   "name": "CORDELIUS",
+   "wins": 0,
+   "losses": 1,
+   "draws": 0,
+   "games": 1
+  },
+  {
+   "id": 16000080,
+   "name": "DRACO",
+   "wins": 0,
+   "losses": 1,
+   "draws": 0,
+   "games": 1
+  },
+  {
+   "id": 16000010,
+   "name": "EL PRIMO",
+   "wins": 1,
+   "losses": 0,
+   "draws": 0,
+   "games": 1
+  },
+  {
+   "id": 16000101,
+   "name": "GLOWY",
+   "wins": 0,
+   "losses": 1,
+   "draws": 0,
+   "games": 1
+  },
+  {
+   "id": 16000048,
+   "name": "GROM",
+   "wins": 1,
+   "losses": 0,
+   "draws": 0,
+   "games": 1
+  },
+  {
+   "id": 16000019,
+   "name": "PENNY",
+   "wins": 0,
+   "losses": 1,
+   "draws": 0,
+   "games": 1
+  }
+ ],
+ "lastChecked": "2026-11-29T21:13:42Z",
  "lastError": null,
  "possibleGaps": 0
 }
