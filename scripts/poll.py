@@ -558,7 +558,8 @@ def build_duo(a, b, stores):
             tk = str(br.get("id") or "name:" + norm_name(br.get("name", "?")))
             th = thirds.setdefault(tk, {"id": br.get("id"), "name": br.get("name", "?"),
                                         "wins": 0, "losses": 0, "draws": 0, "games": 0,
-                                        "kills": 0, "deaths": 0, "kdGames": 0})
+                                        "kills": 0, "deaths": 0, "kdGames": 0,
+                                        "starPlayers": 0, "starGames": 0})
             th[outcome] += 1
             th["games"] += 1
             # The third's own kills/deaths in that game (K/D column).
@@ -567,6 +568,12 @@ def build_duo(a, b, stores):
                 th["kills"] += st["kills"]
                 th["deaths"] += st["deaths"]
                 th["kdGames"] += 1
+            # Star %: the third's Star Players out of games that awarded one (same rule as ours).
+            star_tag = ((item.get("battle") or {}).get("starPlayer") or {}).get("tag")
+            if star_tag:
+                th["starGames"] += 1
+                if norm_tag(star_tag) == t:
+                    th["starPlayers"] += 1
     order = lambda r: (-r["games"], r["name"], r.get("name2", ""))
     return {
         "players": [a, b],
