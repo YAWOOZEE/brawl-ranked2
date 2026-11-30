@@ -338,6 +338,15 @@ def parse_record(v):
     return parts[0], parts[1], parts[2] if len(parts) == 3 else 0
 
 
+def add_damage(row, st):
+    """Damage per kill = damage / kills, both taken from the SAME tracked games
+    (only games that report both), so pre-tracking kills never dilute it."""
+    if isinstance(st.get("damageDealt"), int) and isinstance(st.get("kills"), int):
+        row["damage"] += st["damageDealt"]
+        row["dmgKills"] += st["kills"]
+        row["dmgGames"] += 1
+
+
 def build_stats(config, battles, brawler_list, tag):
     cutoff = parse_iso(config["cutoff"]) if config.get("cutoff") else None
     rows = {}        # key -> row
@@ -347,7 +356,8 @@ def build_stats(config, battles, brawler_list, tag):
         key = str(bid) if bid else "name:" + norm_name(name)
         if key not in rows:
             rows[key] = {"id": bid, "name": name, "wins": 0, "losses": 0, "draws": 0, "games": 0, "starPlayers": 0, "starGames": 0,
-                         "kills": 0, "deaths": 0, "kdGames": 0}
+                         "kills": 0, "deaths": 0, "kdGames": 0,
+                         "damage": 0, "dmgKills": 0, "dmgGames": 0}
             name_index[norm_name(name)] = key
         return rows[key]
 
@@ -384,6 +394,7 @@ def build_stats(config, battles, brawler_list, tag):
             row["kills"] += st["kills"]
             row["deaths"] += st["deaths"]
             row["kdGames"] += 1
+        add_damage(row, st)
         outcome = {"victory": "wins", "defeat": "losses", "draw": "draws"}[result]
         for eb in enemy_brawlers(b, tag):
             mkey = str(eb.get("id") or "name:" + norm_name(eb.get("name", "?")))
@@ -559,7 +570,8 @@ def build_duo(a, b, stores):
             th = thirds.setdefault(tk, {"id": br.get("id"), "name": br.get("name", "?"),
                                         "wins": 0, "losses": 0, "draws": 0, "games": 0,
                                         "kills": 0, "deaths": 0, "kdGames": 0,
-                                        "starPlayers": 0, "starGames": 0})
+                                        "starPlayers": 0, "starGames": 0,
+                                        "damage": 0, "dmgKills": 0, "dmgGames": 0})
             th[outcome] += 1
             th["games"] += 1
             # The third's own kills/deaths in that game (K/D column).
@@ -568,6 +580,7 @@ def build_duo(a, b, stores):
                 th["kills"] += st["kills"]
                 th["deaths"] += st["deaths"]
                 th["kdGames"] += 1
+            add_damage(th, st)
             # Star %: the third's Star Players out of games that awarded one (same rule as ours).
             star_tag = ((item.get("battle") or {}).get("starPlayer") or {}).get("tag")
             if star_tag:
