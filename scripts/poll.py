@@ -557,9 +557,16 @@ def build_duo(a, b, stores):
             br = p.get("brawler") or {}
             tk = str(br.get("id") or "name:" + norm_name(br.get("name", "?")))
             th = thirds.setdefault(tk, {"id": br.get("id"), "name": br.get("name", "?"),
-                                        "wins": 0, "losses": 0, "draws": 0, "games": 0})
+                                        "wins": 0, "losses": 0, "draws": 0, "games": 0,
+                                        "kills": 0, "deaths": 0, "kdGames": 0})
             th[outcome] += 1
             th["games"] += 1
+            # The third's own kills/deaths in that game (K/D column).
+            st = p.get("stats") or {}
+            if isinstance(st.get("kills"), int) and isinstance(st.get("deaths"), int):
+                th["kills"] += st["kills"]
+                th["deaths"] += st["deaths"]
+                th["kdGames"] += 1
     order = lambda r: (-r["games"], r["name"], r.get("name2", ""))
     return {
         "players": [a, b],

@@ -248,6 +248,7 @@
             <th data-k="wins">W</th>
             <th data-k="losses">L</th>
             <th data-k="pct">Win %</th>
+            <th data-k="kd" title="The random third's kills ÷ deaths on that brawler">K/D</th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -439,8 +440,12 @@
   var pairs = new Table("t-pairs", function (r) {
     return pairCell(r) + gamesCell(r) + "<td>" + r.wins + "</td><td>" + r.losses + "</td>" + pctCell(r);
   });
+  function kdCell(r) {
+    return "<td" + (r.kdGames ? ' title="' + r.kills + " kills / " + r.deaths + " deaths in " + r.kdGames + ' games"' : "") + ">" +
+      (kd(r) === null ? "–" : kd(r).toFixed(2)) + "</td>";
+  }
   var thirds = new Table("t-thirds", function (r) {
-    return brawlerCell(r) + gamesCell(r) + "<td>" + r.wins + "</td><td>" + r.losses + "</td>" + pctCell(r);
+    return brawlerCell(r) + gamesCell(r) + "<td>" + r.wins + "</td><td>" + r.losses + "</td>" + pctCell(r) + kdCell(r);
   });
 
   // Routing: #me, #partner, #duo, optionally with a sub-tab (#partner/maps, #duo/thirds).
@@ -515,7 +520,7 @@
     var n1 = esc(players[0].name), n2 = esc(players[1].name);
     document.getElementById("pair-head").textContent = players[0].name + " + " + players[1].name;
     var foot = ["Duo games: ranked games where " + n1 + " and " + n2 + " were on the same team, counted once each (" + t.games + " games)." +
-                " Random third: whoever else was on your team."];
+                " Random third: whoever else was on your team; their K/D is their own kills ÷ deaths on that brawler."];
     if (t.draws) foot.push("Draws count as games but not toward win %.");
     foot.push("Faded: " + FEW + " or fewer games.");
     document.getElementById("foot-duo").textContent = foot.join(" ");
