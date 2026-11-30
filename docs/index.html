@@ -209,10 +209,11 @@
   </div>
 
   <div id="view-duo" hidden>
-    <div class="summary three">
+    <div class="summary">
       <div class="stat"><div class="v" id="d-wr">–</div><div class="l">Duo win rate</div></div>
       <div class="stat"><div class="v" id="d-games">–</div><div class="l">Duo games</div></div>
       <div class="stat"><div class="v" id="d-record">–</div><div class="l">W – L</div></div>
+      <div class="stat"><div class="v" id="d-thirdkd">–</div><div class="l">Random third K/D</div></div>
     </div>
     <div class="meta" id="d-meta"></div>
 
@@ -511,6 +512,12 @@
     document.getElementById("d-wr").textContent = fmtPct(pct(t));
     document.getElementById("d-games").textContent = t.games;
     document.getElementById("d-record").textContent = t.wins + "–" + t.losses;
+    // All random thirds combined: total kills ÷ total deaths, same rule as every K/D.
+    var all3 = { kills: 0, deaths: 0, kdGames: 0 };
+    d.thirds.forEach(function (r) { all3.kills += r.kills || 0; all3.deaths += r.deaths || 0; all3.kdGames += r.kdGames || 0; });
+    var kdEl = document.getElementById("d-thirdkd");
+    kdEl.textContent = kd(all3) === null ? "–" : kd(all3).toFixed(2);
+    kdEl.title = all3.kdGames ? all3.kills + " kills / " + all3.deaths + " deaths in " + all3.kdGames + " games" : "";
     // Duo data is only as fresh as the staler of the two players.
     var checks = players.map(function (p) { return p.lastChecked; });
     var oldest = checks.indexOf(null) >= 0 ? null : checks.slice().sort()[0];
