@@ -538,6 +538,8 @@ def build_duo(a, b, stores):
     seen = set()
     totals = {"wins": 0, "losses": 0, "draws": 0, "games": 0}
     pairs, thirds = {}, {}
+    # Per-game averages for each of us and the random third, over these same duo games.
+    per_game = {k: {"games": 0, "kills": 0, "deaths": 0, "damage": 0} for k in (a, b, "third")}
     newest = None
     for item in stores.get(a, []) + stores.get(b, []):
         bt = item.get("battleTime")
@@ -562,6 +564,14 @@ def build_duo(a, b, stores):
                                    "wins": 0, "losses": 0, "draws": 0, "games": 0})
         pr[outcome] += 1
         pr["games"] += 1
+        for t, p in by_tag.items():
+            st = p.get("stats") or {}
+            if all(isinstance(st.get(k), int) for k in ("kills", "deaths", "damageDealt")):
+                pg = per_game[t if t in (a, b) else "third"]
+                pg["games"] += 1
+                pg["kills"] += st["kills"]
+                pg["deaths"] += st["deaths"]
+                pg["damage"] += st["damageDealt"]
         for t, p in by_tag.items():
             if t in (a, b):
                 continue  # the random third: whoever else was on our team
@@ -594,6 +604,7 @@ def build_duo(a, b, stores):
         "totals": totals,
         "pairs": sorted(pairs.values(), key=order),
         "thirds": sorted(thirds.values(), key=order),
+        "perGame": [dict(per_game[a], who=a), dict(per_game[b], who=b), dict(per_game["third"], who="third")],
     }
 
 

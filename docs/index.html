@@ -100,6 +100,10 @@
     width: 30px; height: 30px; border-radius: 6px; flex: none; object-fit: cover; background: var(--hover);
   }
   .pair .ph { display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .pergame { margin-bottom: 20px; }
+  .pergame thead th { cursor: default; }
+  .pergame thead th:hover { color: var(--muted); }
+  .pergame td:first-child { font-weight: 600; }
   .empty { padding: 16px 10px; color: var(--muted); font-size: 13px; text-align: left; }
   .mode { display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; }
   .mode img { width: 20px; height: 20px; object-fit: contain; flex: none; }
@@ -226,6 +230,21 @@
       <div class="stat"><div class="v" id="d-thirdstar">–</div><div class="l">Random third Star %</div></div>
     </div>
     <div class="meta" id="d-meta"></div>
+
+    <div class="wrap pergame">
+      <table id="t-pergame">
+        <thead>
+          <tr>
+            <th>Per game, in duo games</th>
+            <th>Games</th>
+            <th>Kills</th>
+            <th>Deaths</th>
+            <th>Damage</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
 
     <div class="tabs" role="tablist" id="duotabs">
       <button type="button" role="tab" data-tab="pairs" aria-selected="true">Pairs</button>
@@ -549,6 +568,16 @@
     var starEl = document.getElementById("d-thirdstar");
     starEl.textContent = fmtPct(star(star3));
     starEl.title = starTitle(star3);
+    // Per-game averages over the same duo games for all three of us.
+    var label = { third: "Random third" };
+    players.forEach(function (p) { label[p.player] = p.name; });
+    document.querySelector("#t-pergame > tbody").innerHTML = (d.perGame || []).map(function (r) {
+      var g = r.games, per = function (v, dp) { return g ? (v / g).toFixed(dp) : "–"; };
+      return "<tr><td>" + esc(label[r.who] || r.who) + "</td><td>" + g + "</td>" +
+        '<td title="' + r.kills + ' kills">' + per(r.kills, 2) + "</td>" +
+        '<td title="' + r.deaths + ' deaths">' + per(r.deaths, 2) + "</td>" +
+        '<td title="' + r.damage.toLocaleString() + ' damage">' + (g ? (r.damage / g / 1000).toFixed(1) + "k" : "–") + "</td></tr>";
+    }).join("") || '<tr><td class="empty" colspan="5">No duo games yet.</td></tr>';
     var dmg3 = sumDamage(d.thirds), dpkEl = document.getElementById("d-thirddpk");
     dpkEl.textContent = dpkText(dmg3);
     dpkEl.title = dpkTitle(dmg3);
