@@ -1,5 +1,187 @@
 [
  {
+  "battleTime": "20261130T020033.000Z",
+  "event": {
+   "id": 15000292,
+   "mode": "hotZone",
+   "modeId": 17,
+   "map": "Open Business"
+  },
+  "battle": {
+   "mode": "hotZone",
+   "type": "soloRanked",
+   "result": "victory",
+   "duration": 111,
+   "starPlayer": {
+    "tag": "#29L8890GR8",
+    "name": "☔️$ebas_ishim🤫",
+    "brawler": {
+     "id": 16000043,
+     "name": "EDGAR",
+     "power": 11,
+     "trophies": 12
+    }
+   },
+   "teams": [
+    [
+     {
+      "tag": "#2VGVYC0GU0",
+      "name": "son",
+      "brawler": {
+       "id": 16000008,
+       "name": "NITA",
+       "power": 11,
+       "trophies": 12
+      },
+      "bannedBrawler": {
+       "id": 16000022,
+       "name": "TICK"
+      },
+      "stats": {
+       "kills": 4,
+       "deaths": 6,
+       "damageDealt": 47981,
+       "healing": 2284,
+       "damageTaken": 52684,
+       "modeStat": {
+        "type": "hotZoneTime",
+        "value": 17
+       }
+      }
+     },
+     {
+      "tag": "#2UUG9Q9GV0",
+      "name": "tomar753",
+      "brawler": {
+       "id": 16000047,
+       "name": "SQUEAK",
+       "power": 11,
+       "trophies": 12
+      },
+      "bannedBrawler": {
+       "id": 16000014,
+       "name": "BO"
+      },
+      "stats": {
+       "kills": 1,
+       "deaths": 4,
+       "damageDealt": 32080,
+       "healing": 760,
+       "damageTaken": 31160,
+       "modeStat": {
+        "type": "hotZoneTime",
+        "value": 21
+       }
+      }
+     },
+     {
+      "tag": "#2RCQLCLPRP",
+      "name": "sebastian",
+      "brawler": {
+       "id": 16000020,
+       "name": "FRANK",
+       "power": 11,
+       "trophies": 12
+      },
+      "bannedBrawler": {
+       "id": 16000030,
+       "name": "EMZ"
+      },
+      "stats": {
+       "kills": 2,
+       "deaths": 5,
+       "damageDealt": 27679,
+       "healing": 7368,
+       "damageTaken": 82408,
+       "modeStat": {
+        "type": "hotZoneTime",
+        "value": 16
+       }
+      }
+     }
+    ],
+    [
+     {
+      "tag": "#2QL9URJRV",
+      "name": "cozzlo",
+      "brawler": {
+       "id": 16000109,
+       "name": "COSMO",
+       "power": 11,
+       "trophies": 12
+      },
+      "bannedBrawler": {
+       "id": 16000003,
+       "name": "BROCK"
+      },
+      "stats": {
+       "kills": 5,
+       "deaths": 1,
+       "damageDealt": 60890,
+       "healing": 15565,
+       "damageTaken": 24139,
+       "modeStat": {
+        "type": "hotZoneTime",
+        "value": 50
+       }
+      }
+     },
+     {
+      "tag": "#QUJL8CLUC",
+      "name": "YAWOOZEE",
+      "brawler": {
+       "id": 16000041,
+       "name": "LOU",
+       "power": 11,
+       "trophies": 12
+      },
+      "bannedBrawler": {
+       "id": 16000005,
+       "name": "SPIKE"
+      },
+      "stats": {
+       "kills": 3,
+       "deaths": 2,
+       "damageDealt": 36644,
+       "healing": 13520,
+       "damageTaken": 31039,
+       "modeStat": {
+        "type": "hotZoneTime",
+        "value": 33
+       }
+      }
+     },
+     {
+      "tag": "#29L8890GR8",
+      "name": "☔️$ebas_ishim🤫",
+      "brawler": {
+       "id": 16000043,
+       "name": "EDGAR",
+       "power": 11,
+       "trophies": 12
+      },
+      "bannedBrawler": {
+       "id": 16000025,
+       "name": "CARL"
+      },
+      "stats": {
+       "kills": 7,
+       "deaths": 4,
+       "damageDealt": 68718,
+       "healing": 22962,
+       "damageTaken": 52562,
+       "modeStat": {
+        "type": "hotZoneTime",
+        "value": 9
+       }
+      }
+     }
+    ]
+   ]
+  },
+  "player": "#2QL9URJRV"
+ },
+ {
   "battleTime": "20261130T015223.000Z",
   "event": {
    "id": 15000440,

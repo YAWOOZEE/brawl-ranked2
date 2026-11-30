@@ -3,18 +3,18 @@
   {
    "player": "#QUJL8CLUC",
    "cutoff": "2026-11-28T23:49:27Z",
-   "trackedGames": 85,
+   "trackedGames": 86,
    "startingGames": 40,
    "startingStarPlayers": 12,
    "startingKDGames": 40,
-   "newestBattle": "2026-11-30T01:52:23Z",
+   "newestBattle": "2026-11-30T02:00:33Z",
    "totals": {
-    "wins": 54,
+    "wins": 55,
     "losses": 70,
     "draws": 1,
-    "games": 125,
+    "games": 126,
     "starPlayers": 28,
-    "starGames": 99
+    "starGames": 100
    },
    "brawlers": [
     {
@@ -98,15 +98,15 @@
     {
      "id": 16000041,
      "name": "LOU",
-     "wins": 1,
+     "wins": 2,
      "losses": 6,
      "draws": 0,
-     "games": 7,
+     "games": 8,
      "starPlayers": 0,
-     "starGames": 4,
-     "kills": 25,
-     "deaths": 15,
-     "kdGames": 7
+     "starGames": 5,
+     "kills": 28,
+     "deaths": 17,
+     "kdGames": 8
     },
     {
      "id": 16000081,
@@ -572,6 +572,14 @@
      "games": 6
     },
     {
+     "id": 16000047,
+     "name": "SQUEAK",
+     "wins": 4,
+     "losses": 1,
+     "draws": 1,
+     "games": 6
+    },
+    {
      "id": 16000038,
      "name": "SURGE",
      "wins": 2,
@@ -596,14 +604,6 @@
      "games": 5
     },
     {
-     "id": 16000047,
-     "name": "SQUEAK",
-     "wins": 3,
-     "losses": 1,
-     "draws": 1,
-     "games": 5
-    },
-    {
      "id": 16000029,
      "name": "BEA",
      "wins": 2,
@@ -622,6 +622,14 @@
     {
      "id": 16000054,
      "name": "FANG",
+     "wins": 1,
+     "losses": 3,
+     "draws": 0,
+     "games": 4
+    },
+    {
+     "id": 16000020,
+     "name": "FRANK",
      "wins": 1,
      "losses": 3,
      "draws": 0,
@@ -688,14 +696,6 @@
      "name": "DARRYL",
      "wins": 1,
      "losses": 2,
-     "draws": 0,
-     "games": 3
-    },
-    {
-     "id": 16000020,
-     "name": "FRANK",
-     "wins": 0,
-     "losses": 3,
      "draws": 0,
      "games": 3
     },
@@ -894,6 +894,14 @@
     {
      "id": 16000036,
      "name": "NANI",
+     "wins": 1,
+     "losses": 0,
+     "draws": 0,
+     "games": 1
+    },
+    {
+     "id": 16000008,
+     "name": "NITA",
      "wins": 1,
      "losses": 0,
      "draws": 0,
@@ -1166,6 +1174,42 @@
      ]
     },
     {
+     "id": 15000292,
+     "map": "Open Business",
+     "mode": "hotZone",
+     "modeId": 17,
+     "wins": 1,
+     "losses": 4,
+     "draws": 0,
+     "games": 5,
+     "brawlers": [
+      {
+       "id": 16000041,
+       "name": "LOU",
+       "wins": 1,
+       "losses": 2,
+       "draws": 0,
+       "games": 3
+      },
+      {
+       "id": 16000005,
+       "name": "SPIKE",
+       "wins": 0,
+       "losses": 1,
+       "draws": 0,
+       "games": 1
+      },
+      {
+       "id": 16000067,
+       "name": "WILLOW",
+       "wins": 0,
+       "losses": 1,
+       "draws": 0,
+       "games": 1
+      }
+     ]
+    },
+    {
      "id": 15000118,
      "map": "Pinball Dreams",
      "mode": "brawlBall",
@@ -1238,42 +1282,6 @@
       {
        "id": 16000019,
        "name": "PENNY",
-       "wins": 0,
-       "losses": 1,
-       "draws": 0,
-       "games": 1
-      }
-     ]
-    },
-    {
-     "id": 15000292,
-     "map": "Open Business",
-     "mode": "hotZone",
-     "modeId": 17,
-     "wins": 0,
-     "losses": 4,
-     "draws": 0,
-     "games": 4,
-     "brawlers": [
-      {
-       "id": 16000041,
-       "name": "LOU",
-       "wins": 0,
-       "losses": 2,
-       "draws": 0,
-       "games": 2
-      },
-      {
-       "id": 16000005,
-       "name": "SPIKE",
-       "wins": 0,
-       "losses": 1,
-       "draws": 0,
-       "games": 1
-      },
-      {
-       "id": 16000067,
-       "name": "WILLOW",
        "wins": 0,
        "losses": 1,
        "draws": 0,
@@ -1488,25 +1496,25 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-11-30T01:58:56Z",
+   "lastChecked": "2026-11-30T02:01:37Z",
    "lastError": null,
    "possibleGaps": 0
   },
   {
    "player": "#2QL9URJRV",
    "cutoff": null,
-   "trackedGames": 85,
+   "trackedGames": 86,
    "startingGames": 0,
    "startingStarPlayers": 0,
    "startingKDGames": 0,
-   "newestBattle": "2026-11-30T01:52:23Z",
+   "newestBattle": "2026-11-30T02:00:33Z",
    "totals": {
-    "wins": 35,
+    "wins": 36,
     "losses": 49,
     "draws": 1,
-    "games": 85,
+    "games": 86,
     "starPlayers": 2,
-    "starGames": 59
+    "starGames": 60
    },
    "brawlers": [
     {
@@ -1549,6 +1557,19 @@
      "kdGames": 8
     },
     {
+     "id": 16000109,
+     "name": "COSMO",
+     "wins": 4,
+     "losses": 3,
+     "draws": 0,
+     "games": 7,
+     "starPlayers": 1,
+     "starGames": 6,
+     "kills": 24,
+     "deaths": 12,
+     "kdGames": 7
+    },
+    {
      "id": 16000059,
      "name": "OTIS",
      "wins": 2,
@@ -1560,19 +1581,6 @@
      "kills": 10,
      "deaths": 11,
      "kdGames": 7
-    },
-    {
-     "id": 16000109,
-     "name": "COSMO",
-     "wins": 3,
-     "losses": 3,
-     "draws": 0,
-     "games": 6,
-     "starPlayers": 1,
-     "starGames": 5,
-     "kills": 19,
-     "deaths": 11,
-     "kdGames": 6
     },
     {
      "id": 16000071,
@@ -1895,6 +1903,14 @@
      "games": 6
     },
     {
+     "id": 16000047,
+     "name": "SQUEAK",
+     "wins": 4,
+     "losses": 1,
+     "draws": 1,
+     "games": 6
+    },
+    {
      "id": 16000038,
      "name": "SURGE",
      "wins": 2,
@@ -1919,14 +1935,6 @@
      "games": 5
     },
     {
-     "id": 16000047,
-     "name": "SQUEAK",
-     "wins": 3,
-     "losses": 1,
-     "draws": 1,
-     "games": 5
-    },
-    {
      "id": 16000029,
      "name": "BEA",
      "wins": 2,
@@ -1945,6 +1953,14 @@
     {
      "id": 16000054,
      "name": "FANG",
+     "wins": 1,
+     "losses": 3,
+     "draws": 0,
+     "games": 4
+    },
+    {
+     "id": 16000020,
+     "name": "FRANK",
      "wins": 1,
      "losses": 3,
      "draws": 0,
@@ -2011,14 +2027,6 @@
      "name": "DARRYL",
      "wins": 1,
      "losses": 2,
-     "draws": 0,
-     "games": 3
-    },
-    {
-     "id": 16000020,
-     "name": "FRANK",
-     "wins": 0,
-     "losses": 3,
      "draws": 0,
      "games": 3
     },
@@ -2217,6 +2225,14 @@
     {
      "id": 16000036,
      "name": "NANI",
+     "wins": 1,
+     "losses": 0,
+     "draws": 0,
+     "games": 1
+    },
+    {
+     "id": 16000008,
+     "name": "NITA",
      "wins": 1,
      "losses": 0,
      "draws": 0,
@@ -2505,6 +2521,42 @@
      ]
     },
     {
+     "id": 15000292,
+     "map": "Open Business",
+     "mode": "hotZone",
+     "modeId": 17,
+     "wins": 1,
+     "losses": 4,
+     "draws": 0,
+     "games": 5,
+     "brawlers": [
+      {
+       "id": 16000109,
+       "name": "COSMO",
+       "wins": 1,
+       "losses": 2,
+       "draws": 0,
+       "games": 3
+      },
+      {
+       "id": 16000073,
+       "name": "CHUCK",
+       "wins": 0,
+       "losses": 1,
+       "draws": 0,
+       "games": 1
+      },
+      {
+       "id": 16000043,
+       "name": "EDGAR",
+       "wins": 0,
+       "losses": 1,
+       "draws": 0,
+       "games": 1
+      }
+     ]
+    },
+    {
      "id": 15000118,
      "map": "Pinball Dreams",
      "mode": "brawlBall",
@@ -2569,42 +2621,6 @@
       {
        "id": 16000096,
        "name": "TRUNK",
-       "wins": 0,
-       "losses": 1,
-       "draws": 0,
-       "games": 1
-      }
-     ]
-    },
-    {
-     "id": 15000292,
-     "map": "Open Business",
-     "mode": "hotZone",
-     "modeId": 17,
-     "wins": 0,
-     "losses": 4,
-     "draws": 0,
-     "games": 4,
-     "brawlers": [
-      {
-       "id": 16000109,
-       "name": "COSMO",
-       "wins": 0,
-       "losses": 2,
-       "draws": 0,
-       "games": 2
-      },
-      {
-       "id": 16000073,
-       "name": "CHUCK",
-       "wins": 0,
-       "losses": 1,
-       "draws": 0,
-       "games": 1
-      },
-      {
-       "id": 16000043,
-       "name": "EDGAR",
        "wins": 0,
        "losses": 1,
        "draws": 0,
@@ -2819,7 +2835,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-11-30T01:58:56Z",
+   "lastChecked": "2026-11-30T02:01:37Z",
    "lastError": null,
    "possibleGaps": 0
   }
@@ -2829,12 +2845,12 @@
    "#QUJL8CLUC",
    "#2QL9URJRV"
   ],
-  "newestBattle": "2026-11-30T01:52:23Z",
+  "newestBattle": "2026-11-30T02:00:33Z",
   "totals": {
-   "wins": 35,
+   "wins": 36,
    "losses": 49,
    "draws": 1,
-   "games": 85
+   "games": 86
   },
   "pairs": [
    {
@@ -2964,6 +2980,16 @@
     "name2": "SQUEAK",
     "wins": 0,
     "losses": 2,
+    "draws": 0,
+    "games": 2
+   },
+   {
+    "id": 16000041,
+    "name": "LOU",
+    "id2": 16000109,
+    "name2": "COSMO",
+    "wins": 1,
+    "losses": 1,
     "draws": 0,
     "games": 2
    },
@@ -3200,16 +3226,6 @@
    {
     "id": 16000041,
     "name": "LOU",
-    "id2": 16000109,
-    "name2": "COSMO",
-    "wins": 0,
-    "losses": 1,
-    "draws": 0,
-    "games": 1
-   },
-   {
-    "id": 16000041,
-    "name": "LOU",
     "id2": 16000043,
     "name2": "EDGAR",
     "wins": 0,
@@ -3362,10 +3378,10 @@
    {
     "id": 16000043,
     "name": "EDGAR",
-    "wins": 3,
+    "wins": 4,
     "losses": 7,
     "draws": 0,
-    "games": 10
+    "games": 11
    },
    {
     "id": 16000038,
