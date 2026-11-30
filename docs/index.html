@@ -85,6 +85,7 @@
   .tabs.views { display: flex; margin: 0 0 16px; }
   .tabs.views button { flex: 1; font-size: 14px; padding: 8px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .summary.three { grid-template-columns: repeat(3, 1fr); }
+  .summary.five { grid-template-columns: repeat(5, 1fr); }
   .pair { display: flex; align-items: center; gap: 4px; }
   .pair .plus { color: var(--muted); font-size: 12px; }
   .pair .names { margin-left: 6px; }
@@ -113,6 +114,10 @@
     .b { gap: 8px; }
     .b img, .b .ph { width: 26px; height: 26px; }
     .summary { gap: 8px; grid-template-columns: repeat(2, 1fr); }
+    /* five cards on a phone: two wide on top, three below */
+    .summary.five { grid-template-columns: repeat(6, 1fr); }
+    .summary.five .stat { grid-column: span 2; }
+    .summary.five .stat:nth-child(-n+2) { grid-column: span 3; }
     .lg { display: none; }
     .sm { display: inline; }
     .stat { padding: 10px 12px; }
@@ -136,10 +141,11 @@
   </header>
 
   <div id="view-player">
-    <div class="summary">
+    <div class="summary five">
       <div class="stat"><div class="v" id="wr">–</div><div class="l">Win rate</div></div>
       <div class="stat"><div class="v" id="games">–</div><div class="l">Ranked games</div></div>
       <div class="stat"><div class="v" id="record">–</div><div class="l">W – L</div></div>
+      <div class="stat"><div class="v" id="pkd">–</div><div class="l">K/D</div></div>
       <div class="stat"><div class="v" id="stars">–</div><div class="l">Star Player rate</div></div>
     </div>
     <div class="meta" id="meta">Loading…</div>
@@ -567,6 +573,12 @@
       document.getElementById("record").textContent = t.wins + "–" + t.losses;
       document.getElementById("stars").textContent = fmtPct(star(t));
       document.getElementById("stars").title = starTitle(t);
+      // Overall K/D: all brawlers' kills ÷ deaths combined, same rule as every K/D.
+      var allKD = { kills: 0, deaths: 0, kdGames: 0 };
+      s.brawlers.forEach(function (r) { allKD.kills += r.kills || 0; allKD.deaths += r.deaths || 0; allKD.kdGames += r.kdGames || 0; });
+      var pkd = document.getElementById("pkd");
+      pkd.textContent = kd(allKD) === null ? "–" : kd(allKD).toFixed(2);
+      pkd.title = allKD.kdGames ? allKD.kills + " kills / " + allKD.deaths + " deaths in " + allKD.kdGames + " games" : "";
 
       document.getElementById("meta").innerHTML = metaHtml(s.lastChecked, s.newestBattle, s.lastError ? "last fetch failed" : null, "last game");
 
