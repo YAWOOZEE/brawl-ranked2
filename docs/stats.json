@@ -1564,7 +1564,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-11-30T03:43:08Z",
+   "lastChecked": "2026-11-30T04:45:55Z",
    "lastError": null,
    "possibleGaps": 0
   },
@@ -2971,7 +2971,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-11-30T03:43:08Z",
+   "lastChecked": "2026-11-30T04:45:55Z",
    "lastError": null,
    "possibleGaps": 0
   }
@@ -3550,7 +3550,9 @@
     "games": 11,
     "kills": 32,
     "deaths": 40,
-    "kdGames": 11
+    "kdGames": 11,
+    "starPlayers": 2,
+    "starGames": 6
    },
    {
     "id": 16000030,
@@ -3561,7 +3563,9 @@
     "games": 6,
     "kills": 28,
     "deaths": 29,
-    "kdGames": 6
+    "kdGames": 6,
+    "starPlayers": 0,
+    "starGames": 4
    },
    {
     "id": 16000038,
@@ -3572,7 +3576,9 @@
     "games": 6,
     "kills": 11,
     "deaths": 9,
-    "kdGames": 6
+    "kdGames": 6,
+    "starPlayers": 0,
+    "starGames": 3
    },
    {
     "id": 16000079,
@@ -3583,7 +3589,9 @@
     "games": 5,
     "kills": 4,
     "deaths": 13,
-    "kdGames": 5
+    "kdGames": 5,
+    "starPlayers": 0,
+    "starGames": 3
    },
    {
     "id": 16000031,
@@ -3594,7 +3602,9 @@
     "games": 4,
     "kills": 11,
     "deaths": 5,
-    "kdGames": 4
+    "kdGames": 4,
+    "starPlayers": 2,
+    "starGames": 2
    },
    {
     "id": 16000015,
@@ -3605,7 +3615,9 @@
     "games": 4,
     "kills": 6,
     "deaths": 3,
-    "kdGames": 4
+    "kdGames": 4,
+    "starPlayers": 1,
+    "starGames": 3
    },
    {
     "id": 16000040,
@@ -3616,7 +3628,9 @@
     "games": 3,
     "kills": 6,
     "deaths": 13,
-    "kdGames": 3
+    "kdGames": 3,
+    "starPlayers": 0,
+    "starGames": 2
    },
    {
     "id": 16000042,
@@ -3627,7 +3641,9 @@
     "games": 3,
     "kills": 2,
     "deaths": 9,
-    "kdGames": 3
+    "kdGames": 3,
+    "starPlayers": 0,
+    "starGames": 3
    },
    {
     "id": 16000054,
@@ -3638,7 +3654,9 @@
     "games": 3,
     "kills": 9,
     "deaths": 13,
-    "kdGames": 3
+    "kdGames": 3,
+    "starPlayers": 0,
+    "starGames": 2
    },
    {
     "id": 16000061,
@@ -3649,7 +3667,9 @@
     "games": 3,
     "kills": 3,
     "deaths": 7,
-    "kdGames": 3
+    "kdGames": 3,
+    "starPlayers": 0,
+    "starGames": 2
    },
    {
     "id": 16000065,
@@ -3660,7 +3680,9 @@
     "games": 3,
     "kills": 4,
     "deaths": 5,
-    "kdGames": 3
+    "kdGames": 3,
+    "starPlayers": 0,
+    "starGames": 2
    },
    {
     "id": 16000097,
@@ -3671,7 +3693,9 @@
     "games": 3,
     "kills": 4,
     "deaths": 8,
-    "kdGames": 3
+    "kdGames": 3,
+    "starPlayers": 0,
+    "starGames": 1
    },
    {
     "id": 16000084,
@@ -3682,7 +3706,9 @@
     "games": 3,
     "kills": 14,
     "deaths": 8,
-    "kdGames": 3
+    "kdGames": 3,
+    "starPlayers": 1,
+    "starGames": 1
    },
    {
     "id": 16000004,
@@ -3693,7 +3719,9 @@
     "games": 3,
     "kills": 16,
     "deaths": 7,
-    "kdGames": 3
+    "kdGames": 3,
+    "starPlayers": 1,
+    "starGames": 2
    },
    {
     "id": 16000105,
@@ -3704,7 +3732,9 @@
     "games": 3,
     "kills": 13,
     "deaths": 14,
-    "kdGames": 3
+    "kdGames": 3,
+    "starPlayers": 0,
+    "starGames": 2
    },
    {
     "id": 16000014,
@@ -3715,7 +3745,9 @@
     "games": 2,
     "kills": 9,
     "deaths": 3,
-    "kdGames": 2
+    "kdGames": 2,
+    "starPlayers": 1,
+    "starGames": 2
    },
    {
     "id": 16000035,
@@ -3726,7 +3758,9 @@
     "games": 2,
     "kills": 6,
     "deaths": 4,
-    "kdGames": 2
+    "kdGames": 2,
+    "starPlayers": 0,
+    "starGames": 2
    },
    {
     "id": 16000048,
@@ -3737,7 +3771,9 @@
     "games": 2,
     "kills": 8,
     "deaths": 8,
-    "kdGames": 2
+    "kdGames": 2,
+    "starPlayers": 1,
+    "starGames": 2
    },
    {
     "id": 16000081,
@@ -3748,7 +3784,9 @@
     "games": 2,
     "kills": 1,
     "deaths": 4,
-    "kdGames": 2
+    "kdGames": 2,
+    "starPlayers": 0,
+    "starGames": 2
    },
    {
     "id": 16000068,
@@ -3759,7 +3797,9 @@
     "games": 2,
     "kills": 6,
     "deaths": 3,
-    "kdGames": 2
+    "kdGames": 2,
+    "starPlayers": 0,
+    "starGames": 1
    },
    {
     "id": 16000036,
@@ -3770,7 +3810,9 @@
     "games": 2,
     "kills": 6,
     "deaths": 8,
-    "kdGames": 2
+    "kdGames": 2,
+    "starPlayers": 1,
+    "starGames": 2
    },
    {
     "id": 16000013,
@@ -3781,7 +3823,9 @@
     "games": 2,
     "kills": 2,
     "deaths": 6,
-    "kdGames": 2
+    "kdGames": 2,
+    "starPlayers": 0,
+    "starGames": 2
    },
    {
     "id": 16000000,
@@ -3792,7 +3836,9 @@
     "games": 2,
     "kills": 7,
     "deaths": 3,
-    "kdGames": 2
+    "kdGames": 2,
+    "starPlayers": 0,
+    "starGames": 2
    },
    {
     "id": 16000047,
@@ -3803,7 +3849,9 @@
     "games": 2,
     "kills": 2,
     "deaths": 7,
-    "kdGames": 2
+    "kdGames": 2,
+    "starPlayers": 0,
+    "starGames": 2
    },
    {
     "id": 16000058,
@@ -3814,7 +3862,9 @@
     "games": 1,
     "kills": 4,
     "deaths": 0,
-    "kdGames": 1
+    "kdGames": 1,
+    "starPlayers": 1,
+    "starGames": 1
    },
    {
     "id": 16000003,
@@ -3825,7 +3875,9 @@
     "games": 1,
     "kills": 6,
     "deaths": 4,
-    "kdGames": 1
+    "kdGames": 1,
+    "starPlayers": 1,
+    "starGames": 1
    },
    {
     "id": 16000012,
@@ -3836,7 +3888,9 @@
     "games": 1,
     "kills": 2,
     "deaths": 2,
-    "kdGames": 1
+    "kdGames": 1,
+    "starPlayers": 0,
+    "starGames": 1
    },
    {
     "id": 16000018,
@@ -3847,7 +3901,9 @@
     "games": 1,
     "kills": 3,
     "deaths": 4,
-    "kdGames": 1
+    "kdGames": 1,
+    "starPlayers": 0,
+    "starGames": 1
    },
    {
     "id": 16000009,
@@ -3858,7 +3914,9 @@
     "games": 1,
     "kills": 0,
     "deaths": 1,
-    "kdGames": 1
+    "kdGames": 1,
+    "starPlayers": 0,
+    "starGames": 1
    },
    {
     "id": 16000020,
@@ -3869,7 +3927,9 @@
     "games": 1,
     "kills": 3,
     "deaths": 4,
-    "kdGames": 1
+    "kdGames": 1,
+    "starPlayers": 0,
+    "starGames": 1
    },
    {
     "id": 16000100,
@@ -3880,7 +3940,9 @@
     "games": 1,
     "kills": 2,
     "deaths": 0,
-    "kdGames": 1
+    "kdGames": 1,
+    "starPlayers": 1,
+    "starGames": 1
    },
    {
     "id": 16000085,
@@ -3891,7 +3953,9 @@
     "games": 1,
     "kills": 5,
     "deaths": 4,
-    "kdGames": 1
+    "kdGames": 1,
+    "starPlayers": 0,
+    "starGames": 1
    },
    {
     "id": 16000023,
@@ -3902,7 +3966,9 @@
     "games": 1,
     "kills": 0,
     "deaths": 2,
-    "kdGames": 1
+    "kdGames": 1,
+    "starPlayers": 0,
+    "starGames": 1
    },
    {
     "id": 16000052,
@@ -3913,7 +3979,9 @@
     "games": 1,
     "kills": 1,
     "deaths": 2,
-    "kdGames": 1
+    "kdGames": 1,
+    "starPlayers": 0,
+    "starGames": 1
    },
    {
     "id": 16000075,
@@ -3924,7 +3992,9 @@
     "games": 1,
     "kills": 0,
     "deaths": 2,
-    "kdGames": 1
+    "kdGames": 1,
+    "starPlayers": 0,
+    "starGames": 1
    },
    {
     "id": 16000008,
@@ -3935,7 +4005,9 @@
     "games": 1,
     "kills": 2,
     "deaths": 3,
-    "kdGames": 1
+    "kdGames": 1,
+    "starPlayers": 0,
+    "starGames": 1
    },
    {
     "id": 16000005,
@@ -3946,7 +4018,9 @@
     "games": 1,
     "kills": 3,
     "deaths": 6,
-    "kdGames": 1
+    "kdGames": 1,
+    "starPlayers": 0,
+    "starGames": 1
    }
   ]
  }
