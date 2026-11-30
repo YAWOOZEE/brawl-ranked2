@@ -3,7 +3,9 @@ name: Poll battlelog
 on:
   schedule:
     # Every 15 min, offset from :00 where GitHub's scheduler is most congested.
-    - cron: "7,22,37,52 * * * *"
+    # Hours are UTC. 08-13 UTC is always overnight in PT, so those are left out;
+    # the "Skip overnight" step handles the edges as daylight saving shifts.
+    - cron: "7,22,37,52 0-7,14-23 * * *"
   workflow_dispatch: {}
   push:
     branches: [main]
@@ -26,16 +28,29 @@ jobs:
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
     steps:
+      # No scheduled polling from 12am to 7am Pacific (daylight saving handled).
+      # Manual and push runs still go through.
+      - name: Skip overnight (12am-7am PT)
+        id: hours
+        run: |
+          h=$(TZ=America/Los_Angeles date +%-H)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$h" -lt 7 ]; then
+            echo "It's ${h}:xx in PT; skipping this scheduled run"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v7
+        if: ${{ steps.hours.outputs.skip != 'true' }}
 
       - name: Fetch battlelog and rebuild stats
+        if: ${{ steps.hours.outputs.skip != 'true' }}
         env:
           BS_API_KEY: ${{ secrets.BS_API_KEY }}
         run: python3 scripts/poll.py
 
       - name: Commit changes
         id: commit
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.hours.outputs.skip != 'true' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -62,7 +77,7 @@ jobs:
       # GitHub disables schedules after 60 days without repo activity.
       # Re-enabling every run resets that, even if you stop playing.
       - name: Keep schedule enabled
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.hours.outputs.skip != 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/poll.yml/enable" || echo "::warning::Could not re-enable workflow"
