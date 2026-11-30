@@ -1660,7 +1660,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-11-30T04:54:04Z",
+   "lastChecked": "2026-11-30T05:04:06Z",
    "lastError": null,
    "possibleGaps": 0
   },
@@ -3124,7 +3124,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-11-30T04:54:04Z",
+   "lastChecked": "2026-11-30T05:04:06Z",
    "lastError": null,
    "possibleGaps": 0
   }
@@ -4285,6 +4285,29 @@
     "damage": 50138,
     "dmgKills": 3,
     "dmgGames": 1
+   }
+  ],
+  "perGame": [
+   {
+    "games": 94,
+    "kills": 288,
+    "deaths": 173,
+    "damage": 3210439,
+    "who": "#QUJL8CLUC"
+   },
+   {
+    "games": 94,
+    "kills": 185,
+    "deaths": 168,
+    "damage": 2453897,
+    "who": "#2QL9URJRV"
+   },
+   {
+    "games": 94,
+    "kills": 241,
+    "deaths": 263,
+    "damage": 3241921,
+    "who": "third"
    }
   ]
  }
