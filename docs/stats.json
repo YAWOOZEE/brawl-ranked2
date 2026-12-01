@@ -2152,7 +2152,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-01T04:28:18Z",
+   "lastChecked": "2026-12-01T04:35:42Z",
    "lastError": null,
    "possibleGaps": 0
   },
@@ -4028,7 +4028,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-01T04:28:18Z",
+   "lastChecked": "2026-12-01T04:35:42Z",
    "lastError": null,
    "possibleGaps": 0
   }
@@ -5818,9 +5818,9 @@
     "randoms": 1
    },
    "alien": {
-    "#QUJL8CLUC": 10,
-    "#2QL9URJRV": 3,
-    "randoms": 4
+    "#QUJL8CLUC": 6,
+    "#2QL9URJRV": 1,
+    "randoms": 0
    },
    "vulture": {
     "#QUJL8CLUC": 0,
@@ -6212,39 +6212,11 @@
     "name": null
    },
    {
-    "badge": "alien",
-    "who": "#QUJL8CLUC",
-    "time": "2026-11-30T06:44:03Z",
-    "map": "Flaring Phoenix",
-    "mode": "knockout",
-    "brawlers": [
-     {
-      "id": 16000064,
-      "name": "GRAY"
-     }
-    ],
-    "name": null
-   },
-   {
     "badge": "sga",
     "who": "#2QL9URJRV",
     "time": "2026-11-30T06:38:51Z",
     "map": "Parallel Plays",
     "mode": "hotZone",
-    "brawlers": [
-     {
-      "id": 16000069,
-      "name": "HANK"
-     }
-    ],
-    "name": null
-   },
-   {
-    "badge": "alien",
-    "who": "#2QL9URJRV",
-    "time": "2026-11-30T06:35:32Z",
-    "map": "Hard Rock Mine",
-    "mode": "gemGrab",
     "brawlers": [
      {
       "id": 16000069,
@@ -6294,6 +6266,34 @@
      }
     ],
     "name": null
+   },
+   {
+    "badge": "grim",
+    "who": "randoms",
+    "time": "2026-11-30T06:19:09Z",
+    "map": "Kaboom Canyon",
+    "mode": "heist",
+    "brawlers": [
+     {
+      "id": 16000003,
+      "name": "BROCK"
+     }
+    ],
+    "name": "Bibi's husband"
+   },
+   {
+    "badge": "sga",
+    "who": "randoms",
+    "time": "2026-11-30T06:19:09Z",
+    "map": "Kaboom Canyon",
+    "mode": "heist",
+    "brawlers": [
+     {
+      "id": 16000003,
+      "name": "BROCK"
+     }
+    ],
+    "name": "Bibi's husband"
    }
   ]
  }
