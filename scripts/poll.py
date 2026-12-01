@@ -703,7 +703,7 @@ def solo_badges(item, team, p):
     if dmg is not None and dmg < 5000:
         out.append("afk")
     safe = _mode_stat(p, "safeDamage")
-    if mode == "heist" and safe is not None and safe > 65000:
+    if mode == "heist" and safe is not None and safe > 60000:
         out.append("heistking")
     zone = _mode_stat(p, "hotZoneTime")
     if mode == "hotZone" and zone is not None and zone >= 55:
