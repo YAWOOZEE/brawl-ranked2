@@ -774,6 +774,193 @@ def build_badges(tags, stores):
     return {"counts": counts, "last": last, "recent": events[:RECENT_BADGES]}
 
 
+# ---------- records ----------
+# Top 3 for each record. Single-game records: each tracked player in all their ranked games
+# plus the random third in duo games. Team records: duo games, each once. Streak, career and
+# brawler records: tracked players only (career/brawler include starting totals, like the
+# Brawlers tab). Ties: whoever set it first ranks higher. K/D treats 0 deaths as 1.
+
+NEW_WINDOW = timedelta(days=7)
+BRAWLER_MIN_GAMES = 10
+
+
+def _game_entry(item, team, p, who):
+    st = p.get("stats") or {}
+    ms = st.get("modeStat") or {}
+    ev = item.get("event") or {}
+    b = item.get("battle") or {}
+    star = (b.get("starPlayer") or {}).get("tag")
+    br = p.get("brawler") or {}
+    return {"who": who, "name": p.get("name") if who == "randoms" else None,
+            "time": iso(parse_battle_time(item["battleTime"])), "map": ev.get("map"),
+            "mode": ev.get("mode") or b.get("mode"), "result": b.get("result"), "duration": b.get("duration"),
+            "brawler": {"id": br.get("id"), "name": br.get("name")},
+            "kills": _stat(p, "kills"), "deaths": _stat(p, "deaths"), "damage": _stat(p, "damageDealt"),
+            "healing": _stat(p, "healing"),
+            "modeStat": {"type": ms.get("type"), "value": ms.get("value")} if ms.get("type") else None,
+            "star": bool(star) and norm_tag(star) == norm_tag(p.get("tag", ""))}
+
+
+def _kd(k, d):
+    return k / max(d, 1)
+
+
+def _ms(e, kind):
+    m = e.get("modeStat") or {}
+    return m.get("value") if m.get("type") == kind and isinstance(m.get("value"), int) else None
+
+
+def _num(*vals):
+    return all(isinstance(v, int) for v in vals)
+
+
+# Single-game records: (id, value function or None if the game doesn't qualify, highest first?)
+SINGLE_RECORDS = (
+    ("zone", lambda e: _ms(e, "hotZoneTime") if e["mode"] == "hotZone" else None, True),
+    ("stars", lambda e: _ms(e, "bountyStars") if e["mode"] == "bounty" else None, True),
+    ("kills", lambda e: e["kills"], True),
+    ("deaths", lambda e: e["deaths"], True),
+    ("damage", lambda e: e["damage"], True),
+    ("kd", lambda e: round(_kd(e["kills"], e["deaths"]), 4) if _num(e["kills"], e["deaths"]) and e["kills"] >= 3 else None, True),
+    ("dpkHigh", lambda e: round(e["damage"] / e["kills"], 1) if _num(e["kills"], e["damage"]) and e["kills"] >= 2 else None, True),
+    ("dpkLow", lambda e: round(e["damage"] / e["kills"], 1) if _num(e["kills"], e["damage"]) and e["kills"] >= 3 else None, False),
+    ("healing", lambda e: e["healing"], True),
+    ("safe", lambda e: _ms(e, "safeDamage") if e["mode"] == "heist" else None, True),
+    ("killsLoss", lambda e: e["kills"] if e["result"] == "defeat" else None, True),
+    ("deathsWin", lambda e: e["deaths"] if e["result"] == "victory" else None, True),
+)
+TEAM_RECORDS = (
+    ("fastWin", lambda e: e["duration"] if e["result"] == "victory" and isinstance(e["duration"], int) else None, False),
+    ("fastLoss", lambda e: e["duration"] if e["result"] == "defeat" and isinstance(e["duration"], int) else None, False),
+    ("teamKills", lambda e: e["kills"], True),
+)
+
+
+def _top3(entries, fn, high):
+    rows = []
+    for e in entries:
+        v = fn(e)
+        if v is not None:
+            rows.append(dict(e, value=v))
+    # Ties: earlier first. Sort by time, then (stable) by value.
+    rows.sort(key=lambda r: r.get("time") or r.get("start") or "")
+    rows.sort(key=lambda r: r["value"], reverse=high)
+    return rows[:3]
+
+
+def _streaks(games, ok, who):
+    """Runs of consecutive games (in time order) where ok(game) is true."""
+    runs, cur = [], None
+    for g in sorted(games, key=lambda g: g["time"]):
+        if ok(g):
+            if cur is None:
+                cur = {"who": who, "value": 0, "start": g["time"], "games": []}
+                runs.append(cur)
+            cur["value"] += 1
+            cur["end"] = g["time"]
+        else:
+            cur = None
+    if runs and games and runs[-1]["end"] == max(g["time"] for g in games):
+        runs[-1]["ongoing"] = True
+    for r in runs:
+        r.pop("games", None)
+    return runs
+
+
+def _record_sets(pcfgs, tags, stores, brawler_list):
+    """All records from these stores (a dict of record id -> top-3 list)."""
+    duo = len(tags) >= 2
+    a, b = (tags[0], tags[1]) if duo else (tags[0], None)
+    singles, team_games, solo_games = [], [], {t: [] for t in tags[:2]}
+    ok = lambda it: (it.get("battle") or {}).get("result") in RESULTS and it.get("battleTime")
+    for tag in tags[:2]:
+        seen = set()
+        for item in stores.get(tag, []):
+            if not ok(item) or item["battleTime"] in seen:
+                continue
+            seen.add(item["battleTime"])
+            team = team_with(item, tag)
+            if not team:
+                continue
+            me = next(q for q in team if norm_tag(q.get("tag", "")) == tag)
+            e = _game_entry(item, team, me, tag)
+            singles.append(e)
+            solo_games[tag].append(e)
+    if duo:
+        seen = set()
+        for item in stores.get(a, []) + stores.get(b, []):
+            if not ok(item) or item["battleTime"] in seen:
+                continue
+            team = team_with(item, a, b)
+            if not team:
+                continue
+            seen.add(item["battleTime"])
+            players = [_game_entry(item, team, q, q.get("tag")) for q in team]
+            for q in team:
+                if norm_tag(q.get("tag", "")) not in (a, b):
+                    singles.append(_game_entry(item, team, q, "randoms"))
+            ev = item.get("event") or {}
+            bt = item.get("battle") or {}
+            kills = _team_sum(team, "kills")
+            team_games.append({"who": "team", "time": iso(parse_battle_time(item["battleTime"])),
+                               "map": ev.get("map"), "mode": ev.get("mode") or bt.get("mode"),
+                               "result": bt.get("result"), "duration": bt.get("duration"),
+                               "kills": kills, "deaths": _team_sum(team, "deaths"),
+                               "players": [{"tag": norm_tag(q.get("tag", "")), "name": q.get("name"),
+                                            "brawler": pe["brawler"], "kills": pe["kills"], "deaths": pe["deaths"],
+                                            "damage": pe["damage"]} for q, pe in zip(team, players)]})
+    out = {}
+    for rid, fn, high in SINGLE_RECORDS:
+        out[rid] = _top3(singles, fn, high)
+    if duo:
+        for rid, fn, high in TEAM_RECORDS:
+            out[rid] = _top3(team_games, fn, high)
+        runs = _streaks(team_games, lambda g: g["result"] == "victory", "team")
+        out["winStreak"] = _top3(runs, lambda r: r["value"], True)
+    runs = []
+    for tag in tags[:2]:
+        runs += _streaks(solo_games[tag], lambda g: g["deaths"] == 0, tag)
+    out["noDeath"] = _top3(runs, lambda r: r["value"], True)
+    # Career and brawler records come from the same per-brawler rows as the Brawlers tab.
+    career, brs = [], []
+    for pcfg, tag in zip(pcfgs[:2], tags[:2]):
+        ps = build_stats(pcfg, stores.get(tag, []), brawler_list, tag)
+        t = ps["totals"]
+        career.append({"who": tag, "value": t.get("starPlayers", 0), "starGames": t.get("starGames", 0),
+                       "games": t.get("games", 0), "startingGames": ps.get("startingGames", 0),
+                       "startingStarPlayers": ps.get("startingStarPlayers", 0)})
+        for r in ps["brawlers"]:
+            brs.append({"who": tag, "brawler": {"id": r.get("id"), "name": r.get("name")},
+                        **{k: r.get(k, 0) for k in ("games", "wins", "losses", "draws", "kills", "deaths",
+                                                    "kdGames", "damage", "dmgKills", "starPlayers", "starGames")}})
+    out["careerStars"] = _top3(career, lambda r: r["value"] if r["value"] > 0 else None, True)
+    many = lambda r: r["games"] >= BRAWLER_MIN_GAMES
+    out["bKD"] = _top3(brs, lambda r: round(_kd(r["kills"], r["deaths"]), 4) if many(r) and r["kdGames"] else None, True)
+    out["bStars"] = _top3(brs, lambda r: r["starPlayers"] if r["starPlayers"] > 0 else None, True)
+    out["bWin"] = _top3(brs, lambda r: round(r["wins"] / (r["wins"] + r["losses"]), 4)
+                        if many(r) and r["wins"] + r["losses"] else None, True)
+    out["bDpk"] = _top3(brs, lambda r: round(r["damage"] / r["dmgKills"], 1)
+                        if many(r) and r["kdGames"] and r["dmgKills"] and _kd(r["kills"], r["deaths"]) >= 1 else None, True)
+    return out
+
+
+def _record_key(e):
+    """What makes a #1 'the same record' when comparing with a week ago."""
+    if not e:
+        return None
+    return (e.get("who"), e.get("time") or e.get("start"), (e.get("brawler") or {}).get("name"), e.get("value"))
+
+
+def build_records(pcfgs, tags, stores, brawler_list, now):
+    recs = _record_sets(pcfgs, tags, stores, brawler_list)
+    cut = now - NEW_WINDOW
+    old_stores = {t: [b for b in v if b.get("battleTime") and parse_battle_time(b["battleTime"]) < cut]
+                  for t, v in stores.items()}
+    old = _record_sets(pcfgs, tags, old_stores, brawler_list)
+    return {rid: {"top": top, "new": bool(top) and _record_key(top[0]) != _record_key((old.get(rid) or [None])[0])}
+            for rid, top in recs.items()}
+
+
 # ---------- main ----------
 
 def player_configs(config):
@@ -885,6 +1072,7 @@ def main():
     if len(tags) >= 2:
         stats["duo"] = build_duo(tags[0], tags[1], stores)
     stats["badges"] = build_badges(tags, stores)
+    stats["records"] = build_records(pcfgs, tags, stores, brawler_list, started)
 
     old = read_json(STATS, {})
     olds = old.get("players") or []

@@ -261,6 +261,103 @@
     .shelf { grid-template-columns: repeat(5, 124px); }
     .bg-hero { padding: 14px; }
   }
+  /* ---------- Records ---------- */
+  .rshelf {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px;
+    padding: 14px; margin-bottom: 22px; border-radius: 14px; border: 1px solid var(--line);
+    background: linear-gradient(180deg, transparent 75%, rgba(0, 0, 0, .2)), var(--surface);
+    box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .14);
+  }
+  .plq {
+    position: relative; border-radius: 12px; padding: 12px 12px 10px; min-width: 0;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .05), rgba(0, 0, 0, .12)), var(--bg);
+    border: 1px solid var(--line);
+    box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 4px rgba(255, 255, 255, .05), 0 2px 6px rgba(0, 0, 0, .2);
+    animation: pop .45s cubic-bezier(.2, .9, .3, 1.3) backwards; animation-delay: calc(min(var(--i, 0), 20) * 30ms);
+  }
+  .plq h3 {
+    margin: 2px 6px 2px; font-size: 12px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--text); text-shadow: 0 -1px 0 rgba(0, 0, 0, .55), 0 1px 0 rgba(255, 255, 255, .07);
+  }
+  .plq .rule { margin: 0 6px 10px; font-size: 11px; color: var(--muted); }
+  .newtag {
+    position: absolute; top: 10px; right: 10px; font-size: 10px; font-weight: 800; letter-spacing: .08em;
+    color: #fff; background: linear-gradient(135deg, #ff5a4e, #e0306b); border-radius: 99px; padding: 2px 7px;
+    box-shadow: 0 0 10px rgba(255, 80, 90, .5); animation: newp 2.4s ease-in-out infinite;
+  }
+  .plq.has-new h3 { margin-right: 46px; }
+  .plate {
+    position: relative; display: flex; align-items: center; gap: 10px; width: 100%; overflow: hidden;
+    font: inherit; text-align: left; cursor: pointer; border: 0; border-radius: 9px; color: #2a1d05;
+    transition: transform .18s, box-shadow .18s;
+  }
+  .plate::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%);
+    transform: translateX(-130%);
+  }
+  .plate:hover, .plate.on { transform: translateY(-2px); }
+  .plate:hover::after { transform: translateX(130%); transition: transform .75s ease; }
+  .plate:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .plate.p1 {
+    padding: 10px 12px; margin-bottom: 6px;
+    background: linear-gradient(135deg, #fff1b0 0%, #f2c94c 30%, #c9951f 62%, #f7d774 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -2px 0 rgba(0, 0, 0, .18), 0 0 14px rgba(255, 196, 60, .25);
+  }
+  .plate.p2, .plate.p3 { padding: 6px 10px; margin-top: 4px; font-size: 13px; }
+  .plate.p2 { background: linear-gradient(135deg, #f4f6f9, #c3c9d1 45%, #8f97a2 80%, #d9dee4); color: #23272e;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -2px 0 rgba(0, 0, 0, .15); }
+  .plate.p3 { background: linear-gradient(135deg, #f6c79c, #c9824e 45%, #8c4a22 80%, #dba071); color: #2b1407;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -2px 0 rgba(0, 0, 0, .18); }
+  .plate .rk {
+    flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 12px; font-weight: 800; background: rgba(0, 0, 0, .16); box-shadow: inset 0 1px 1px rgba(0, 0, 0, .25);
+  }
+  .plate.p1 .rk { width: 26px; height: 26px; font-size: 14px; }
+  .plate .av { flex: none; display: flex; }
+  .plate .av img, .plate .av .ph, .plate .av .emb {
+    width: 34px; height: 34px; border-radius: 8px; object-fit: cover; background: rgba(0, 0, 0, .2);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, .18);
+  }
+  .plate .av .ph, .plate .av .emb { display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+  .plate .av .emb svg { width: 20px; height: 20px; }
+  .plate .av img + img { margin-left: -10px; }
+  .plate.p1 .av img, .plate.p1 .av .ph, .plate.p1 .av .emb { width: 44px; height: 44px; }
+  .plate.p1 .av img + img { margin-left: -14px; }
+  .plate .hl { display: block; flex: 1; min-width: 0; overflow: hidden; }
+  .plate .hn { display: flex; align-items: center; gap: 6px; font-weight: 750; white-space: nowrap; overflow: hidden; }
+  .plate .hn span { overflow: hidden; text-overflow: ellipsis; }
+  .plate .hs { display: block; font-size: 11px; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plate.p1 .hn { font-size: 15px; }
+  .rtag { flex: none; font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    padding: 1px 5px; border-radius: 4px; background: rgba(0, 0, 0, .2); }
+  .plate .val { display: block; flex: none; text-align: right; font-weight: 850; font-variant-numeric: tabular-nums; line-height: 1.05;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .45); }
+  .plate .val small { display: block; font-size: 10px; font-weight: 700; opacity: .7; letter-spacing: .04em; text-transform: uppercase; }
+  .plate.p1 .val { font-size: 26px; }
+  .plate.p2 .val, .plate.p3 .val { font-size: 16px; }
+  .plate.blank {
+    cursor: default; color: var(--muted); background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .03) 0 6px, transparent 6px 12px), var(--hover);
+    box-shadow: inset 0 0 0 1px var(--line); justify-content: center; font-size: 12px; font-style: italic;
+  }
+  .plate.blank.p1 { min-height: 66px; }
+  .plate.blank:hover { transform: none; }
+  .plate.blank::after { display: none; }
+  .plq.locked h3 { color: var(--muted); }
+  .bpop .stl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 8px 0 0; color: var(--text); }
+  .bpop .stl dt { color: var(--muted); }
+  .bpop .stl dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  .bpop .tm { display: flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--text); }
+  .bpop .tm img, .bpop .tm .ph { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; background: var(--hover); }
+  .bpop .tm .ph { display: grid; place-items: center; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .bpop .tm span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bpop .tm b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  @keyframes newp { 50% { box-shadow: 0 0 2px rgba(255, 80, 90, .2); } }
+  @media (prefers-reduced-motion: reduce) { .plq, .newtag { animation: none !important; } .plate:hover::after { transition: none; } }
+  @media (max-width: 520px) {
+    .rshelf { grid-template-columns: minmax(0, 1fr); padding: 10px; }
+    .tabs.views button { font-size: 13px; padding: 8px 4px; }
+  }
 </style>
 </head>
 <body>
@@ -272,6 +369,7 @@
       <button type="button" role="tab" data-view="partner" aria-selected="false">Partner</button>
       <button type="button" role="tab" data-view="duo" aria-selected="false">Duo</button>
       <button type="button" role="tab" data-view="badges" aria-selected="false" hidden>Badges</button>
+      <button type="button" role="tab" data-view="records" aria-selected="false" hidden>Records</button>
     </div>
   </header>
 
@@ -461,6 +559,19 @@
     <div class="grid" id="bg-solo"></div>
     <p class="foot" id="foot-badges"></p>
     <div class="bpop" id="bpop" role="dialog" hidden></div>
+  </div>
+
+  <div id="view-records" hidden>
+    <h2 class="bg-h">Single game</h2>
+    <div class="rshelf" id="rs-single"></div>
+    <h2 class="bg-h">Team <small id="rs-team-sub"></small></h2>
+    <div class="rshelf" id="rs-team"></div>
+    <h2 class="bg-h">Streaks &amp; career</h2>
+    <div class="rshelf" id="rs-streak"></div>
+    <h2 class="bg-h">Brawler records</h2>
+    <div class="rshelf" id="rs-brawler"></div>
+    <p class="foot" id="foot-records"></p>
+    <div class="bpop" id="rpop" role="dialog" hidden></div>
   </div>
 </main>
 
@@ -675,13 +786,13 @@
   function parseHash() {
     var h = location.hash.slice(1).split("/");
     if (SUBS.player.indexOf(h[0]) >= 0) return { view: "me", sub: h[0] };
-    if (h[0] === "badges") return { view: "badges", sub: null };
+    if (h[0] === "badges" || h[0] === "records") return { view: h[0], sub: null };
     var view = ["me", "partner", "duo"].indexOf(h[0]) >= 0 ? h[0] : "me";
     var subs = view === "duo" ? SUBS.duo : SUBS.player;
     return { view: view, sub: subs.indexOf(h[1]) >= 0 ? h[1] : subs[0] };
   }
   function writeHash() {
-    if (route.view === "badges") { try { history.replaceState(null, "", "#badges"); } catch (e) {} return; }
+    if (route.view === "badges" || route.view === "records") { try { history.replaceState(null, "", "#" + route.view); } catch (e) {} return; }
     var first = route.view === "duo" ? "pairs" : "brawlers";
     var h = route.view === "me" && route.sub === "brawlers" ? "" : "#" + route.view + (route.sub === first ? "" : "/" + route.sub);
     try { history.replaceState(null, "", h || location.pathname + location.search); } catch (e) {}
@@ -692,13 +803,15 @@
     });
   }
   function show() {
-    var duo = route.view === "duo", badges = route.view === "badges";
+    var duo = route.view === "duo", badges = route.view === "badges", records = route.view === "records";
     selectButtons("views", "view", route.view);
-    document.getElementById("view-player").hidden = duo || badges;
+    document.getElementById("view-player").hidden = duo || badges || records;
     document.getElementById("view-duo").hidden = !duo;
     document.getElementById("view-badges").hidden = !badges;
+    document.getElementById("view-records").hidden = !records;
     if (!badges && renderBadges.close) renderBadges.close();
-    if (badges) return;
+    if (!records && renderRecords.close) renderRecords.close();
+    if (badges || records) return;
     var subs = duo ? SUBS.duo : SUBS.player;
     selectButtons(duo ? "duotabs" : "subtabs", "tab", route.sub);
     subs.forEach(function (t) { document.getElementById("tab-" + t).hidden = t !== route.sub; });
@@ -706,9 +819,9 @@
   }
   document.querySelectorAll("#views button").forEach(function (b) {
     b.addEventListener("click", function () {
-      var v = b.dataset.view, kind = function (x) { return x === "duo" || x === "badges" ? x : "player"; };
+      var v = b.dataset.view, kind = function (x) { return x === "duo" || x === "badges" || x === "records" ? x : "player"; };
       var keepSub = kind(v) === kind(route.view) && route.sub;
-      route = { view: v, sub: v === "badges" ? null : keepSub ? route.sub : (v === "duo" ? "pairs" : "brawlers") };
+      route = { view: v, sub: v === "badges" || v === "records" ? null : keepSub ? route.sub : (v === "duo" ? "pairs" : "brawlers") };
       show(); writeHash();
     });
   });
@@ -1017,6 +1130,194 @@
     }
   }
 
+  // ---------- Records ----------
+  // Top 3 per record from stats.json (scripts/poll.py, build_records); rule text mirrors its limits.
+  function kText(v) { return v >= 1000 ? (v / 1000).toFixed(1) + "k" : String(Math.round(v)); }
+  function secs(v) { return Math.floor(v / 60) + ":" + ("0" + (v % 60)).slice(-2); }
+  var RECORDS = [
+    { id: "zone", shelf: "single", title: "Zone Landlord", rule: "Most seconds in the zone in one game (Hot Zone)", fmt: function (v) { return [v, "sec"]; } },
+    { id: "stars", shelf: "single", title: "Bounty Hunter", rule: "Most stars held in one game (Bounty)", fmt: function (v) { return [v, "stars"]; } },
+    { id: "kills", shelf: "single", title: "Most Kills", rule: "Most kills in one game", fmt: function (v) { return [v, "kills"]; } },
+    { id: "deaths", shelf: "single", title: "Most Deaths", rule: "Most deaths in one game", fmt: function (v) { return [v, "deaths"]; } },
+    { id: "damage", shelf: "single", title: "Most Damage", rule: "Most damage in one game", fmt: function (v) { return [kText(v), "damage"]; } },
+    { id: "kd", shelf: "single", title: "Best K/D", rule: "Best K/D in one game (at least 3 kills; 0 deaths counts as 1)", fmt: function (v) { return [v.toFixed(2), "K/D"]; } },
+    { id: "dpkHigh", shelf: "single", title: "Most Dmg per Kill", rule: "Most damage per kill in one game (at least 2 kills)", fmt: function (v) { return [kText(v), "per kill"]; } },
+    { id: "dpkLow", shelf: "single", title: "Least Dmg per Kill", rule: "Least damage per kill in one game (at least 3 kills)", fmt: function (v) { return [kText(v), "per kill"]; } },
+    { id: "healing", shelf: "single", title: "Most Healing", rule: "Most healing in one game", fmt: function (v) { return [kText(v), "healed"]; } },
+    { id: "safe", shelf: "single", title: "Safe Cracker", rule: "Most safe damage in one game (Heist)", fmt: function (v) { return [kText(v), "safe dmg"]; } },
+    { id: "killsLoss", shelf: "single", title: "Kills in a Loss", rule: "Most kills in a game we lost", fmt: function (v) { return [v, "kills"]; } },
+    { id: "deathsWin", shelf: "single", title: "Deaths in a Win", rule: "Most deaths in a game we won", fmt: function (v) { return [v, "deaths"]; } },
+    { id: "fastWin", shelf: "team", title: "Fastest Win", rule: "Shortest duo game we won", fmt: function (v) { return [secs(v), "min"]; } },
+    { id: "fastLoss", shelf: "team", title: "Fastest Loss", rule: "Shortest duo game we lost", fmt: function (v) { return [secs(v), "min"]; } },
+    { id: "teamKills", shelf: "team", title: "Team Kills", rule: "Most kills by our team of 3 in one game", fmt: function (v) { return [v, "kills"]; } },
+    { id: "winStreak", shelf: "team", title: "Win Streak", rule: "Most duo wins in a row (a draw ends it)", fmt: function (v) { return [v, v === 1 ? "win" : "wins"]; } },
+    { id: "careerStars", shelf: "streak", title: "Star Collector", rule: "Most Star Players, career total", fmt: function (v) { return [v, "stars"]; } },
+    { id: "noDeath", shelf: "streak", title: "Untouchable", rule: "Most ranked games in a row with 0 deaths", fmt: function (v) { return [v, v === 1 ? "game" : "games"]; } },
+    { id: "bKD", shelf: "brawler", title: "Best Brawler K/D", rule: "Best K/D on one brawler (at least 10 games)", fmt: function (v) { return [v.toFixed(2), "K/D"]; } },
+    { id: "bStars", shelf: "brawler", title: "Brawler Star Player", rule: "Most Star Players with one brawler", fmt: function (v) { return [v, "stars"]; } },
+    { id: "bWin", shelf: "brawler", title: "Best Win Rate", rule: "Best win rate on one brawler (at least 10 games)", fmt: function (v) { return [Math.round(v * 100) + "%", "win rate"]; } },
+    { id: "bDpk", shelf: "brawler", title: "Heavy Hitter", rule: "Most damage per kill on one brawler (at least 10 games, K/D on it at least 1.0)", fmt: function (v) { return [kText(v), "per kill"]; } }
+  ];
+  var EMB = {
+    team: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5M11 19c0-3 2.5-5 5-5s5 2 5 5"/></svg>',
+    streak: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-9z"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></svg>'
+  };
+  var MS_LABEL = { hotZoneTime: "Time in zone", bountyStars: "Bounty stars", safeDamage: "Safe damage", gemsHeld: "Gems held", goals: "Goals" };
+
+  function renderRecords(rd, players) {
+    var names = {};
+    players.forEach(function (p) { names[p.player] = p.name; });
+    var duo = players.length > 1;
+    function who(e) {
+      if (e.who === "team") return { name: "Team", tag: "" };
+      if (e.who === "randoms") return { name: e.name || "Random", tag: '<span class="rtag">Random</span>' };
+      return { name: names[e.who] || e.who, tag: "" };
+    }
+    function when(t) { return new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" }); }
+    function av(rec, e) {
+      if (e.players) return e.players.map(function (p) { return bIcon(p.brawler); }).join("");
+      if (e.brawler && e.brawler.name) return bIcon(e.brawler);
+      var k = rec.id === "careerStars" ? "star" : rec.id === "noDeath" ? "shield" : rec.id === "winStreak" ? "streak" : "team";
+      return '<span class="emb">' + EMB[k] + "</span>";
+    }
+    function sub(rec, e) {
+      if (e.players) return when(e.time) + " · " + (e.map || modeName(e.mode));
+      if (e.start) return when(e.start) + (e.end && when(e.end) !== when(e.start) ? " – " + when(e.end) : "") + (e.ongoing ? " · still going" : "");
+      if (rec.shelf === "brawler") return title(e.brawler.name) + " · " + e.games + " games";
+      if (rec.id === "careerStars") return e.games + " games";
+      return title((e.brawler || {}).name || "") + " · " + when(e.time) + (e.map ? " · " + e.map : "");
+    }
+    function plate(rec, e, i) {
+      var cls = "plate p" + (i + 1);
+      if (!e) return '<div class="' + cls + ' blank">' + (i ? "Unclaimed" : "Unclaimed: no one has set this yet") + "</div>";
+      var h = who(e), v = rec.fmt(e.value);
+      return '<button type="button" class="' + cls + '" data-r="' + rec.id + '" data-i="' + i + '"><span class="rk">' + (i + 1) + "</span>" +
+        '<span class="av">' + av(rec, e) + '</span><span class="hl"><span class="hn"><span>' + esc(h.name) + "</span>" + h.tag + "</span>" +
+        '<span class="hs">' + esc(sub(rec, e)) + '</span></span><span class="val">' + esc(String(v[0])) + "<small>" + v[1] + "</small></span></button>";
+    }
+    function plaque(rec, i) {
+      var r = rd[rec.id], locked = !r;
+      var top = r ? r.top : [];
+      return '<div class="plq' + (locked ? " locked" : "") + (r && r.new ? " has-new" : "") + '" style="--i:' + i + '">' +
+        (r && r.new ? '<span class="newtag" title="Broken in the last 7 days">NEW</span>' : "") +
+        "<h3>" + esc(rec.title) + '</h3><p class="rule">' + esc(locked ? "Locked: no data yet" : rec.rule) + "</p>" +
+        [0, 1, 2].map(function (k) { return locked ? '<div class="plate p' + (k + 1) + ' blank">' + (k ? "" : "Locked: no data yet") + "</div>" : plate(rec, top[k], k); }).join("") +
+        "</div>";
+    }
+    ["single", "team", "streak", "brawler"].forEach(function (s) {
+      document.getElementById("rs-" + s).innerHTML = RECORDS.filter(function (r) { return r.shelf === s; }).map(plaque).join("");
+    });
+    var teamShelf = document.getElementById("rs-team");
+    teamShelf.hidden = teamShelf.previousElementSibling.hidden = !duo;
+    document.getElementById("rs-team-sub").textContent = duo ? names[players[0].player] + " + " + names[players[1].player] + " on the same team" : "";
+    document.getElementById("foot-records").textContent =
+      "Records use every tracked ranked game, old and new. Single-game records: " + (duo ? names[players[0].player] + " and " + names[players[1].player] +
+      " in all their ranked games, plus our random third in duo games. Team records: duo games, each counted once. " : "all ranked games. ") +
+      "Streak, career and brawler records are ours only; career and brawler records include games from before tracking, like the Brawlers tab " +
+      "(damage per kill uses tracked games only). Ties go to whoever set it first. K/D counts 0 deaths as 1. NEW: #1 changed in the last 7 days.";
+
+    var byId = {};
+    RECORDS.forEach(function (r) { byId[r.id] = r; });
+    function details(rec, e) {
+      var h = who(e), v = rec.fmt(e.value), rows = [], head;
+      function row(k, val) { rows.push("<dt>" + esc(k) + "</dt><dd>" + val + "</dd>"); }
+      if (e.players) {
+        head = "Team · " + esc(v[0]) + " " + v[1];
+        var last = '<div class="last"><strong>' + new Date(e.time).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) +
+          "</strong>" + (e.map ? " on <strong>" + esc(e.map) + "</strong>" : "") + (e.mode ? " (" + esc(modeName(e.mode)) + ")" : "") +
+          "<br>" + (e.result === "victory" ? "Win" : e.result === "defeat" ? "Loss" : "Draw") + " in " + secs(e.duration) +
+          " · team " + e.kills + " kills / " + e.deaths + " deaths" +
+          e.players.map(function (p) {
+            return '<div class="tm">' + bIcon(p.brawler) + "<span>" + esc(p.name || "?") + " · " + esc(title(p.brawler.name || "")) + "</span><b>" +
+              p.kills + "/" + p.deaths + " · " + kText(p.damage || 0) + "</b></div>";
+          }).join("") + "</div>";
+        return { head: head, body: last };
+      }
+      if (e.start) {
+        head = esc(h.name) + " · " + esc(v[0]) + " " + v[1];
+        return { head: head, body: '<div class="last">From <strong>' + new Date(e.start).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) +
+          "</strong> to <strong>" + new Date(e.end).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + "</strong>" +
+          (e.ongoing ? "<br>Still going." : "") + "</div>" };
+      }
+      if (rec.id === "careerStars") {
+        row("Star Players", e.value);
+        row("Games that gave one out", e.starGames);
+        row("Star %", e.starGames ? Math.round(100 * e.value / e.starGames) + "%" : "–");
+        if (e.startingGames) row("From before tracking", (e.startingStarPlayers || 0) + " in " + e.startingGames + " games");
+        return { head: esc(h.name), body: '<dl class="stl">' + rows.join("") + "</dl>" };
+      }
+      if (rec.shelf === "brawler") {
+        row("Games", e.games);
+        row("W – L", e.wins + " – " + e.losses + (e.draws ? " (" + e.draws + " draws)" : ""));
+        row("Win rate", e.wins + e.losses ? Math.round(100 * e.wins / (e.wins + e.losses)) + "%" : "–");
+        row("Kills / deaths", e.kills + " / " + e.deaths + " (K/D " + (e.kills / Math.max(e.deaths, 1)).toFixed(2) + ")");
+        row("Dmg per kill", e.dmgKills ? kText(e.damage / e.dmgKills) + " (tracked games)" : "–");
+        row("Star Players", e.starPlayers + " in " + e.starGames);
+        return { head: esc(h.name) + " · " + esc(title(e.brawler.name)), body: '<dl class="stl">' + rows.join("") + "</dl>" };
+      }
+      row("Result", e.result === "victory" ? "Win" : e.result === "defeat" ? "Loss" : "Draw");
+      if (e.duration) row("Game length", secs(e.duration));
+      row("Kills", e.kills); row("Deaths", e.deaths);
+      row("K/D", (e.kills / Math.max(e.deaths, 1)).toFixed(2));
+      row("Damage", (e.damage || 0).toLocaleString());
+      row("Dmg per kill", e.kills ? Math.round(e.damage / e.kills).toLocaleString() : "–");
+      row("Healing", (e.healing || 0).toLocaleString());
+      if (e.modeStat && MS_LABEL[e.modeStat.type]) row(MS_LABEL[e.modeStat.type], e.modeStat.type === "hotZoneTime" ? e.modeStat.value + " sec" : (e.modeStat.value || 0).toLocaleString());
+      if (e.star) row("Star Player", "Yes ★");
+      return { head: esc(h.name) + h.tag, body: '<div class="last"><strong>' +
+        new Date(e.time).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + "</strong>" +
+        (e.map ? " on <strong>" + esc(e.map) + "</strong>" : "") + (e.mode ? " (" + esc(modeName(e.mode)) + ")" : "") +
+        '<div class="who">' + bIcon(e.brawler) + "<span>" + esc(title(e.brawler.name || "")) + "</span></div></div>" + '<dl class="stl">' + rows.join("") + "</dl>" };
+    }
+
+    var pop = document.getElementById("rpop"), pinned = null, current = null;
+    function open(el, pin) {
+      var rec = byId[el.dataset.r], e = rd[rec.id].top[+el.dataset.i], d = details(rec, e);
+      pop.className = "bpop r-legendary";
+      pop.style.setProperty("--rc", ["#ffc93c", "#c3c9d1", "#d08a55"][+el.dataset.i]);
+      pop.innerHTML = '<div class="hd"><div><b>#' + (+el.dataset.i + 1) + " · " + esc(rec.title) + '</b><span class="rar">' + d.head + "</span></div></div>" +
+        '<p style="color:var(--muted)">' + esc(rec.rule) + "</p>" + d.body;
+      pop.hidden = false;
+      if (current) current.classList.remove("on");
+      current = el; el.classList.add("on");
+      pinned = pin ? el : null;
+      var r = el.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight, vw = document.documentElement.clientWidth;
+      pop.style.left = Math.min(Math.max(8, r.left + r.width / 2 - pw / 2), vw - pw - 8) + "px";
+      pop.style.top = (r.bottom + 8 + ph < window.innerHeight ? r.bottom + 8 : Math.max(8, r.top - ph - 8)) + "px";
+    }
+    function close() {
+      pop.hidden = true; pinned = null;
+      if (current) current.classList.remove("on");
+      current = null;
+    }
+    renderRecords.close = close;
+    if (renderRecords.wired) return;
+    renderRecords.wired = true;
+    var view = document.getElementById("view-records");
+    var hover = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+    view.addEventListener("click", function (ev) {
+      var el = ev.target.closest(".plate[data-r]");
+      if (!el) { if (!pop.contains(ev.target)) close(); return; }
+      if (pinned === el) close(); else open(el, true);
+    });
+    if (hover) {
+      view.addEventListener("mouseover", function (ev) {
+        var el = ev.target.closest(".plate[data-r]");
+        if (el && !pinned && el !== current) open(el, false);
+      });
+      view.addEventListener("mouseout", function (ev) {
+        var el = ev.target.closest(".plate[data-r]");
+        if (el && !pinned && !el.contains(ev.relatedTarget)) close();
+      });
+    }
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
+    document.addEventListener("click", function (ev) { if (!view.contains(ev.target)) close(); });
+    window.addEventListener("scroll", close, { passive: true });
+    window.addEventListener("resize", close);
+  }
+
   fetch("stats.json?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (s) {
@@ -1028,10 +1329,12 @@
       btns[1].hidden = !data.players[1];
       btns[2].hidden = !data.duo;
       btns[3].hidden = !data.badges;
+      btns[4].hidden = !data.records;
       if ((route.view === "partner" && !data.players[1]) || (route.view === "duo" && !data.duo) ||
-          (route.view === "badges" && !data.badges)) route = { view: "me", sub: "brawlers" };
+          (route.view === "badges" && !data.badges) || (route.view === "records" && !data.records)) route = { view: "me", sub: "brawlers" };
       if (data.duo) renderDuo(data.duo, data.players);
       if (data.badges) renderBadges(data.badges, data.players);
+      if (data.records) renderRecords(data.records, data.players);
       show();
     })
     .catch(function (e) {
