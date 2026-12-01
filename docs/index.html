@@ -1067,7 +1067,7 @@
     document.getElementById("bg-team-sub").textContent = players.length > 1 ? badgeNames[players[0].player] + " + " + badgeNames[players[1].player] + " on the same team" : "";
     document.getElementById("bg-solo").innerHTML = solo.map(function (b, i) { return badgeCard(b, i + team.length); }).join("");
     document.getElementById("foot-badges").textContent =
-      "Badges count every tracked ranked game, old and new (games from before tracking have no per-game stats, so they can't earn badges). " +
+      "Badges count every tracked ranked game, old and new. " +
       (players.length > 1 ? "Individual badges: " + badgeNames[players[0].player] + " and " + badgeNames[players[1].player] + " in all their ranked games; Randoms (whoever was our third) in our duo games. " +
       "Team badges: games where we were on the same team, each counted once. " : "") +
       "K/D treats 0 deaths as 1. Tap or hover a badge for its rule and the last time it was earned.";
@@ -1215,8 +1215,7 @@
     document.getElementById("foot-records").textContent =
       "Records use every tracked ranked game, old and new. Single-game records: " + (duo ? names[players[0].player] + " and " + names[players[1].player] +
       " in all their ranked games, plus our random third in duo games. Team records: duo games, each counted once. " : "all ranked games. ") +
-      "Streak, career and brawler records are ours only; career and brawler records include games from before tracking, like the Brawlers tab " +
-      "(damage per kill uses tracked games only). Ties go to whoever set it first. K/D counts 0 deaths as 1. NEW: #1 changed in the last 7 days.";
+      "Streak, career and brawler records are ours only. Ties go to whoever set it first. K/D counts 0 deaths as 1. NEW: #1 changed in the last 7 days.";
 
     var byId = {};
     RECORDS.forEach(function (r) { byId[r.id] = r; });
