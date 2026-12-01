@@ -491,8 +491,8 @@
   .gbar { display: flex; height: 14px; border-radius: 99px; overflow: hidden; background: var(--hover); }
   .gbar { height: 10px; }
   .gbar i { min-width: 3px; }
-  .gcnt { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 5px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text); }
-  .gcnt span { display: inline-flex; align-items: center; gap: 4px; }
+  .gcnt { position: relative; height: 18px; margin-top: 5px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text); }
+  .gcnt span { position: absolute; top: 0; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
   .gcnt b { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; font-size: 10px; font-weight: 850;
     background: var(--gc); color: rgba(0, 0, 0, .75); }
   .bl-filters { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 10px; margin: 0 -2px 4px; -webkit-overflow-scrolling: touch; }
@@ -1076,7 +1076,7 @@
     document.getElementById("view-player").hidden = duo || badges || records || cards || battles;
     document.getElementById("view-cards").hidden = !cards;
     document.getElementById("view-battles").hidden = !battles;
-    if (battles && data && data.battleLog) loadBattles();
+    if (battles && data && data.battleLog) { loadBattles(); if (BL.data) layoutGradeCounts(); }
     document.getElementById("view-duo").hidden = !duo;
     document.getElementById("view-badges").hidden = !badges;
     document.getElementById("view-records").hidden = !records;
@@ -1749,6 +1749,24 @@
     if (!g) return '<span class="gr none" title="Short game: no grade"><b>–</b></span>';
     return '<span class="gr g' + g.letter + '" title="Game rating ' + g.ovr + '"><b>' + g.letter + "</b><small>" + g.ovr + "</small></span>";
   }
+  // Grade counts sit centered under their color; when segments are too thin, neighbours
+  // are nudged apart so nothing overlaps.
+  function layoutGradeCounts() {
+    document.querySelectorAll("#bl-sum .gcnt").forEach(function (g) {
+      var W = g.clientWidth, n = +g.dataset.n, spans = [].slice.call(g.children), cum = 0, gap = 6;
+      if (!W || !n) return;
+      var xs = spans.map(function (s) {
+        var k = +s.dataset.k, c = (cum + k / 2) / n * W;
+        cum += k;
+        return c - s.offsetWidth / 2;
+      });
+      for (var i = 0; i < xs.length; i++) xs[i] = Math.max(xs[i], i ? xs[i - 1] + spans[i - 1].offsetWidth + gap : 0);
+      for (i = xs.length - 1; i >= 0; i--) xs[i] = Math.min(xs[i], i < xs.length - 1 ? xs[i + 1] - spans[i].offsetWidth - gap : W - spans[i].offsetWidth);
+      for (i = 0; i < xs.length; i++) xs[i] = Math.max(xs[i], i ? xs[i - 1] + spans[i - 1].offsetWidth + gap : 0);
+      spans.forEach(function (s, i) { s.style.left = xs[i] + "px"; });
+    });
+  }
+  window.addEventListener("resize", function () { if (BL.data) layoutGradeCounts(); });
   function renderBattles() {
     var d = BL.data, games = d.games, players = data.players;
     var badgeById = {}, recById = {};
@@ -1769,8 +1787,9 @@
         return '<div class="row"><span>' + esc(whoName(who)) + '</span><div><div class="gbar">' + "SABCD".split("").map(function (L) {
           var k = c[L] || 0;
           return k ? '<i style="flex:' + k + ";background:" + COL[L] + '" title="' + L + ": " + k + '"></i>' : "";
-        }).join("") + '</div><div class="gcnt">' + "SABCD".split("").map(function (L) {
-          return '<span style="--gc:' + COL[L] + '"><b>' + L + "</b>" + (c[L] || 0) + "</span>";
+        }).join("") + '</div><div class="gcnt" data-n="' + n + '">' + "SABCD".split("").map(function (L) {
+          var k = c[L] || 0;
+          return k ? '<span data-k="' + k + '" style="--gc:' + COL[L] + '"><b>' + L + "</b>" + k + "</span>" : "";
         }).join("") + "</div></div></div>";
       }).join("") + "</div>";
 
@@ -1942,6 +1961,8 @@
       "letters: S " + d.config.letters.S + "+, A " + d.config.letters.A + "+, B " + d.config.letters.B + "+, C " + d.config.letters.C + "+, D below. " +
       "Grades measure how you played, not the result. Medals: records this game still holds (top 3).";
     applyFilters();
+    layoutGradeCounts();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutGradeCounts);
   }
 
   fetch("stats.json?t=" + Date.now(), { cache: "no-store" })
