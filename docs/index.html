@@ -494,10 +494,11 @@
     color: rgba(0, 0, 0, .78); font-variant-numeric: tabular-nums; overflow: hidden; }
   .gbar i em { font-style: normal; }
   .gbar i.thin em { visibility: hidden; }
-  .gcnt { position: relative; height: 18px; margin-top: 4px; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--text); }
-  .gcnt span { position: absolute; top: 0; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; font-weight: 700; }
-  .gcnt span small { display: none; font-size: 11px; }
-  .gcnt span.spill small { display: inline; }
+  /* Only used when a color is too thin to hold its number: the number then sits just below it. */
+  .gcnt { position: relative; height: 0; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--text); }
+  .gcnt.has-spill { height: 16px; margin-top: 3px; }
+  .gcnt span { position: absolute; top: 0; display: none; white-space: nowrap; font-weight: 750; color: var(--gc); }
+  .gcnt span.spill { display: inline-flex; }
   .gcnt b { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; font-size: 10px; font-weight: 850;
     background: var(--gc); color: rgba(0, 0, 0, .75); }
   .bl-filters { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 10px; margin: 0 -2px 4px; -webkit-overflow-scrolling: touch; }
@@ -1757,8 +1758,8 @@
   // Grade counts sit centered under their color; when segments are too thin, neighbours
   // are nudged apart so nothing overlaps.
   function layoutGradeCounts() {
-    // Each count sits inside its color; the letter sits centered below. A color too thin for
-    // its number shows the number next to the letter instead. Letters are nudged apart if they'd overlap.
+    // Each count sits inside its color. A color too thin for its number shows the number just
+    // below it instead (nudged apart if two would overlap).
     document.querySelectorAll("#bl-sum .bl-dist .row").forEach(function (row) {
       var segs = [].slice.call(row.querySelectorAll(".gbar i")), g = row.querySelector(".gcnt");
       var spans = [].slice.call(g.children), W = g.clientWidth, gap = 5;
@@ -1768,6 +1769,9 @@
         seg.classList.toggle("thin", thin);
         spans[i].classList.toggle("spill", thin);
       });
+      g.classList.toggle("has-spill", spans.some(function (s) { return s.classList.contains("spill"); }));
+      spans = spans.filter(function (s) { return s.classList.contains("spill"); });
+      segs = segs.filter(function (seg) { return seg.classList.contains("thin"); });
       var xs = spans.map(function (s, i) { return segs[i].offsetLeft + segs[i].offsetWidth / 2 - s.offsetWidth / 2; });
       var i;
       for (i = 0; i < xs.length; i++) xs[i] = Math.max(xs[i], i ? xs[i - 1] + spans[i - 1].offsetWidth + gap : 0);
@@ -1799,7 +1803,7 @@
           return k ? '<i style="flex:' + k + ";background:" + COL[L] + '" title="' + L + ": " + k + '"><em>' + k + "</em></i>" : "";
         }).join("") + '</div><div class="gcnt">' + "SABCD".split("").map(function (L) {
           var k = c[L] || 0;
-          return k ? '<span style="--gc:' + COL[L] + '"><b>' + L + "</b><small>" + k + "</small></span>" : "";
+          return k ? '<span style="--gc:' + COL[L] + '">' + k + "</span>" : "";
         }).join("") + "</div></div></div>";
       }).join("") + "</div>";
 
