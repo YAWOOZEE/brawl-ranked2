@@ -167,7 +167,7 @@
   .rchip small { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; }
 
   .shelf {
-    display: grid; grid-template-columns: repeat(5, minmax(132px, 1fr)); gap: 10px;
+    display: grid; grid-template-columns: repeat(6, minmax(124px, 1fr)); gap: 10px;
     overflow-x: auto; padding: 14px 12px 18px; margin-bottom: 22px; border-radius: 14px;
     background: linear-gradient(180deg, transparent 70%, rgba(0, 0, 0, .18)), var(--surface);
     border: 1px solid var(--line); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .12);
@@ -261,7 +261,7 @@
     .badge .qp { font-size: 11px; }
     .cnt span { padding: 4px 1px; }
     .cnt i { font-size: 9px; letter-spacing: -.01em; }
-    .shelf { grid-template-columns: repeat(5, 124px); }
+    .shelf { grid-template-columns: repeat(6, 124px); }
     .bg-hero { padding: 14px; }
   }
   /* ---------- Records ---------- */
@@ -1309,6 +1309,11 @@
     { id: "deathrow", team: 1, rarity: "epic", name: "Death Row", quip: "Someone call a lawyer.",
       rule: "Our team gets more than 20 kills combined.",
       icon: SKULL(1, 24, 22) + SKULL(41, 24, 22) + SKULL(18, 10, 28) + '<path d="M5 56h54"/>' },
+    { id: "superteam", team: 1, rarity: "legendary", name: "Super Team", quip: "Everyone popped off.",
+      rule: "All three of us get an S grade in the same game (Battle Log grades).",
+      icon: '<path d="M32 5l22 8v18c0 15-10 24-22 29C20 55 10 46 10 31V13z" ' + F + '/>' +
+            '<path d="M20 16.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5zM32 11.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5zM44 16.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#fff" stroke="none"/>' +
+            '<text x="32" y="48" text-anchor="middle" font-size="25" font-weight="900" fill="#fff" stroke="none" font-family="system-ui,sans-serif">S</text>' },
 
     { id: "liability", rarity: "common", name: "Liability", quip: "Dead weight, literally.",
       rule: "Have every one of your team's deaths (team has at least 3 deaths).",
