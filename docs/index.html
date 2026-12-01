@@ -359,7 +359,7 @@
   @media (prefers-reduced-motion: reduce) { .plq, .newtag { animation: none !important; } .plate:hover::after { transition: none; } }
   @media (max-width: 520px) {
     .rshelf { grid-template-columns: minmax(0, 1fr); padding: 10px; }
-    .tabs.views { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .tabs.views { display: grid; grid-template-columns: repeat(4, 1fr); }
     .tabs.views button { font-size: 13px; padding: 8px 4px; }
   }
   /* ---------- Player cards ---------- */
@@ -480,6 +480,126 @@
   @media (max-width: 420px) {
     .cardsrow { gap: 22px; }
   }
+  /* ---------- Battle Log ---------- */
+  .bl-sum { display: grid; grid-template-columns: auto 1fr; gap: 14px 18px; align-items: center;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+  .bl-rec b { font-size: 24px; font-weight: 750; font-variant-numeric: tabular-nums; display: block; }
+  .bl-rec small { color: var(--muted); font-size: 12px; }
+  .bl-dist { display: grid; gap: 6px; min-width: 0; }
+  .bl-dist .row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: center; font-size: 12px; }
+  .bl-dist .row > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+  .gbar { display: flex; height: 14px; border-radius: 99px; overflow: hidden; background: var(--hover); }
+  .gbar i { display: grid; place-items: center; font-style: normal; font-size: 9px; font-weight: 800; color: rgba(0, 0, 0, .7); min-width: 0; overflow: hidden; }
+  .bl-filters { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 10px; margin: 0 -2px 4px; -webkit-overflow-scrolling: touch; }
+  .bl-filters select {
+    flex: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--text); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 99px; padding: 6px 28px 6px 12px; cursor: pointer; appearance: none; -webkit-appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%; background-size: 5px 5px; background-repeat: no-repeat;
+  }
+  .bl-filters select.on { border-color: var(--accent); color: var(--accent); }
+  .bl-filters button { flex: none; font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; cursor: pointer; padding: 6px 8px; }
+  .bl-count { font-size: 12px; color: var(--muted); margin: 0 2px 10px; }
+  .bl-day { display: flex; align-items: baseline; justify-content: space-between; margin: 18px 2px 8px; font-size: 13px; font-weight: 700; }
+  .bl-day span { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bl-day span b { color: var(--good); } .bl-day span em { font-style: normal; color: var(--bad); }
+
+  .bg { --rc: var(--muted); position: relative; overflow: hidden; border-radius: 14px; margin-bottom: 8px;
+    background: linear-gradient(90deg, var(--tint), transparent 38%), var(--surface); border: 1px solid var(--line);
+    animation: pop .35s ease-out backwards; }
+  .bg::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--rc); }
+  .bg.victory { --rc: var(--good); --tint: rgba(76, 194, 125, .09); }
+  .bg.defeat { --rc: var(--bad); --tint: rgba(255, 122, 99, .08); }
+  .bg.draw { --rc: #9aa3b2; --tint: rgba(154, 163, 178, .07); }
+  .bg.short { opacity: .72; }
+  .bg-hd { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px 6px 16px; font: inherit; color: inherit;
+    background: none; border: 0; text-align: left; cursor: pointer; }
+  .bg-hd:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 14px; }
+  .res { flex: none; font-size: 11px; font-weight: 850; letter-spacing: .08em; color: var(--rc); min-width: 52px; }
+  .bg-mode { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+  .bg-mode img { width: 22px; height: 22px; object-fit: contain; flex: none; }
+  .bg-mode b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bg-mode small { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tagshort { font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; flex: none; }
+  .vs { display: flex; align-items: center; gap: 3px; flex: none; }
+  .vs small { font-size: 10px; color: var(--muted); font-weight: 700; margin-right: 2px; }
+  .vs img, .vs .ph { width: 22px; height: 22px; border-radius: 5px; object-fit: cover; background: var(--hover); opacity: .85; }
+  .vs .ph { display: grid; place-items: center; font-size: 10px; color: var(--muted); }
+  .chev2 { flex: none; color: var(--muted); font-size: 12px; transition: transform .25s; }
+  .bg.open .chev2 { transform: rotate(180deg); }
+
+  .bg-pl { display: grid; gap: 2px; padding: 0 12px 10px 16px; }
+  .pl { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 4px 0; }
+  .pl .bi { position: relative; width: 34px; height: 34px; }
+  .pl .bi img, .pl .bi .ph { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; background: var(--hover); }
+  .pl .bi .ph { display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .starm { position: absolute; right: -5px; top: -5px; width: 16px; height: 16px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); }
+  .pl .nm2 { min-width: 0; }
+  .pl .nm2 b { display: flex; align-items: center; gap: 6px; font-size: 13.5px; white-space: nowrap; overflow: hidden; }
+  .pl .nm2 b span { overflow: hidden; text-overflow: ellipsis; }
+  .pl .nm2 small { display: flex; gap: 8px; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+  .pl .nm2 small i { font-style: normal; color: var(--text); font-weight: 600; }
+  .marks { display: flex; gap: 3px; align-items: center; justify-content: flex-end; }
+  .marks .mw { filter: none !important; animation: none !important; }
+  .rmed { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; font-weight: 850; color: #2a1d05;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 1px 2px rgba(0, 0, 0, .35); }
+  .rmed.r1 { background: linear-gradient(135deg, #fff1b0, #e0ac2c); } .rmed.r2 { background: linear-gradient(135deg, #f4f6f9, #9aa3ad); }
+  .rmed.r3 { background: linear-gradient(135deg, #f6c79c, #a8622f); }
+
+  .gr { position: relative; overflow: hidden; display: grid; place-items: center; width: 44px; height: 40px; border-radius: 10px;
+    font-weight: 900; line-height: 1; color: #fff; }
+  .gr b { font-size: 19px; } .gr small { font-size: 10px; font-weight: 750; opacity: .85; margin-top: -2px; }
+  .gr.gS { color: #3a2500; background: linear-gradient(135deg, #fff4b8, #ffc93c 40%, #ff9e2c 70%, #ffe27a);
+    box-shadow: 0 0 14px rgba(255, 190, 40, .55), inset 0 1px 0 rgba(255, 255, 255, .8); }
+  .gr.gS::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .8) 50%, transparent 65%);
+    animation: shine 3s ease-in-out infinite; }
+  .gr.gS::before { content: ""; position: absolute; inset: 0; mix-blend-mode: color-dodge; opacity: .35;
+    background: linear-gradient(120deg, #ff6b9b, #7dffb0, #6bc7ff, #c08bff, #ff6b9b); background-size: 300% 100%; animation: holo 6s linear infinite; }
+  .gr.gA { background: linear-gradient(135deg, #c99bff, #7a2fd6); box-shadow: 0 0 10px rgba(160, 90, 255, .35); }
+  .gr.gB { background: linear-gradient(135deg, #6fe3a0, #1f9a57); }
+  .gr.gC { background: linear-gradient(135deg, #7fb2ff, #2f5fc9); }
+  .gr.gD { background: linear-gradient(135deg, #8a909b, #4c525c); color: #e5e7eb; }
+  .gr.none { background: var(--hover); color: var(--muted); }
+  .gr.none b { font-size: 13px; }
+
+  .bg-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+  .bg.open .bg-more { grid-template-rows: 1fr; }
+  .bg-more > div { overflow: hidden; }
+  .bg-in { padding: 4px 14px 14px 16px; border-top: 1px solid var(--line); }
+  .bk2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+  .bk2 .who2 { background: var(--hover); border-radius: 12px; padding: 10px 12px; }
+  .bk2 h5 { margin: 0 0 6px; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; }
+  .bk2 h5 span { color: var(--muted); font-weight: 600; }
+  .brk { display: grid; grid-template-columns: 34px 1fr 26px; gap: 4px 8px; align-items: center; font-size: 12px; }
+  .brk > span:first-child { color: var(--muted); font-weight: 700; font-size: 11px; }
+  .brk .bar2 { position: relative; height: 8px; border-radius: 99px; background: var(--bg); }
+  .brk .bar2::before { content: ""; position: absolute; left: 50.85%; top: -2px; bottom: -2px; width: 1px; background: var(--muted); opacity: .6; }
+  .brk .bar2 i { position: absolute; top: 0; bottom: 0; border-radius: 99px; }
+  .brk .bar2 i.up { background: var(--good); } .brk .bar2 i.dn { background: var(--bad); }
+  .brk b { text-align: right; font-variant-numeric: tabular-nums; }
+  .brk small { grid-column: 2 / 4; margin-top: -3px; color: var(--muted); font-size: 10.5px; }
+  .full { width: 100%; margin-top: 12px; font-size: 12px; }
+  .full th, .full td { padding: 5px 6px; }
+  .full th { cursor: default; } .full thead th:hover { color: var(--muted); }
+  .full td:first-child { display: flex; align-items: center; gap: 6px; }
+  .full td:first-child img, .full td:first-child .ph { width: 20px; height: 20px; border-radius: 5px; background: var(--hover); }
+  .full tr.sep td { border-top: 2px solid var(--line); }
+  .bg-extra { margin-top: 10px; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .bg-extra span { display: inline-flex; align-items: center; gap: 6px; color: var(--text); }
+  .bl-load { display: block; margin: 14px auto 0; font: inherit; font-size: 13px; font-weight: 600; color: var(--text); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 99px; padding: 8px 18px; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .gr.gS::after, .gr.gS::before, .bg { animation: none !important; } .bg-more { transition: none; } }
+  @media (max-width: 520px) {
+    .bl-sum { grid-template-columns: 1fr; }
+    .vs small { display: none; }
+    .vs img, .vs .ph { width: 18px; height: 18px; }
+    .pl { grid-template-columns: 30px minmax(0, 1fr) auto auto; gap: 8px; }
+    .pl .bi, .pl .bi img, .pl .bi .ph { width: 30px; height: 30px; }
+    .marks { max-width: 70px; flex-wrap: wrap; }
+    .bg-hd { gap: 8px; }
+    .res { min-width: 0; }
+  }
 </style>
 </head>
 <body>
@@ -493,8 +613,28 @@
       <button type="button" role="tab" data-view="badges" aria-selected="false" hidden>Badges</button>
       <button type="button" role="tab" data-view="records" aria-selected="false" hidden>Records</button>
       <button type="button" role="tab" data-view="cards" aria-selected="false" hidden>Cards</button>
+      <button type="button" role="tab" data-view="battles" aria-selected="false" hidden>Battles</button>
     </div>
   </header>
+
+  <!-- Shared medal gradients (Badges tab, Battle Log); kept outside hidden views so they always render. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="g-common-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3c9d3"/><stop offset="1" stop-color="#5d6470"/></linearGradient>
+        <linearGradient id="g-common-i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a515e"/><stop offset="1" stop-color="#2a2e36"/></linearGradient>
+        <linearGradient id="g-rare-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc6ff"/><stop offset="1" stop-color="#1f4fc9"/></linearGradient>
+        <linearGradient id="g-rare-i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b5cc4"/><stop offset="1" stop-color="#13265a"/></linearGradient>
+        <linearGradient id="g-epic-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5c2ff"/><stop offset="1" stop-color="#7a2fd6"/></linearGradient>
+        <linearGradient id="g-epic-i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a2fc0"/><stop offset="1" stop-color="#2a1052"/></linearGradient>
+        <linearGradient id="g-legendary-o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffc93c"/><stop offset="1" stop-color="#b86e00"/></linearGradient>
+        <linearGradient id="g-legendary-i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a86a08"/><stop offset="1" stop-color="#4a2c02"/></linearGradient>
+        <symbol id="ic-skull" viewBox="0 0 24 24">
+          <path d="M4 11a8 8 0 0 1 16 0v4l-2 1v4H6v-4l-2-1z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="9" cy="11.5" r="2.1" fill="#fff"/><circle cx="15" cy="11.5" r="2.1" fill="#fff"/>
+          <path d="M10.5 20v-3M13.5 20v-3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+        </symbol>
+      </defs>
+    </svg>
 
   <div id="view-player">
     <div class="summary five">
@@ -646,23 +786,6 @@
   </div>
 
   <div id="view-badges" hidden>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="g-common-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3c9d3"/><stop offset="1" stop-color="#5d6470"/></linearGradient>
-        <linearGradient id="g-common-i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a515e"/><stop offset="1" stop-color="#2a2e36"/></linearGradient>
-        <linearGradient id="g-rare-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc6ff"/><stop offset="1" stop-color="#1f4fc9"/></linearGradient>
-        <linearGradient id="g-rare-i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b5cc4"/><stop offset="1" stop-color="#13265a"/></linearGradient>
-        <linearGradient id="g-epic-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5c2ff"/><stop offset="1" stop-color="#7a2fd6"/></linearGradient>
-        <linearGradient id="g-epic-i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a2fc0"/><stop offset="1" stop-color="#2a1052"/></linearGradient>
-        <linearGradient id="g-legendary-o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffc93c"/><stop offset="1" stop-color="#b86e00"/></linearGradient>
-        <linearGradient id="g-legendary-i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a86a08"/><stop offset="1" stop-color="#4a2c02"/></linearGradient>
-        <symbol id="ic-skull" viewBox="0 0 24 24">
-          <path d="M4 11a8 8 0 0 1 16 0v4l-2 1v4H6v-4l-2-1z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
-          <circle cx="9" cy="11.5" r="2.1" fill="#fff"/><circle cx="15" cy="11.5" r="2.1" fill="#fff"/>
-          <path d="M10.5 20v-3M13.5 20v-3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
-        </symbol>
-      </defs>
-    </svg>
 
     <div class="bg-hero">
       <div class="prog">
@@ -701,6 +824,15 @@
     <div class="cardsrow" id="pc-main"></div>
     <div class="cardsrow small" id="pc-rand"></div>
     <p class="foot cards-foot" id="foot-cards"></p>
+  </div>
+
+  <div id="view-battles" hidden>
+    <div class="bl-sum" id="bl-sum"></div>
+    <div class="bl-filters" id="bl-filters"></div>
+    <div class="bl-count" id="bl-count"></div>
+    <div id="bl-list"><p class="empty">Loading battles…</p></div>
+    <button type="button" class="bl-load" id="bl-load" hidden>Show more</button>
+    <p class="foot" id="foot-battles"></p>
   </div>
 </main>
 
@@ -915,13 +1047,13 @@
   function parseHash() {
     var h = location.hash.slice(1).split("/");
     if (SUBS.player.indexOf(h[0]) >= 0) return { view: "me", sub: h[0] };
-    if (h[0] === "badges" || h[0] === "records" || h[0] === "cards") return { view: h[0], sub: null };
+    if (["badges", "records", "cards", "battles"].indexOf(h[0]) >= 0) return { view: h[0], sub: null };
     var view = ["me", "partner", "duo"].indexOf(h[0]) >= 0 ? h[0] : "me";
     var subs = view === "duo" ? SUBS.duo : SUBS.player;
     return { view: view, sub: subs.indexOf(h[1]) >= 0 ? h[1] : subs[0] };
   }
   function writeHash() {
-    if (route.view === "badges" || route.view === "records" || route.view === "cards") { try { history.replaceState(null, "", "#" + route.view); } catch (e) {} return; }
+    if (["badges", "records", "cards", "battles"].indexOf(route.view) >= 0) { try { history.replaceState(null, "", "#" + route.view); } catch (e) {} return; }
     var first = route.view === "duo" ? "pairs" : "brawlers";
     var h = route.view === "me" && route.sub === "brawlers" ? "" : "#" + route.view + (route.sub === first ? "" : "/" + route.sub);
     try { history.replaceState(null, "", h || location.pathname + location.search); } catch (e) {}
@@ -932,16 +1064,18 @@
     });
   }
   function show() {
-    var duo = route.view === "duo", badges = route.view === "badges", records = route.view === "records", cards = route.view === "cards";
+    var duo = route.view === "duo", badges = route.view === "badges", records = route.view === "records", cards = route.view === "cards", battles = route.view === "battles";
     selectButtons("views", "view", route.view);
-    document.getElementById("view-player").hidden = duo || badges || records || cards;
+    document.getElementById("view-player").hidden = duo || badges || records || cards || battles;
     document.getElementById("view-cards").hidden = !cards;
+    document.getElementById("view-battles").hidden = !battles;
+    if (battles && data && data.battleLog) loadBattles();
     document.getElementById("view-duo").hidden = !duo;
     document.getElementById("view-badges").hidden = !badges;
     document.getElementById("view-records").hidden = !records;
     if (!badges && renderBadges.close) renderBadges.close();
     if (!records && renderRecords.close) renderRecords.close();
-    if (badges || records || cards) return;
+    if (badges || records || cards || battles) return;
     var subs = duo ? SUBS.duo : SUBS.player;
     selectButtons(duo ? "duotabs" : "subtabs", "tab", route.sub);
     subs.forEach(function (t) { document.getElementById("tab-" + t).hidden = t !== route.sub; });
@@ -949,9 +1083,9 @@
   }
   document.querySelectorAll("#views button").forEach(function (b) {
     b.addEventListener("click", function () {
-      var v = b.dataset.view, kind = function (x) { return x === "duo" || x === "badges" || x === "records" || x === "cards" ? x : "player"; };
+      var v = b.dataset.view, kind = function (x) { return x === "duo" || x === "badges" || x === "records" || x === "cards" || x === "battles" ? x : "player"; };
       var keepSub = kind(v) === kind(route.view) && route.sub;
-      route = { view: v, sub: v === "badges" || v === "records" || v === "cards" ? null : keepSub ? route.sub : (v === "duo" ? "pairs" : "brawlers") };
+      route = { view: v, sub: v === "badges" || v === "records" || v === "cards" || v === "battles" ? null : keepSub ? route.sub : (v === "duo" ? "pairs" : "brawlers") };
       show(); writeHash();
     });
   });
@@ -1586,6 +1720,220 @@
     }
   }
 
+  // ---------- Battle Log ----------
+  // Games and grades come from battles.json (scripts/poll.py, build_battles), loaded the first
+  // time this tab opens. Grades: each game rated like the cards (40-99), then a letter.
+  var BL = { data: null, loading: false, shown: 0, list: [], open: {} };
+  var BL_PAGE = 20;
+  var STAR_SVG = '<svg class="starm" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#ffd23c" stroke="#7a4b00" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  var GRADE_STATS = [["dmg", "DMG"], ["kil", "KIL"], ["sur", "SUR"], ["sup", "SUP"], ["obj", "OBJ"]];
+
+  function loadBattles() {
+    if (BL.data || BL.loading) return;
+    BL.loading = true;
+    fetch("battles.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) { BL.data = d; renderBattles(); })
+      .catch(function (e) { document.getElementById("bl-list").innerHTML = '<p class="empty">Could not load battles (' + esc(e.message) + ").</p>"; })
+      .then(function () { BL.loading = false; });
+  }
+  function plName(p) { return p.who === "randoms" ? (p.name || "Random") : ((data.players.filter(function (x) { return x.player === p.who; })[0] || {}).name || p.name); }
+  function gradeBadge(g) {
+    if (!g) return '<span class="gr none" title="Short game: no grade"><b>–</b></span>';
+    return '<span class="gr g' + g.letter + '" title="Game rating ' + g.ovr + '"><b>' + g.letter + "</b><small>" + g.ovr + "</small></span>";
+  }
+  function renderBattles() {
+    var d = BL.data, games = d.games, players = data.players;
+    var badgeById = {}, recById = {};
+    BADGES.forEach(function (b) { badgeById[b.id] = b; });
+    RECORDS.forEach(function (r) { recById[r.id] = r; });
+    var whoList = [players[0].player, players[1].player, "randoms"];
+    var whoName = function (w) { return w === "randoms" ? "Randoms" : ((players.filter(function (p) { return p.player === w; })[0] || {}).name || w); };
+
+    // Summary: overall W-L and each player's grade mix.
+    var w = 0, l = 0, dr = 0;
+    games.forEach(function (g) { if (g.result === "victory") w++; else if (g.result === "defeat") l++; else dr++; });
+    var COL = { S: "#ffc93c", A: "#a76cf0", B: "#3fc07a", C: "#4f86e8", D: "#7a808a" };
+    document.getElementById("bl-sum").innerHTML = '<div class="bl-rec"><b>' + w + "–" + l + (dr ? "–" + dr : "") + "</b><small>" + games.length + " duo games</small></div>" +
+      '<div class="bl-dist">' + whoList.map(function (who) {
+        var c = d.grades[who] || {}, n = 0;
+        "SABCD".split("").forEach(function (L) { n += c[L] || 0; });
+        return '<div class="row"><span>' + esc(whoName(who)) + '</span><div class="gbar">' + "SABCD".split("").map(function (L) {
+          var k = c[L] || 0;
+          return k ? '<i style="flex:' + k + ";background:" + COL[L] + '" title="' + L + ": " + k + '">' + (k / n > 0.06 ? L + " " + k : "") + "</i>" : "";
+        }).join("") + "</div></div>";
+      }).join("") + "</div>";
+
+    // Filters.
+    var opts = { result: {}, mode: {}, map: {}, brawler: {} };
+    games.forEach(function (g) {
+      opts.mode[g.mode] = modeName(g.mode);
+      if (g.map) opts.map[g.map] = g.map;
+      g.ours.forEach(function (p) { if (p.brawler.name) opts.brawler[p.brawler.name] = title(p.brawler.name); });
+    });
+    function sel(id, label, map) {
+      var keys = Object.keys(map).sort(function (a, b) { return String(map[a]).localeCompare(map[b]); });
+      return '<select id="blf-' + id + '" aria-label="' + label + '"><option value="">' + label + "</option>" +
+        keys.map(function (k) { return '<option value="' + esc(k) + '">' + esc(map[k]) + "</option>"; }).join("") + "</select>";
+    }
+    var f = document.getElementById("bl-filters");
+    if (!f.dataset.built) {
+      f.dataset.built = 1;
+      f.innerHTML = sel("result", "Result", { victory: "Wins", defeat: "Losses", draw: "Draws" }) + sel("mode", "Mode", opts.mode) + sel("map", "Map", opts.map) +
+        sel("brawler", "Brawler", opts.brawler) + sel("grade", "Grade", { S: "S", A: "A", B: "B", C: "C", D: "D" }) +
+        sel("player", "Player", (function () { var o = {}; whoList.forEach(function (x) { o[x] = whoName(x); }); return o; })()) +
+        '<button type="button" id="blf-clear" hidden>Clear</button>';
+      f.addEventListener("change", function () { applyFilters(); });
+      document.getElementById("blf-clear").addEventListener("click", function () {
+        f.querySelectorAll("select").forEach(function (s) { s.value = ""; }); applyFilters();
+      });
+    }
+
+    function val(id) { return document.getElementById("blf-" + id).value; }
+    function applyFilters() {
+      var fr = val("result"), fm = val("mode"), fmap = val("map"), fb = val("brawler"), fg = val("grade"), fp = val("player");
+      f.querySelectorAll("select").forEach(function (s) { s.classList.toggle("on", !!s.value); });
+      document.getElementById("blf-clear").hidden = !(fr || fm || fmap || fb || fg || fp);
+      BL.list = games.filter(function (g) {
+        if (fr && g.result !== fr) return false;
+        if (fm && g.mode !== fm) return false;
+        if (fmap && g.map !== fmap) return false;
+        var ps = fp ? g.ours.filter(function (p) { return p.who === fp; }) : g.ours;
+        if (fb && !ps.some(function (p) { return p.brawler.name === fb; })) return false;
+        if (fg && !ps.some(function (p) { return p.grade && p.grade.letter === fg && (!fb || p.brawler.name === fb); })) return false;
+        return true;
+      });
+      BL.shown = 0;
+      document.getElementById("bl-list").innerHTML = "";
+      document.getElementById("bl-count").textContent = BL.list.length === games.length ? "" :
+        BL.list.length + " of " + games.length + " games match";
+      more();
+    }
+    function dayKey(t) { var x = new Date(t); return x.getFullYear() + "-" + x.getMonth() + "-" + x.getDate(); }
+    function dayHead(t, list) {
+      var k = dayKey(t), w = 0, l = 0, dr = 0;
+      list.forEach(function (g) { if (dayKey(g.time) === k) { if (g.result === "victory") w++; else if (g.result === "defeat") l++; else dr++; } });
+      return '<div class="bl-day">' + esc(new Date(t).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })) +
+        "<span><b>" + w + "W</b> – <em>" + l + "L</em>" + (dr ? " – " + dr + "D" : "") + "</span></div>";
+    }
+    function marks(g, p) {
+      var out = "";
+      (g.badges || []).forEach(function (e) {
+        if (e.who === p.who || (e.who === "team" && p === g.ours[0])) {
+          var b = badgeById[e.badge];
+          if (b) out += '<span title="' + esc(b.name + (e.who === "team" ? " (team)" : "")) + '" class="r-' + b.rarity + '">' + medal(b, 20) + "</span>";
+        }
+      });
+      (g.records || []).forEach(function (r) {
+        var rec = recById[r.record];
+        if (!rec) return;
+        var mine = r.who === "team" ? p === g.ours[0] : (r.who === p.who && (p.who !== "randoms" || true));
+        if (mine) out += '<span class="rmed r' + r.rank + '" title="' + esc(rec.title + " #" + r.rank + (r.who === "team" ? " (team)" : "")) + '">' + r.rank + "</span>";
+      });
+      return out ? '<span class="marks">' + out + "</span>" : '<span class="marks"></span>';
+    }
+    function statLine(p) {
+      return "<i>" + p.kills + "</i>K <i>" + p.deaths + "</i>D <i>" + kText(p.damage || 0) + "</i> dmg" + (p.healing ? " <i>" + kText(p.healing) + "</i> heal" : "");
+    }
+    function breakdown(g, p) {
+      if (!p.grade) return "";
+      var R = p.grade.ratings, cfgw = (d.config || {}).weights || {};
+      var units = { dmg: function (v) { return kText(v) + " dmg/min"; }, kil: function (v) { return v.toFixed(2) + " kills/min"; },
+        sur: function (v) { return v.toFixed(2) + " deaths/min"; }, sup: function (v) { return kText(v) + " heal/min"; },
+        obj: function (v) { var u = OBJ_UNIT[g.mode] || ["", 1]; return (u[1] === 0 ? kText(v) : v.toFixed(u[1])) + " " + u[0]; } };
+      return '<div class="who2"><h5>' + esc(plName(p)) + " · " + esc(title(p.brawler.name || "")) + "<span>" + p.grade.ovr + " · " + p.grade.letter + "</span></h5>" +
+        '<div class="brk">' + GRADE_STATS.filter(function (s) { return R[s[0]]; }).map(function (s) {
+          var r = R[s[0]].rating, pos = function (x) { return (x - 40) / 59 * 100; }, c = pos(70), v = pos(r);
+          var bar = r >= 70 ? '<i class="up" style="left:' + c + "%;width:" + (v - c) + '%"></i>' : '<i class="dn" style="left:' + v + "%;width:" + (c - v) + '%"></i>';
+          return "<span>" + s[1] + '</span><span class="bar2">' + bar + "</span><b>" + r + "</b><small>" + units[s[0]](R[s[0]].value) +
+            " · weight " + Math.round((cfgw[s[0]] || 0) * 100) + "%</small>";
+        }).join("") + "</div></div>";
+    }
+    function fullTable(g) {
+      function row(p, sep) {
+        var ms = p.modeStat && MS_LABEL[p.modeStat.type] ? (p.modeStat.type === "safeDamage" ? kText(p.modeStat.value || 0) : p.modeStat.value) : "–";
+        return "<tr" + (sep ? ' class="sep"' : "") + "><td>" + bIcon(p.brawler) + "<span>" + esc(p.name || "?") + (p.star ? " ★" : "") + "</span></td><td>" +
+          p.kills + "</td><td>" + p.deaths + "</td><td>" + kText(p.damage || 0) + "</td><td>" + kText(p.healing || 0) + "</td><td>" + ms + "</td></tr>";
+      }
+      var msLabel = (g.ours[0].modeStat && MS_LABEL[g.ours[0].modeStat.type]) || "Mode";
+      return '<div class="wrap"><table class="full"><thead><tr><th>Player</th><th>K</th><th>D</th><th>Dmg</th><th>Heal</th><th>' + esc(msLabel) + "</th></tr></thead><tbody>" +
+        g.ours.map(function (p) { return row(p); }).join("") + g.enemies.map(function (p, i) { return row(p, i === 0); }).join("") + "</tbody></table></div>";
+    }
+    function card(g, i) {
+      var modeIcon = g.modeId != null ? '<img src="https://cdn.brawlify.com/game-modes/regular/' + (48000000 + g.modeId) + '.png" alt="" loading="lazy" onerror="this.remove()">' : "";
+      var res = g.result === "victory" ? "WIN" : g.result === "defeat" ? "LOSS" : "DRAW";
+      var key = g.time;
+      return '<article class="bg ' + g.result + (g.short ? " short" : "") + (BL.open[key] ? " open" : "") + '" data-k="' + esc(key) + '">' +
+        '<button type="button" class="bg-hd" aria-expanded="' + (BL.open[key] ? "true" : "false") + '"><span class="res">' + res + "</span>" +
+        '<span class="bg-mode">' + modeIcon + "<span><b>" + esc(g.map || modeName(g.mode)) + "</b><small>" + esc(modeName(g.mode)) + " · " +
+        (g.duration ? secs(g.duration) : "?") + " · " + ago(g.time) + "</small></span></span>" +
+        (g.short ? '<span class="tagshort">Short game</span>' : "") +
+        '<span class="vs"><small>VS</small>' + g.enemies.map(function (p) { return bIcon(p.brawler); }).join("") + "</span>" +
+        '<span class="chev2">▾</span></button>' +
+        '<div class="bg-pl">' + g.ours.map(function (p) {
+          return '<div class="pl"><span class="bi">' + bIcon(p.brawler) + (p.star ? STAR_SVG : "") + "</span>" +
+            '<span class="nm2"><b><span>' + esc(plName(p)) + "</span>" + (p.who === "randoms" ? '<span class="rtag">Random</span>' : "") + "</b><small>" + statLine(p) + "</small></span>" +
+            marks(g, p) + gradeBadge(p.grade) + "</div>";
+        }).join("") + "</div>" +
+        '<div class="bg-more"><div><div class="bg-in">' + (BL.open[key] ? details(g) : "") + "</div></div></div></article>";
+    }
+    function details(g) {
+      var ex = [];
+      if (g.starGiven) {
+        var sp = g.ours.concat(g.enemies).filter(function (p) { return p.star; })[0];
+        if (sp) ex.push("<span>★ Star Player: " + esc(sp.name || "?") + " (" + esc(title(sp.brawler.name || "")) + ")</span>");
+      } else ex.push("<span>No Star Player in this game</span>");
+      (g.badges || []).forEach(function (e) {
+        var b = badgeById[e.badge];
+        if (b) ex.push('<span class="r-' + b.rarity + '">' + medal(b, 18) + esc(b.name) + " · " + esc(e.who === "team" ? "Team" : e.who === "randoms" ? "Random" : whoName(e.who)) + "</span>");
+      });
+      (g.records || []).forEach(function (r) {
+        var rec = recById[r.record];
+        if (rec) ex.push('<span><span class="rmed r' + r.rank + '">' + r.rank + "</span>" + esc(rec.title) + "</span>");
+      });
+      return (g.short ? '<p class="bg-extra">Under ' + ((d.config || {}).shortGameSeconds || 40) + " seconds, probably someone left, so no grades.</p>" :
+        '<div class="bk2">' + g.ours.map(function (p) { return breakdown(g, p); }).join("") + "</div>") +
+        '<div class="bg-extra">' + ex.join("") + "</div>" + fullTable(g);
+    }
+    function more() {
+      var list = BL.list, el = document.getElementById("bl-list"), from = BL.shown, to = Math.min(list.length, from + BL_PAGE), html = "";
+      for (var i = from; i < to; i++) {
+        if (i === 0 || dayKey(list[i].time) !== dayKey(list[i - 1].time)) html += dayHead(list[i].time, list);
+        html += card(list[i], i);
+      }
+      if (!list.length) html = '<p class="empty">No games match these filters.</p>';
+      el.insertAdjacentHTML("beforeend", html);
+      BL.shown = to;
+      document.getElementById("bl-load").hidden = to >= list.length;
+    }
+    BL.more = more;
+    if (!renderBattles.wired) {
+      renderBattles.wired = true;
+      document.getElementById("bl-load").addEventListener("click", function () { BL.more(); });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) {
+          if (es[0].isIntersecting && !document.getElementById("view-battles").hidden && BL.shown < BL.list.length) BL.more();
+        }, { rootMargin: "400px" }).observe(document.getElementById("bl-load"));
+      }
+      document.getElementById("bl-list").addEventListener("click", function (ev) {
+        var hd = ev.target.closest(".bg-hd");
+        if (!hd) return;
+        var art = hd.parentNode, k = art.dataset.k, g = BL.data.games.filter(function (x) { return x.time === k; })[0];
+        var open = !art.classList.contains("open");
+        if (open) art.querySelector(".bg-in").innerHTML = details(g);
+        BL.open[k] = open;
+        art.classList.toggle("open", open);
+        hd.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+    document.getElementById("foot-battles").textContent =
+      "Every ranked game where " + players[0].name + " and " + players[1].name + " were on the same team. Grades rate each player's game like the cards " +
+      "(per minute vs everyone in our tracked games, 40–99) weighted " + Object.keys(d.config.weights).map(function (k) { return k.toUpperCase() + " " + Math.round(d.config.weights[k] * 100) + "%"; }).join(", ") + "; " +
+      "letters: S " + d.config.letters.S + "+, A " + d.config.letters.A + "+, B " + d.config.letters.B + "+, C " + d.config.letters.C + "+, D below. " +
+      "Grades measure how you played, not the result. Medals: records this game still holds (top 3).";
+    applyFilters();
+  }
+
   fetch("stats.json?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (s) {
@@ -1599,9 +1947,10 @@
       btns[3].hidden = !data.badges;
       btns[4].hidden = !data.records;
       btns[5].hidden = !data.cards;
+      btns[6].hidden = !data.battleLog;
       if ((route.view === "partner" && !data.players[1]) || (route.view === "duo" && !data.duo) ||
           (route.view === "badges" && !data.badges) || (route.view === "records" && !data.records) ||
-          (route.view === "cards" && !data.cards)) route = { view: "me", sub: "brawlers" };
+          (route.view === "cards" && !data.cards) || (route.view === "battles" && !data.battleLog)) route = { view: "me", sub: "brawlers" };
       if (data.duo) renderDuo(data.duo, data.players);
       if (data.badges) renderBadges(data.badges, data.players);
       if (data.records) renderRecords(data.records, data.players);

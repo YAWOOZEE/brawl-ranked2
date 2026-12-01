@@ -35,6 +35,7 @@ BRAWLERS = ROOT / "data" / "brawlers.json"
 STATE = ROOT / "data" / "poll-state.json"
 STATS = ROOT / "docs" / "stats.json"
 CARDS = ROOT / "cards.json"
+BATTLES = ROOT / "docs" / "battles.json"
 
 API_BASE = os.environ.get("BS_API_BASE", "https://bsproxy.royaleapi.dev/v1").rstrip("/")
 RANKED_TYPE = "soloRanked"
@@ -76,13 +77,15 @@ def read_json(path, default):
         return default
 
 
-def dumps(obj):
+def dumps(obj, compact=False):
+    if compact:   # no indentation: much smaller to download
+        return json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n"
     return json.dumps(obj, indent=1, ensure_ascii=False, sort_keys=False) + "\n"
 
 
-def write_if_changed(path, obj):
+def write_if_changed(path, obj, compact=False):
     """Atomic write; returns True if the file content changed."""
-    text = dumps(obj)
+    text = dumps(obj, compact)
     try:
         if path.read_text(encoding="utf-8") == text:
             return False
@@ -792,7 +795,7 @@ def build_badges(tags, stores):
     last = {}
     for e in events:
         last.setdefault(e["badge"], e)
-    return {"counts": counts, "last": last, "recent": events[:RECENT_BADGES]}
+    return {"counts": counts, "last": last, "recent": events[:RECENT_BADGES], "_events": events}
 
 
 # ---------- records ----------
@@ -1102,9 +1105,7 @@ def build_cards(tags, stores, brawler_list, profiles, now):
     cfg = (read_json(CARDS, {}) or {}).get("players") or {}
     cfg = {norm_tag(k): v for k, v in cfg.items() if isinstance(v, dict)}
     pool, groups = _card_rows(tags, stores)
-    pool_by = {k: [r[k] for r in pool] for k in ("dmg", "kil", "sup", "dth")}
-    for m in CARD_OBJ:
-        pool_by["obj:" + m] = [r["obj"] for r in pool if r["mode"] == m and r["obj"] is not None]
+    pool_by = _pool_by(pool)
     cut = now - CARD_TREND
     cards = []
     for who, rows in groups.items():
@@ -1150,6 +1151,142 @@ def build_cards(tags, stores, brawler_list, profiles, now):
                 card["profile"] = {k: v for k, v in card["profile"].items() if k != "skins"}
         cards.append(card)
     return {"cards": cards, "pool": len(pool)}
+
+
+def _pool_by(pool):
+    out = {k: [r[k] for r in pool] for k in ("dmg", "kil", "sup", "dth")}
+    for m in CARD_OBJ:
+        out["obj:" + m] = [r["obj"] for r in pool if r["mode"] == m and r["obj"] is not None]
+    return out
+
+
+# ---------- battle log ----------
+# Every duo game, newest first, with a per-game grade for each of our three players. The grade
+# uses the card ratings for that one game (same pool, same 40-99 scale); Star Player is shown
+# separately, so CLU is left out. Weights, letter cutoffs and the short-game limit live in
+# cards.json under "grades".
+
+GRADE_DEFAULTS = {"weights": {"dmg": .20, "kil": .20, "sur": .20, "obj": .15, "sup": .15},
+                  "letters": {"S": 88, "A": 80, "B": 68, "C": 58}, "shortGameSeconds": 40}
+
+
+def grade_config():
+    g = (read_json(CARDS, {}) or {}).get("grades") or {}
+    out = {"weights": dict(GRADE_DEFAULTS["weights"]), "letters": dict(GRADE_DEFAULTS["letters"]),
+           "shortGameSeconds": GRADE_DEFAULTS["shortGameSeconds"]}
+    for k, v in (g.get("weights") or {}).items():
+        if k in out["weights"] and isinstance(v, (int, float)):
+            out["weights"][k] = float(v)
+    for k, v in (g.get("letters") or {}).items():
+        if k in out["letters"] and isinstance(v, (int, float)):
+            out["letters"][k] = v
+    if isinstance(g.get("shortGameSeconds"), (int, float)):
+        out["shortGameSeconds"] = g["shortGameSeconds"]
+    return out
+
+
+def _player_line(p, mode, mins):
+    st = p.get("stats") or {}
+    ms = st.get("modeStat") or {}
+    br = p.get("brawler") or {}
+    return {"tag": norm_tag(p.get("tag", "")), "name": p.get("name"),
+            "brawler": {"id": br.get("id"), "name": br.get("name")},
+            "kills": _stat(p, "kills"), "deaths": _stat(p, "deaths"), "damage": _stat(p, "damageDealt"),
+            "healing": _stat(p, "healing"),
+            "modeStat": {"type": ms.get("type"), "value": ms.get("value")} if ms.get("type") else None}
+
+
+def _game_grade(p, mode, mins, pool_by, cfg):
+    k, d, dmg, heal = (_stat(p, x) for x in ("kills", "deaths", "damageDealt", "healing"))
+    if None in (k, d, dmg, heal):
+        return None
+    vals = {"dmg": dmg / mins, "kil": k / mins, "sup": heal / mins, "sur": d / mins}
+    out = {}
+    for key, v in vals.items():
+        q = _beats(v, pool_by["dth" if key == "sur" else key])
+        if key == "sur":
+            q = 1 - q
+        out[key] = {"rating": _rating(q), "value": round(v, 3)}
+    if mode in CARD_OBJ:
+        kind, per_min = CARD_OBJ[mode]
+        v = _mode_stat(p, kind)
+        vals_pool = pool_by.get("obj:" + mode)
+        if v is not None and vals_pool:
+            ov = v / mins if per_min else float(v)
+            out["obj"] = {"rating": _rating(_beats(ov, vals_pool)), "value": round(ov, 3)}
+    w = cfg["weights"]
+    have = [x for x in w if x in out]
+    tw = sum(w[x] for x in have)
+    if not tw:
+        return None
+    ovr = int(round(sum(out[x]["rating"] * w[x] for x in have) / tw))
+    letter = "D"
+    for L in ("S", "A", "B", "C"):
+        if ovr >= cfg["letters"][L]:
+            letter = L
+            break
+    return {"ovr": ovr, "letter": letter, "ratings": out}
+
+
+def build_battles(tags, stores, badge_events, records):
+    if len(tags) < 2:
+        return None
+    a, b2 = tags[0], tags[1]
+    cfg = grade_config()
+    pool, _ = _card_rows(tags, stores)
+    pool_by = _pool_by(pool)
+    # Badges and records that belong to each game (records: games still holding a top-3 spot).
+    by_time = {}
+    for e in badge_events:
+        by_time.setdefault(e["time"], []).append({"badge": e["badge"], "who": e["who"]})
+    rec_by_time = {}
+    for rid, r in (records or {}).items():
+        for i, e in enumerate(r.get("top") or []):
+            if e.get("time"):
+                rec_by_time.setdefault(e["time"], []).append({"record": rid, "rank": i + 1, "who": e.get("who")})
+    seen, games = set(), []
+    dist = {w: {L: 0 for L in "SABCD"} for w in (a, b2, "randoms")}
+    for item in stores.get(a, []) + stores.get(b2, []):
+        bt = item.get("battleTime")
+        bat = item.get("battle") or {}
+        if not bt or bt in seen or bat.get("type") != RANKED_TYPE or bat.get("result") not in RESULTS:
+            continue
+        team = team_with(item, a, b2)
+        if not team:
+            continue
+        seen.add(bt)
+        ev = item.get("event") or {}
+        mode = ev.get("mode") or bat.get("mode")
+        dur = bat.get("duration")
+        mins = dur / 60.0 if isinstance(dur, int) and dur > 0 else None
+        short = not mins or dur < cfg["shortGameSeconds"]
+        star = norm_tag((bat.get("starPlayer") or {}).get("tag") or "") if (bat.get("starPlayer") or {}).get("tag") else None
+        time = iso(parse_battle_time(bt))
+        ours = []
+        order = {a: 0, b2: 1}
+        for p in sorted(team, key=lambda q: order.get(norm_tag(q.get("tag", "")), 2)):
+            line = _player_line(p, mode, mins)
+            line["who"] = line["tag"] if line["tag"] in (a, b2) else "randoms"
+            line["star"] = star == line["tag"]
+            if not short:
+                g = _game_grade(p, mode, mins, pool_by, cfg)
+                if g:
+                    line["grade"] = g
+                    dist[line["who"]][g["letter"]] += 1
+            ours.append(line)
+        enemies = []
+        for t in bat.get("teams") or []:
+            if t is not team:
+                for p in t:
+                    line = _player_line(p, mode, mins)
+                    line["star"] = star == line["tag"]
+                    enemies.append(line)
+        games.append({"time": time, "result": bat.get("result"), "mode": mode, "modeId": ev.get("modeId"),
+                      "map": ev.get("map"), "duration": dur, "short": short, "starGiven": bool(star),
+                      "ours": ours, "enemies": enemies,
+                      "badges": by_time.get(time, []), "records": rec_by_time.get(time, [])})
+    games.sort(key=lambda g: g["time"], reverse=True)
+    return {"games": games, "grades": dist, "config": cfg}
 
 
 # ---------- main ----------
@@ -1263,8 +1400,13 @@ def main():
     if len(tags) >= 2:
         stats["duo"] = build_duo(tags[0], tags[1], stores)
     stats["badges"] = build_badges(tags, stores)
+    badge_events = stats["badges"].pop("_events")
     stats["records"] = build_records(pcfgs, tags, stores, brawler_list, started)
     stats["cards"] = build_cards(tags, stores, brawler_list, profiles, started)
+    battles = build_battles(tags, stores, badge_events, stats.get("records"))
+    if battles:
+        write_if_changed(BATTLES, battles, compact=True)
+        stats["battleLog"] = {"games": len(battles["games"]), "grades": battles["grades"]}
 
     old = read_json(STATS, {})
     olds = old.get("players") or []
