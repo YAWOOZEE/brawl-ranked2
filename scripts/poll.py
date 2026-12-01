@@ -685,10 +685,11 @@ def solo_badges(item, team, p):
             out.append("grim")
         if d >= 8 and kd < 0.5:
             out.append("charity")
-    others = [q for q in team if q is not p]
+    # Alien compares against all players in the game (both teams), not just teammates.
+    others = [q for t in (b.get("teams") or []) for q in t if q is not p]
     if win and None not in (k, d, dmg) and others and all(
             None not in (_stat(q, "kills"), _stat(q, "deaths"), _stat(q, "damageDealt")) for q in others):
-        if all(dmg > _stat(q, "damageDealt") and k > _stat(q, "kills") and d <= _stat(q, "deaths") for q in others):
+        if all(dmg > _stat(q, "damageDealt") and k > _stat(q, "kills") and d < _stat(q, "deaths") for q in others):
             out.append("alien")
     if k is not None and dmg is not None and k >= 3 and dmg / k < 3000:
         out.append("vulture")
