@@ -1535,7 +1535,7 @@
       var nm = rand ? "The Random" : ((c.profile || {}).name || names[c.who]);
       return '<div class="face back"><div class="in"><div class="shine"></div><h4>' + esc(nm) + " · " + c.ovr + '</h4><div class="bk">' + rows.join("") + "</div>" +
         '<div class="bk-prof">' + p.join("") + "</div>" +
-        '<div class="bk-how">Each stat is per minute, compared with every player in our tracked ranked games (both teams). Rating = 40 + 59 × share of games beaten. Overall: DMG, KIL, SUR 20% · OBJ, CLU 15% · SUP 10%.</div></div></div>';
+        '<div class="bk-how">Each stat is per minute, compared with every player in our tracked ranked games (both teams). Rating = 40 + 59 × share of games beaten. Overall: DMG, KIL, SUR 20% · OBJ, SUP 15% · CLU 10%.</div></div></div>';
     }
     function card(c, i) {
       var rand = c.who === "randoms";

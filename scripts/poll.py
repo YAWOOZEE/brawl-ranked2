@@ -988,7 +988,7 @@ def build_records(pcfgs, tags, stores, brawler_list, now):
 # every tracked game (both teams). rating = 40 + 59 x percentile, where percentile is the share
 # of pool games the player's average beats (a tie counts as half).
 
-CARD_WEIGHTS = {"dmg": .20, "kil": .20, "sur": .20, "obj": .15, "clu": .15, "sup": .10}
+CARD_WEIGHTS = {"dmg": .20, "kil": .20, "sur": .20, "obj": .15, "sup": .15, "clu": .10}
 # Objective stat per mode: (modeStat type, per minute?). Stars and gems are what you hold at
 # the end of the game, so they stay raw; the rest build up over the game.
 CARD_OBJ = {"hotZone": ("hotZoneTime", True), "bounty": ("bountyStars", False), "heist": ("safeDamage", True),
