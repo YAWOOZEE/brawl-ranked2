@@ -1152,7 +1152,7 @@
     { id: "teamKills", shelf: "team", title: "Team Kills", rule: "Most kills by our team of 3 in one game", fmt: function (v) { return [v, "kills"]; } },
     { id: "winStreak", shelf: "team", title: "Win Streak", rule: "Most duo wins in a row (a draw ends it)", fmt: function (v) { return [v, v === 1 ? "win" : "wins"]; } },
     { id: "careerStars", shelf: "streak", title: "Star Collector", rule: "Most Star Players, career total", fmt: function (v) { return [v, "stars"]; } },
-    { id: "noDeath", shelf: "streak", title: "Untouchable", rule: "Most ranked games in a row with 0 deaths", fmt: function (v) { return [v, v === 1 ? "game" : "games"]; } },
+    { id: "noDeath", shelf: "streak", title: "Untouchable", rule: "Most ranked games in a row with 1 death or fewer", fmt: function (v) { return [v, v === 1 ? "game" : "games"]; } },
     { id: "bKD", shelf: "brawler", title: "Best Brawler K/D", rule: "Best K/D on one brawler (at least 10 games)", fmt: function (v) { return [v.toFixed(2), "K/D"]; } },
     { id: "bStars", shelf: "brawler", title: "Brawler Star Player", rule: "Most Star Players with one brawler", fmt: function (v) { return [v, "stars"]; } },
     { id: "bWin", shelf: "brawler", title: "Best Win Rate", rule: "Best win rate on one brawler (at least 10 games)", fmt: function (v) { return [Math.round(v * 100) + "%", "win rate"]; } },

@@ -919,7 +919,7 @@ def _record_sets(pcfgs, tags, stores, brawler_list):
         out["winStreak"] = _top3(runs, lambda r: r["value"], True)
     runs = []
     for tag in tags[:2]:
-        runs += _streaks(solo_games[tag], lambda g: g["deaths"] == 0, tag)
+        runs += _streaks(solo_games[tag], lambda g: isinstance(g["deaths"], int) and g["deaths"] <= 1, tag)
     out["noDeath"] = _top3(runs, lambda r: r["value"], True)
     # Career and brawler records come from the same per-brawler rows as the Brawlers tab.
     career, brs = [], []
