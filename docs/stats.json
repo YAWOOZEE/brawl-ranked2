@@ -2152,7 +2152,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-01T00:51:06Z",
+   "lastChecked": "2026-12-01T02:46:04Z",
    "lastError": null,
    "possibleGaps": 0
   },
@@ -4028,7 +4028,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-01T00:51:06Z",
+   "lastChecked": "2026-12-01T02:46:04Z",
    "lastError": null,
    "possibleGaps": 0
   }
@@ -5741,6 +5741,8 @@
     "kills": 407,
     "deaths": 266,
     "damage": 4854475,
+    "starPlayers": 29,
+    "starGames": 115,
     "who": "#QUJL8CLUC"
    },
    {
@@ -5748,6 +5750,8 @@
     "kills": 315,
     "deaths": 235,
     "damage": 3695716,
+    "starPlayers": 7,
+    "starGames": 115,
     "who": "#2QL9URJRV"
    },
    {
@@ -5755,7 +5759,19 @@
     "kills": 358,
     "deaths": 404,
     "damage": 4962483,
+    "starPlayers": 19,
+    "starGames": 115,
     "who": "third"
+   },
+   {
+    "games": 423,
+    "kills": 1080,
+    "deaths": 905,
+    "damage": 13512674,
+    "starPlayers": 55,
+    "starGames": 115,
+    "who": "team",
+    "duoGames": 141
    }
   ]
  }
