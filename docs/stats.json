@@ -2120,7 +2120,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-01T08:02:37Z",
+   "lastChecked": "2026-12-01T08:18:28Z",
    "lastError": null,
    "possibleGaps": 0
   },
@@ -3996,7 +3996,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-01T08:02:37Z",
+   "lastChecked": "2026-12-01T08:18:28Z",
    "lastError": null,
    "possibleGaps": 0
   }
@@ -8203,5 +8203,31 @@
    }
   ],
   "pool": 846
+ },
+ "battleLog": {
+  "games": 141,
+  "grades": {
+   "#QUJL8CLUC": {
+    "S": 11,
+    "A": 28,
+    "B": 56,
+    "C": 29,
+    "D": 15
+   },
+   "#2QL9URJRV": {
+    "S": 7,
+    "A": 20,
+    "B": 53,
+    "C": 44,
+    "D": 15
+   },
+   "randoms": {
+    "S": 5,
+    "A": 13,
+    "B": 51,
+    "C": 52,
+    "D": 18
+   }
+  }
  }
 }
