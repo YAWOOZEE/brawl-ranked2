@@ -653,6 +653,26 @@
     font: 800 12px/1 "Barlow Condensed", system-ui, sans-serif; color: var(--ink); background: var(--metal); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); }
   small.unlock { display: block; font-size: 11px; color: var(--muted); font-weight: 400; margin-top: 1px; }
   @media (prefers-reduced-motion: reduce) { .dd, .dd.closing { animation: none; } .mc:hover .mc-in::after { transition: none; } }
+  /* ---------- Brawler collection (Cards tab, under the player cards) ---------- */
+  .coll { margin: 8px 0 22px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .coll-hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .coll-hd h2 { margin: 0; font: 800 22px/1 "Barlow Condensed", system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+  .coll-hd small { color: var(--muted); font-size: 12px; }
+  .coll-hd .tabs { margin: 0; }
+  .coll-grid { display: grid; grid-template-columns: repeat(auto-fill, 250px); justify-content: center; gap: 22px 18px; }
+  .coll-grid .mc { animation: pop .45s cubic-bezier(.2, .9, .3, 1.2) backwards; animation-delay: calc(min(var(--i, 0), 12) * 40ms); }
+  .coll-next { text-align: center; color: var(--muted); font-size: 12.5px; margin: 16px 0 0; }
+  .coll-next b { color: var(--text); font-weight: 600; }
+  @media (max-width: 560px) {
+    /* Phones: a swipeable row instead of a long column. */
+    .coll-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 250px; justify-content: start;
+      overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 16px 12px; margin: 0 -16px; -webkit-overflow-scrolling: touch; }
+    .coll-grid .mc { scroll-snap-align: center; }
+    .coll-hd .tabs { width: 100%; display: flex; }
+    .coll-hd .tabs button { flex: 1 1 auto; padding: 6px 6px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  }
+  /* Brawlers without a 3D render fall back to their square icon: show it as a smaller rounded tile. */
+  .mc-art img.fb, .pc-art img.fb { max-width: 62%; max-height: 72%; margin-bottom: 6%; border-radius: 16%; box-shadow: 0 0 0 3px rgba(0, 0, 0, .25), 0 8px 14px rgba(0, 0, 0, .35); }
 </style>
 </head>
 <body>
@@ -876,6 +896,14 @@
   <div id="view-cards" hidden>
     <div class="cardsrow" id="pc-main"></div>
     <div class="cardsrow small" id="pc-rand"></div>
+    <section class="coll" id="coll" hidden>
+      <div class="coll-hd">
+        <div><h2>Brawler Collection</h2><small id="coll-sub"></small></div>
+        <div class="tabs" role="tablist" id="coll-tabs"></div>
+      </div>
+      <div class="coll-grid" id="coll-grid"></div>
+      <p class="coll-next" id="coll-next"></p>
+    </section>
     <p class="foot cards-foot" id="foot-cards"></p>
   </div>
 
@@ -1668,14 +1696,14 @@
     window.addEventListener("resize", close);
   }
 
-  function miniCard(c, who) {
+  function miniCard(c, who, bare) {
     if (!c) return "";
     var rand = who === "randoms", R = c.ratings;
     var pname = rand ? "Randoms" : ((data.players.filter(function (p) { return p.player === who; })[0] || {}).name || who);
     var best = null;
     CARD_STATS.forEach(function (s) { if (R[s[0]] && (!best || R[s[0]].rating > R[best].rating)) best = s[0]; });
     var role = (rand ? ROLE_RANDOM : ROLE)[best] || "";
-    var art = c.id ? '<img src="https://cdn.brawlify.com/brawlers/model/' + c.id + '.png" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'https://cdn.brawlify.com/brawlers/borderless/' + c.id + '.png\'">' : "";
+    var art = c.id ? '<img src="https://cdn.brawlify.com/brawlers/model/' + c.id + '.png" alt="" loading="lazy" onerror="this.onerror=null;this.className=\'fb\';this.src=\'https://cdn.brawlify.com/brawlers/borderless/' + c.id + '.png\'">' : "";
     var rts = [["dmg", "DMG"], ["kil", "KIL"], ["sur", "SUR"], ["sup", "SUP"], ["obj", "OBJ"], ["clu", "CLU"]].map(function (s) {
       var r = R[s[0]];
       var tip = s[0] === "obj" && !r ? "Needs 3+ games in objective modes" : "";
@@ -1684,12 +1712,13 @@
     var wl = c.wins + c.losses, pct = wl ? Math.round(100 * c.wins / wl) + "%" : "–";
     var bm = c.bestMap ? "<small>Best map: " + esc(c.bestMap.map) + " · " + c.bestMap.wins + "–" + c.bestMap.losses + " (" + Math.round(c.bestMap.rate * 100) + "%)</small>" : "";
     var tier = tierOf(c.ovr);
-    return '<div class="mc-row"><div class="mc t-' + tier + '"><div class="mc-in">' + (tier === "special" ? '<div class="holo"></div>' : "") +
+    var mc = '<div class="mc t-' + tier + '"><div class="mc-in">' + (tier === "special" ? '<div class="holo"></div>' : "") +
       '<div class="mc-top"><div class="mc-ovr"><b>' + c.ovr + "</b><span>" + esc(role) + '</span></div><div class="mc-art">' + art + "</div></div>" +
       '<div class="mc-nm"><b>' + esc(title(c.name || "")) + "</b><span>" + esc(pname) + "</span></div>" +
       '<div class="mc-rt">' + rts + "</div>" +
       '<div class="mc-info">' + c.games + " games · " + c.wins + "–" + c.losses + (c.draws ? "–" + c.draws : "") + " · " + pct + " · ★ " + c.stars + bm + "</div>" +
-      "</div></div></div>";
+      "</div></div>";
+    return bare ? mc : '<div class="mc-row">' + mc + "</div>";
   }
 
   // ---------- Player cards ----------
@@ -1716,7 +1745,7 @@
       var sc = c.showcase || {};
       var fallback = sc.id ? "https://cdn.brawlify.com/brawlers/borderless/" + sc.id + ".png" : "";
       var src = c.art ? c.art : sc.id ? "https://cdn.brawlify.com/brawlers/model/" + sc.id + ".png" : fallback;
-      return src ? '<img src="' + esc(src) + '" alt="' + esc(title(sc.name || "")) + '" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=\'' + fallback + '\'}">' : "";
+      return src ? '<img src="' + esc(src) + '" alt="' + esc(title(sc.name || "")) + '" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.className=\'fb\';this.src=\'' + fallback + '\'}">' : "";
     }
     function trendMark(c, k) {
       var d = c.trend && c.trend[k];
@@ -1797,6 +1826,8 @@
       cd.pool + " player-games (everyone in our games, both teams). OBJ compares each mode only with the same mode; Knockout's objective is net kills (kills − deaths) per minute. " +
       "CLU is Star Player rate (40% or more = 99). Tier: Bronze to 64, Silver 65–72, Gold 73–80, Special 81+. Arrows: last 7 days vs all-time.";
 
+    // Brawler Collection: every unlocked mini card, best first, filterable by owner.
+    renderCollection(cd, players);
     if (renderCards.wired) return;
     renderCards.wired = true;
     var view = document.getElementById("view-cards");
@@ -1827,6 +1858,51 @@
           pc.classList.remove("tilting");
           ["--rx", "--ry", "--mx", "--my"].forEach(function (k) { pc.style.removeProperty(k); });
         }
+      });
+    }
+  }
+
+  function renderCollection(cd, players) {
+    var all = cd.brawlers || {}, sec = document.getElementById("coll");
+    var owners = players.slice(0, 2).map(function (p) { return { key: p.player, name: p.name }; });
+    if (players.length > 1) owners.push({ key: "randoms", name: "Randoms" });
+    var list = [];
+    owners.forEach(function (o) {
+      Object.keys(all[o.key] || {}).forEach(function (k) { list.push({ who: o.key, c: all[o.key][k] }); });
+    });
+    sec.hidden = !list.length;
+    if (!list.length) return;
+    list.sort(function (a, b) { return b.c.ovr - a.c.ovr || b.c.games - a.c.games || String(a.c.name).localeCompare(b.c.name); });
+    var tabs = document.getElementById("coll-tabs"), cur = renderCollection.cur || "all";
+    var count = function (k) { return list.filter(function (x) { return k === "all" || x.who === k; }).length; };
+    tabs.innerHTML = [{ key: "all", name: "All" }].concat(owners).map(function (o) {
+      return '<button type="button" role="tab" data-k="' + esc(o.key) + '" aria-selected="' + (o.key === cur) + '">' + esc(o.name) + " " + count(o.key) + "</button>";
+    }).join("");
+    var shown = list.filter(function (x) { return cur === "all" || x.who === cur; });
+    document.getElementById("coll-grid").innerHTML = shown.map(function (x, i) {
+      return miniCard(x.c, x.who, true).replace('<div class="mc ', '<div style="--i:' + i + '" class="mc ');
+    }).join("");
+    document.getElementById("coll-sub").textContent = list.length + " unlocked · " + (cd.brawlerMin || 10) + "+ games on a brawler unlocks its card";
+    // Next up: the closest brawlers to unlocking, from the same tables the dropdowns use.
+    var need = cd.brawlerMin || 10, near = [];
+    owners.forEach(function (o) {
+      var rows = o.key === "randoms" ? ((data.duo || {}).thirds || []) : ((players.filter(function (p) { return p.player === o.key; })[0] || {}).brawlers || []);
+      if (cur !== "all" && cur !== o.key) return;
+      rows.forEach(function (r) {
+        if (r.games < need && r.games >= need - 3) near.push({ who: o.name, name: title(r.name), games: r.games });
+      });
+    });
+    near.sort(function (a, b) { return b.games - a.games || a.name.localeCompare(b.name); });
+    document.getElementById("coll-next").innerHTML = near.length ? "Next to unlock: " + near.slice(0, 6).map(function (n) {
+      return "<b>" + esc(n.name) + "</b> (" + esc(n.who) + ", " + n.games + "/" + need + ")";
+    }).join(" · ") : "";
+    if (!renderCollection.wired) {
+      renderCollection.wired = true;
+      tabs.addEventListener("click", function (ev) {
+        var b = ev.target.closest("button");
+        if (!b) return;
+        renderCollection.cur = b.dataset.k;
+        renderCollection(data.cards, data.players);
       });
     }
   }
