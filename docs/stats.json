@@ -2152,7 +2152,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-01T02:46:04Z",
+   "lastChecked": "2026-12-01T04:28:18Z",
    "lastError": null,
    "possibleGaps": 0
   },
@@ -4028,7 +4028,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-01T02:46:04Z",
+   "lastChecked": "2026-12-01T04:28:18Z",
    "lastError": null,
    "possibleGaps": 0
   }
@@ -5772,6 +5772,528 @@
     "starGames": 115,
     "who": "team",
     "duoGames": 141
+   }
+  ]
+ },
+ "badges": {
+  "counts": {
+   "flawless": {
+    "team": 2
+   },
+   "graveyard": {
+    "team": 3
+   },
+   "speedrun": {
+    "team": 0
+   },
+   "weass": {
+    "team": 3
+   },
+   "deathrow": {
+    "team": 2
+   },
+   "liability": {
+    "#QUJL8CLUC": 0,
+    "#2QL9URJRV": 0,
+    "randoms": 2
+   },
+   "onemanarmy": {
+    "#QUJL8CLUC": 3,
+    "#2QL9URJRV": 0,
+    "randoms": 1
+   },
+   "dmgdealer": {
+    "#QUJL8CLUC": 1,
+    "#2QL9URJRV": 0,
+    "randoms": 0
+   },
+   "grim": {
+    "#QUJL8CLUC": 2,
+    "#2QL9URJRV": 0,
+    "randoms": 1
+   },
+   "charity": {
+    "#QUJL8CLUC": 0,
+    "#2QL9URJRV": 0,
+    "randoms": 1
+   },
+   "alien": {
+    "#QUJL8CLUC": 10,
+    "#2QL9URJRV": 3,
+    "randoms": 4
+   },
+   "vulture": {
+    "#QUJL8CLUC": 0,
+    "#2QL9URJRV": 0,
+    "randoms": 0
+   },
+   "bark": {
+    "#QUJL8CLUC": 0,
+    "#2QL9URJRV": 1,
+    "randoms": 0
+   },
+   "sga": {
+    "#QUJL8CLUC": 5,
+    "#2QL9URJRV": 3,
+    "randoms": 5
+   },
+   "healer": {
+    "#QUJL8CLUC": 0,
+    "#2QL9URJRV": 1,
+    "randoms": 0
+   },
+   "afk": {
+    "#QUJL8CLUC": 1,
+    "#2QL9URJRV": 5,
+    "randoms": 2
+   },
+   "heistking": {
+    "#QUJL8CLUC": 0,
+    "#2QL9URJRV": 0,
+    "randoms": 0
+   },
+   "squatter": {
+    "#QUJL8CLUC": 0,
+    "#2QL9URJRV": 1,
+    "randoms": 0
+   },
+   "smooth": {
+    "#QUJL8CLUC": 4,
+    "#2QL9URJRV": 1,
+    "randoms": 1
+   },
+   "tourist": {
+    "#QUJL8CLUC": 0,
+    "#2QL9URJRV": 0,
+    "randoms": 0
+   }
+  },
+  "last": {
+   "squatter": {
+    "badge": "squatter",
+    "who": "#2QL9URJRV",
+    "time": "2026-12-01T00:38:28Z",
+    "map": "Parallel Plays",
+    "mode": "hotZone",
+    "brawlers": [
+     {
+      "id": 16000069,
+      "name": "HANK"
+     }
+    ],
+    "name": null
+   },
+   "sga": {
+    "badge": "sga",
+    "who": "randoms",
+    "time": "2026-12-01T00:31:39Z",
+    "map": "Belle's Rock",
+    "mode": "knockout",
+    "brawlers": [
+     {
+      "id": 16000037,
+      "name": "SPROUT"
+     }
+    ],
+    "name": "KOCITUZ"
+   },
+   "alien": {
+    "badge": "alien",
+    "who": "#2QL9URJRV",
+    "time": "2026-11-30T23:59:39Z",
+    "map": "Gem Fort",
+    "mode": "gemGrab",
+    "brawlers": [
+     {
+      "id": 16000069,
+      "name": "HANK"
+     }
+    ],
+    "name": null
+   },
+   "afk": {
+    "badge": "afk",
+    "who": "randoms",
+    "time": "2026-11-30T23:43:01Z",
+    "map": "Layer Cake",
+    "mode": "bounty",
+    "brawlers": [
+     {
+      "id": 16000081,
+      "name": "LILY"
+     }
+    ],
+    "name": "¿?┋ㅤD^mi"
+   },
+   "dmgdealer": {
+    "badge": "dmgdealer",
+    "who": "#QUJL8CLUC",
+    "time": "2026-11-30T06:26:38Z",
+    "map": "Hard Rock Mine",
+    "mode": "gemGrab",
+    "brawlers": [
+     {
+      "id": 16000035,
+      "name": "GALE"
+     }
+    ],
+    "name": null
+   },
+   "grim": {
+    "badge": "grim",
+    "who": "randoms",
+    "time": "2026-11-30T06:19:09Z",
+    "map": "Kaboom Canyon",
+    "mode": "heist",
+    "brawlers": [
+     {
+      "id": 16000003,
+      "name": "BROCK"
+     }
+    ],
+    "name": "Bibi's husband"
+   },
+   "deathrow": {
+    "badge": "deathrow",
+    "who": "team",
+    "time": "2026-11-30T05:38:33Z",
+    "map": "Sneaky Fields",
+    "mode": "brawlBall",
+    "brawlers": [
+     {
+      "id": 16000071,
+      "name": "DOUG"
+     },
+     {
+      "id": 16000050,
+      "name": "GRIFF"
+     },
+     {
+      "id": 16000061,
+      "name": "GUS"
+     }
+    ],
+    "name": null
+   },
+   "charity": {
+    "badge": "charity",
+    "who": "randoms",
+    "time": "2026-11-30T02:24:10Z",
+    "map": "Ring of Fire",
+    "mode": "hotZone",
+    "brawlers": [
+     {
+      "id": 16000030,
+      "name": "EMZ"
+     }
+    ],
+    "name": "Jinny ˃͈◡˂͈"
+   },
+   "liability": {
+    "badge": "liability",
+    "who": "randoms",
+    "time": "2026-11-30T02:15:42Z",
+    "map": "Triple Dribble",
+    "mode": "brawlBall",
+    "brawlers": [
+     {
+      "id": 16000030,
+      "name": "EMZ"
+     }
+    ],
+    "name": "🦕2"
+   },
+   "weass": {
+    "badge": "weass",
+    "who": "team",
+    "time": "2026-11-30T01:42:07Z",
+    "map": "Pinball Dreams",
+    "mode": "brawlBall",
+    "brawlers": [
+     {
+      "id": 16000103,
+      "name": "NAJIA"
+     },
+     {
+      "id": 16000070,
+      "name": "CORDELIUS"
+     },
+     {
+      "id": 16000038,
+      "name": "SURGE"
+     }
+    ],
+    "name": null
+   },
+   "onemanarmy": {
+    "badge": "onemanarmy",
+    "who": "#QUJL8CLUC",
+    "time": "2026-11-30T01:33:45Z",
+    "map": "Dry Season",
+    "mode": "bounty",
+    "brawlers": [
+     {
+      "id": 16000064,
+      "name": "GRAY"
+     }
+    ],
+    "name": null
+   },
+   "smooth": {
+    "badge": "smooth",
+    "who": "#QUJL8CLUC",
+    "time": "2026-11-30T01:33:45Z",
+    "map": "Dry Season",
+    "mode": "bounty",
+    "brawlers": [
+     {
+      "id": 16000064,
+      "name": "GRAY"
+     }
+    ],
+    "name": null
+   },
+   "flawless": {
+    "badge": "flawless",
+    "who": "team",
+    "time": "2026-11-30T00:03:49Z",
+    "map": "Belle's Rock",
+    "mode": "knockout",
+    "brawlers": [
+     {
+      "id": 16000075,
+      "name": "MICO"
+     },
+     {
+      "id": 16000064,
+      "name": "GRAY"
+     },
+     {
+      "id": 16000015,
+      "name": "PIPER"
+     }
+    ],
+    "name": null
+   },
+   "graveyard": {
+    "badge": "graveyard",
+    "who": "team",
+    "time": "2026-11-29T23:59:53Z",
+    "map": "Out in the Open",
+    "mode": "knockout",
+    "brawlers": [
+     {
+      "id": 16000061,
+      "name": "GUS"
+     },
+     {
+      "id": 16000046,
+      "name": "BELLE"
+     },
+     {
+      "id": 16000014,
+      "name": "BO"
+     }
+    ],
+    "name": null
+   },
+   "bark": {
+    "badge": "bark",
+    "who": "#2QL9URJRV",
+    "time": "2026-11-29T05:24:03Z",
+    "map": "Pinball Dreams",
+    "mode": "brawlBall",
+    "brawlers": [
+     {
+      "id": 16000069,
+      "name": "HANK"
+     }
+    ],
+    "name": null
+   },
+   "healer": {
+    "badge": "healer",
+    "who": "#2QL9URJRV",
+    "time": "2026-11-29T00:12:21Z",
+    "map": "Sneaky Fields",
+    "mode": "brawlBall",
+    "brawlers": [
+     {
+      "id": 16000071,
+      "name": "DOUG"
+     }
+    ],
+    "name": null
+   }
+  },
+  "recent": [
+   {
+    "badge": "squatter",
+    "who": "#2QL9URJRV",
+    "time": "2026-12-01T00:38:28Z",
+    "map": "Parallel Plays",
+    "mode": "hotZone",
+    "brawlers": [
+     {
+      "id": 16000069,
+      "name": "HANK"
+     }
+    ],
+    "name": null
+   },
+   {
+    "badge": "sga",
+    "who": "randoms",
+    "time": "2026-12-01T00:31:39Z",
+    "map": "Belle's Rock",
+    "mode": "knockout",
+    "brawlers": [
+     {
+      "id": 16000037,
+      "name": "SPROUT"
+     }
+    ],
+    "name": "KOCITUZ"
+   },
+   {
+    "badge": "alien",
+    "who": "#2QL9URJRV",
+    "time": "2026-11-30T23:59:39Z",
+    "map": "Gem Fort",
+    "mode": "gemGrab",
+    "brawlers": [
+     {
+      "id": 16000069,
+      "name": "HANK"
+     }
+    ],
+    "name": null
+   },
+   {
+    "badge": "alien",
+    "who": "#QUJL8CLUC",
+    "time": "2026-11-30T23:46:22Z",
+    "map": "Open Business",
+    "mode": "hotZone",
+    "brawlers": [
+     {
+      "id": 16000022,
+      "name": "TICK"
+     }
+    ],
+    "name": null
+   },
+   {
+    "badge": "afk",
+    "who": "randoms",
+    "time": "2026-11-30T23:43:01Z",
+    "map": "Layer Cake",
+    "mode": "bounty",
+    "brawlers": [
+     {
+      "id": 16000081,
+      "name": "LILY"
+     }
+    ],
+    "name": "¿?┋ㅤD^mi"
+   },
+   {
+    "badge": "afk",
+    "who": "#2QL9URJRV",
+    "time": "2026-11-30T06:53:01Z",
+    "map": "Hard Rock Mine",
+    "mode": "gemGrab",
+    "brawlers": [
+     {
+      "id": 16000043,
+      "name": "EDGAR"
+     }
+    ],
+    "name": null
+   },
+   {
+    "badge": "alien",
+    "who": "#QUJL8CLUC",
+    "time": "2026-11-30T06:44:03Z",
+    "map": "Flaring Phoenix",
+    "mode": "knockout",
+    "brawlers": [
+     {
+      "id": 16000064,
+      "name": "GRAY"
+     }
+    ],
+    "name": null
+   },
+   {
+    "badge": "sga",
+    "who": "#2QL9URJRV",
+    "time": "2026-11-30T06:38:51Z",
+    "map": "Parallel Plays",
+    "mode": "hotZone",
+    "brawlers": [
+     {
+      "id": 16000069,
+      "name": "HANK"
+     }
+    ],
+    "name": null
+   },
+   {
+    "badge": "alien",
+    "who": "#2QL9URJRV",
+    "time": "2026-11-30T06:35:32Z",
+    "map": "Hard Rock Mine",
+    "mode": "gemGrab",
+    "brawlers": [
+     {
+      "id": 16000069,
+      "name": "HANK"
+     }
+    ],
+    "name": null
+   },
+   {
+    "badge": "dmgdealer",
+    "who": "#QUJL8CLUC",
+    "time": "2026-11-30T06:26:38Z",
+    "map": "Hard Rock Mine",
+    "mode": "gemGrab",
+    "brawlers": [
+     {
+      "id": 16000035,
+      "name": "GALE"
+     }
+    ],
+    "name": null
+   },
+   {
+    "badge": "sga",
+    "who": "#QUJL8CLUC",
+    "time": "2026-11-30T06:26:38Z",
+    "map": "Hard Rock Mine",
+    "mode": "gemGrab",
+    "brawlers": [
+     {
+      "id": 16000035,
+      "name": "GALE"
+     }
+    ],
+    "name": null
+   },
+   {
+    "badge": "sga",
+    "who": "#2QL9URJRV",
+    "time": "2026-11-30T06:22:16Z",
+    "map": "Triple Dribble",
+    "mode": "brawlBall",
+    "brawlers": [
+     {
+      "id": 16000071,
+      "name": "DOUG"
+     }
+    ],
+    "name": null
    }
   ]
  }
