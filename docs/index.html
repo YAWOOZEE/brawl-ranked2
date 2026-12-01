@@ -104,6 +104,7 @@
   .pergame thead th { cursor: default; }
   .pergame thead th:hover { color: var(--muted); }
   .pergame td:first-child { font-weight: 600; }
+  .pergame tr.team td { border-top: 2px solid var(--line); }
   .empty { padding: 16px 10px; color: var(--muted); font-size: 13px; text-align: left; }
   .mode { display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; }
   .mode img { width: 20px; height: 20px; object-fit: contain; flex: none; }
@@ -240,6 +241,9 @@
             <th>Kills</th>
             <th>Deaths</th>
             <th>Damage</th>
+            <th>K/D</th>
+            <th>Dmg/Kill</th>
+            <th>Star %</th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -571,13 +575,24 @@
     // Per-game averages over the same duo games for all three of us.
     var label = { third: "Random third" };
     players.forEach(function (p) { label[p.player] = p.name; });
+    // Team row: all three of us summed, so kills/deaths/damage are per player per game;
+    // K/D and Dmg/Kill are team totals divided; Star % is games where one of us got it.
+    label.team = "Team (all 3)";
     document.querySelector("#t-pergame > tbody").innerHTML = (d.perGame || []).map(function (r) {
       var g = r.games, per = function (v, dp) { return g ? (v / g).toFixed(dp) : "–"; };
-      return "<tr><td>" + esc(label[r.who] || r.who) + "</td><td>" + g + "</td>" +
-        '<td title="' + r.kills + ' kills">' + per(r.kills, 2) + "</td>" +
-        '<td title="' + r.deaths + ' deaths">' + per(r.deaths, 2) + "</td>" +
-        '<td title="' + r.damage.toLocaleString() + ' damage">' + (g ? (r.damage / g / 1000).toFixed(1) + "k" : "–") + "</td></tr>";
-    }).join("") || '<tr><td class="empty" colspan="5">No duo games yet.</td></tr>';
+      var rr = { kills: r.kills, deaths: r.deaths, kdGames: g, damage: r.damage, dmgKills: r.kills, dmgGames: g,
+                 starPlayers: r.starPlayers || 0, starGames: r.starGames || 0 };
+      var team = r.who === "team", games = team ? r.duoGames : g;
+      var each = team ? " (all 3, " + g + " player-games)" : "";
+      return "<tr" + (team ? ' class="team"' : "") + "><td>" + esc(label[r.who] || r.who) + "</td><td>" + games + "</td>" +
+        '<td title="' + r.kills + " kills" + each + '">' + per(r.kills, 2) + "</td>" +
+        '<td title="' + r.deaths + " deaths" + each + '">' + per(r.deaths, 2) + "</td>" +
+        '<td title="' + r.damage.toLocaleString() + " damage" + each + '">' + (g ? (r.damage / g / 1000).toFixed(1) + "k" : "–") + "</td>" +
+        '<td title="' + r.kills + " kills / " + r.deaths + ' deaths">' + (kd(rr) === null ? "–" : kd(rr).toFixed(2)) + "</td>" +
+        dpkCell(rr) +
+        '<td title="' + (team ? r.starPlayers + " of " + r.starGames + " games that awarded one went to one of us" : starTitle(rr)) + '">' +
+        fmtPct(star(rr)) + "</td></tr>";
+    }).join("") || '<tr><td class="empty" colspan="8">No duo games yet.</td></tr>';
     var dmg3 = sumDamage(d.thirds), dpkEl = document.getElementById("d-thirddpk");
     dpkEl.textContent = dpkText(dmg3);
     dpkEl.title = dpkTitle(dmg3);

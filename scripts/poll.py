@@ -539,7 +539,10 @@ def build_duo(a, b, stores):
     totals = {"wins": 0, "losses": 0, "draws": 0, "games": 0}
     pairs, thirds = {}, {}
     # Per-game averages for each of us and the random third, over these same duo games.
-    per_game = {k: {"games": 0, "kills": 0, "deaths": 0, "damage": 0} for k in (a, b, "third")}
+    # "team" is all three of us together: kills/deaths/damage summed over player-games (so
+    # per-game values are per player), Star % = games where one of us got Star Player.
+    per_game = {k: {"games": 0, "kills": 0, "deaths": 0, "damage": 0, "starPlayers": 0, "starGames": 0}
+                for k in (a, b, "third", "team")}
     newest = None
     for item in stores.get(a, []) + stores.get(b, []):
         bt = item.get("battleTime")
@@ -572,6 +575,18 @@ def build_duo(a, b, stores):
                 pg["kills"] += st["kills"]
                 pg["deaths"] += st["deaths"]
                 pg["damage"] += st["damageDealt"]
+                for k, v in (("games", 1), ("kills", st["kills"]), ("deaths", st["deaths"]),
+                             ("damage", st["damageDealt"])):
+                    per_game["team"][k] += v
+        star_raw = ((item.get("battle") or {}).get("starPlayer") or {}).get("tag")
+        if star_raw:
+            star_tag = norm_tag(star_raw)
+            for t in by_tag:
+                pg = per_game[t if t in (a, b) else "third"]
+                pg["starGames"] += 1
+                pg["starPlayers"] += star_tag == t
+            per_game["team"]["starGames"] += 1
+            per_game["team"]["starPlayers"] += star_tag in by_tag
         for t, p in by_tag.items():
             if t in (a, b):
                 continue  # the random third: whoever else was on our team
@@ -604,7 +619,8 @@ def build_duo(a, b, stores):
         "totals": totals,
         "pairs": sorted(pairs.values(), key=order),
         "thirds": sorted(thirds.values(), key=order),
-        "perGame": [dict(per_game[a], who=a), dict(per_game[b], who=b), dict(per_game["third"], who="third")],
+        "perGame": [dict(per_game[a], who=a), dict(per_game[b], who=b), dict(per_game["third"], who="third"),
+                    dict(per_game["team"], who="team", duoGames=totals["games"])],
     }
 
 
