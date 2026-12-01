@@ -2152,7 +2152,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-01T04:35:42Z",
+   "lastChecked": "2026-12-01T06:05:40Z",
    "lastError": null,
    "possibleGaps": 0
   },
@@ -4028,7 +4028,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-01T04:35:42Z",
+   "lastChecked": "2026-12-01T06:05:40Z",
    "lastError": null,
    "possibleGaps": 0
   }
@@ -6296,5 +6296,1636 @@
     "name": "Bibi's husband"
    }
   ]
+ },
+ "records": {
+  "zone": {
+   "top": [
+    {
+     "who": "#2QL9URJRV",
+     "name": null,
+     "time": "2026-12-01T00:38:28Z",
+     "map": "Parallel Plays",
+     "mode": "hotZone",
+     "result": "defeat",
+     "duration": 92,
+     "brawler": {
+      "id": 16000069,
+      "name": "HANK"
+     },
+     "kills": 0,
+     "deaths": 1,
+     "damage": 11550,
+     "healing": 19940,
+     "modeStat": {
+      "type": "hotZoneTime",
+      "value": 58
+     },
+     "star": false,
+     "value": 58
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-11-30T05:49:24Z",
+     "map": "Parallel Plays",
+     "mode": "hotZone",
+     "result": "victory",
+     "duration": 144,
+     "brawler": {
+      "id": 16000038,
+      "name": "SURGE"
+     },
+     "kills": 4,
+     "deaths": 3,
+     "damage": 66781,
+     "healing": 10656,
+     "modeStat": {
+      "type": "hotZoneTime",
+      "value": 52
+     },
+     "star": true,
+     "value": 52
+    },
+    {
+     "who": "#2QL9URJRV",
+     "name": null,
+     "time": "2026-11-29T05:19:49Z",
+     "map": "Ring of Fire",
+     "mode": "hotZone",
+     "result": "victory",
+     "duration": 103,
+     "brawler": {
+      "id": 16000109,
+      "name": "COSMO"
+     },
+     "kills": 4,
+     "deaths": 1,
+     "damage": 45456,
+     "healing": 10580,
+     "modeStat": {
+      "type": "hotZoneTime",
+      "value": 50
+     },
+     "star": false,
+     "value": 50
+    }
+   ],
+   "new": true
+  },
+  "stars": {
+   "top": [
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-11-29T04:17:29Z",
+     "map": "Hideout",
+     "mode": "bounty",
+     "result": "victory",
+     "duration": 90,
+     "brawler": {
+      "id": 16000045,
+      "name": "STU"
+     },
+     "kills": 6,
+     "deaths": 0,
+     "damage": 22597,
+     "healing": 13517,
+     "modeStat": {
+      "type": "bountyStars",
+      "value": 16
+     },
+     "star": true,
+     "value": 16
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-11-29T00:05:30Z",
+     "map": "Hideout",
+     "mode": "bounty",
+     "result": "defeat",
+     "duration": 119,
+     "brawler": {
+      "id": 16000045,
+      "name": "STU"
+     },
+     "kills": 5,
+     "deaths": 4,
+     "damage": 55128,
+     "healing": 10614,
+     "modeStat": {
+      "type": "bountyStars",
+      "value": 15
+     },
+     "star": true,
+     "value": 15
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-11-28T23:53:55Z",
+     "map": "Shooting Star",
+     "mode": "bounty",
+     "result": "victory",
+     "duration": 116,
+     "brawler": {
+      "id": 16000067,
+      "name": "WILLOW"
+     },
+     "kills": 5,
+     "deaths": 1,
+     "damage": 29147,
+     "healing": 5407,
+     "modeStat": {
+      "type": "bountyStars",
+      "value": 14
+     },
+     "star": false,
+     "value": 14
+    }
+   ],
+   "new": true
+  },
+  "kills": {
+   "top": [
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-11-30T05:38:33Z",
+     "map": "Sneaky Fields",
+     "mode": "brawlBall",
+     "result": "defeat",
+     "duration": 181,
+     "brawler": {
+      "id": 16000050,
+      "name": "GRIFF"
+     },
+     "kills": 11,
+     "deaths": 4,
+     "damage": 98043,
+     "healing": 7266,
+     "modeStat": {
+      "type": "goals",
+      "value": 1
+     },
+     "star": true,
+     "value": 11
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-11-29T04:07:40Z",
+     "map": "Pinball Dreams",
+     "mode": "brawlBall",
+     "result": "defeat",
+     "duration": 177,
+     "brawler": {
+      "id": 16000041,
+      "name": "LOU"
+     },
+     "kills": 10,
+     "deaths": 3,
+     "damage": 57833,
+     "healing": 27840,
+     "modeStat": {
+      "type": "goals",
+      "value": 0
+     },
+     "star": false,
+     "value": 10
+    },
+    {
+     "who": "randoms",
+     "name": "Bibi's husband",
+     "time": "2026-11-30T06:19:09Z",
+     "map": "Kaboom Canyon",
+     "mode": "heist",
+     "result": "defeat",
+     "duration": 128,
+     "brawler": {
+      "id": 16000003,
+      "name": "BROCK"
+     },
+     "kills": 10,
+     "deaths": 4,
+     "damage": 63418,
+     "healing": 8030,
+     "modeStat": {
+      "type": "safeDamage",
+      "value": 28208
+     },
+     "star": true,
+     "value": 10
+    }
+   ],
+   "new": true
+  },
+  "deaths": {
+   "top": [
+    {
+     "who": "randoms",
+     "name": "Funkyfresh",
+     "time": "2026-11-29T04:47:10Z",
+     "map": "Double Swoosh",
+     "mode": "gemGrab",
+     "result": "defeat",
+     "duration": 184,
+     "brawler": {
+      "id": 16000054,
+      "name": "FANG"
+     },
+     "kills": 5,
+     "deaths": 9,
+     "damage": 51427,
+     "healing": 10552,
+     "modeStat": {
+      "type": "gemsHeld",
+      "value": 0
+     },
+     "star": false,
+     "value": 9
+    },
+    {
+     "who": "randoms",
+     "name": "Jinny ˃͈◡˂͈",
+     "time": "2026-11-30T02:24:10Z",
+     "map": "Ring of Fire",
+     "mode": "hotZone",
+     "result": "defeat",
+     "duration": 168,
+     "brawler": {
+      "id": 16000030,
+      "name": "EMZ"
+     },
+     "kills": 3,
+     "deaths": 9,
+     "damage": 34704,
+     "healing": 5928,
+     "modeStat": {
+      "type": "hotZoneTime",
+      "value": 29
+     },
+     "star": false,
+     "value": 9
+    },
+    {
+     "who": "randoms",
+     "name": "SYN_COREY",
+     "time": "2026-11-29T00:39:57Z",
+     "map": "Center Stage",
+     "mode": "brawlBall",
+     "result": "defeat",
+     "duration": 150,
+     "brawler": {
+      "id": 16000043,
+      "name": "EDGAR"
+     },
+     "kills": 2,
+     "deaths": 7,
+     "damage": 44445,
+     "healing": 27360,
+     "modeStat": {
+      "type": "goals",
+      "value": 0
+     },
+     "star": false,
+     "value": 7
+    }
+   ],
+   "new": true
+  },
+  "damage": {
+   "top": [
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-11-30T06:26:38Z",
+     "map": "Hard Rock Mine",
+     "mode": "gemGrab",
+     "result": "defeat",
+     "duration": 180,
+     "brawler": {
+      "id": 16000035,
+      "name": "GALE"
+     },
+     "kills": 5,
+     "deaths": 2,
+     "damage": 103650,
+     "healing": 29464,
+     "modeStat": {
+      "type": "gemsHeld",
+      "value": 3
+     },
+     "star": true,
+     "value": 103650
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-11-30T05:38:33Z",
+     "map": "Sneaky Fields",
+     "mode": "brawlBall",
+     "result": "defeat",
+     "duration": 181,
+     "brawler": {
+      "id": 16000050,
+      "name": "GRIFF"
+     },
+     "kills": 11,
+     "deaths": 4,
+     "damage": 98043,
+     "healing": 7266,
+     "modeStat": {
+      "type": "goals",
+      "value": 1
+     },
+     "star": true,
+     "value": 98043
+    },
+    {
+     "who": "randoms",
+     "name": "DEMON BLOOD 🩸",
+     "time": "2026-11-30T06:26:38Z",
+     "map": "Hard Rock Mine",
+     "mode": "gemGrab",
+     "result": "defeat",
+     "duration": 180,
+     "brawler": {
+      "id": 16000048,
+      "name": "GROM"
+     },
+     "kills": 4,
+     "deaths": 4,
+     "damage": 96416,
+     "healing": 2340,
+     "modeStat": {
+      "type": "gemsHeld",
+      "value": 0
+     },
+     "star": false,
+     "value": 96416
+    }
+   ],
+   "new": true
+  },
+  "kd": {
+   "top": [
+    {
+     "who": "randoms",
+     "name": "DGL",
+     "time": "2026-11-29T05:19:49Z",
+     "map": "Ring of Fire",
+     "mode": "hotZone",
+     "result": "victory",
+     "duration": 103,
+     "brawler": {
+      "id": 16000014,
+      "name": "BO"
+     },
+     "kills": 9,
+     "deaths": 1,
+     "damage": 59452,
+     "healing": 988,
+     "modeStat": {
+      "type": "hotZoneTime",
+      "value": 38
+     },
+     "star": true,
+     "value": 9.0
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-11-30T00:18:13Z",
+     "map": "Sneaky Fields",
+     "mode": "brawlBall",
+     "result": "victory",
+     "duration": 134,
+     "brawler": {
+      "id": 16000050,
+      "name": "GRIFF"
+     },
+     "kills": 9,
+     "deaths": 1,
+     "damage": 67117,
+     "healing": 9316,
+     "modeStat": {
+      "type": "goals",
+      "value": 1
+     },
+     "star": true,
+     "value": 9.0
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-11-29T05:24:03Z",
+     "map": "Pinball Dreams",
+     "mode": "brawlBall",
+     "result": "victory",
+     "duration": 170,
+     "brawler": {
+      "id": 16000050,
+      "name": "GRIFF"
+     },
+     "kills": 8,
+     "deaths": 1,
+     "damage": 80550,
+     "healing": 24783,
+     "modeStat": {
+      "type": "goals",
+      "value": 0
+     },
+     "star": true,
+     "value": 8.0
+    }
+   ],
+   "new": true
+  },
+  "dpkHigh": {
+   "top": [
+    {
+     "who": "#2QL9URJRV",
+     "name": null,
+     "time": "2026-11-29T05:24:03Z",
+     "map": "Pinball Dreams",
+     "mode": "brawlBall",
+     "result": "victory",
+     "duration": 170,
+     "brawler": {
+      "id": 16000069,
+      "name": "HANK"
+     },
+     "kills": 2,
+     "deaths": 0,
+     "damage": 76422,
+     "healing": 28990,
+     "modeStat": {
+      "type": "goals",
+      "value": 1
+     },
+     "star": false,
+     "value": 38211.0
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-11-30T01:40:12Z",
+     "map": "Open Business",
+     "mode": "hotZone",
+     "result": "defeat",
+     "duration": 122,
+     "brawler": {
+      "id": 16000041,
+      "name": "LOU"
+     },
+     "kills": 2,
+     "deaths": 4,
+     "damage": 59176,
+     "healing": 16626,
+     "modeStat": {
+      "type": "hotZoneTime",
+      "value": 29
+     },
+     "star": false,
+     "value": 29588.0
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-12-01T00:02:49Z",
+     "map": "Undermine",
+     "mode": "gemGrab",
+     "result": "victory",
+     "duration": 111,
+     "brawler": {
+      "id": 16000012,
+      "name": "CROW"
+     },
+     "kills": 2,
+     "deaths": 2,
+     "damage": 58114,
+     "healing": 12675,
+     "modeStat": {
+      "type": "gemsHeld",
+      "value": 0
+     },
+     "star": false,
+     "value": 29057.0
+    }
+   ],
+   "new": true
+  },
+  "dpkLow": {
+   "top": [
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-11-29T05:34:34Z",
+     "map": "Shooting Star",
+     "mode": "bounty",
+     "result": "victory",
+     "duration": 120,
+     "brawler": {
+      "id": 16000064,
+      "name": "GRAY"
+     },
+     "kills": 3,
+     "deaths": 1,
+     "damage": 9385,
+     "healing": 21601,
+     "modeStat": {
+      "type": "bountyStars",
+      "value": 6
+     },
+     "star": false,
+     "value": 3128.3
+    },
+    {
+     "who": "#2QL9URJRV",
+     "name": null,
+     "time": "2026-11-30T00:22:16Z",
+     "map": "Out in the Open",
+     "mode": "knockout",
+     "result": "victory",
+     "duration": 133,
+     "brawler": {
+      "id": 16000043,
+      "name": "EDGAR"
+     },
+     "kills": 4,
+     "deaths": 0,
+     "damage": 14951,
+     "healing": 15675,
+     "modeStat": null,
+     "star": true,
+     "value": 3737.8
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-11-29T04:17:29Z",
+     "map": "Hideout",
+     "mode": "bounty",
+     "result": "victory",
+     "duration": 90,
+     "brawler": {
+      "id": 16000045,
+      "name": "STU"
+     },
+     "kills": 6,
+     "deaths": 0,
+     "damage": 22597,
+     "healing": 13517,
+     "modeStat": {
+      "type": "bountyStars",
+      "value": 16
+     },
+     "star": true,
+     "value": 3766.2
+    }
+   ],
+   "new": true
+  },
+  "healing": {
+   "top": [
+    {
+     "who": "#2QL9URJRV",
+     "name": null,
+     "time": "2026-11-29T00:12:21Z",
+     "map": "Sneaky Fields",
+     "mode": "brawlBall",
+     "result": "draw",
+     "duration": 210,
+     "brawler": {
+      "id": 16000071,
+      "name": "DOUG"
+     },
+     "kills": 1,
+     "deaths": 1,
+     "damage": 7887,
+     "healing": 92302,
+     "modeStat": {
+      "type": "goals",
+      "value": 0
+     },
+     "star": false,
+     "value": 92302
+    },
+    {
+     "who": "#2QL9URJRV",
+     "name": null,
+     "time": "2026-11-30T05:38:33Z",
+     "map": "Sneaky Fields",
+     "mode": "brawlBall",
+     "result": "defeat",
+     "duration": 181,
+     "brawler": {
+      "id": 16000071,
+      "name": "DOUG"
+     },
+     "kills": 7,
+     "deaths": 2,
+     "damage": 60159,
+     "healing": 58594,
+     "modeStat": {
+      "type": "goals",
+      "value": 0
+     },
+     "star": false,
+     "value": 58594
+    },
+    {
+     "who": "randoms",
+     "name": "poo",
+     "time": "2026-11-30T01:36:56Z",
+     "map": "Hideout",
+     "mode": "bounty",
+     "result": "victory",
+     "duration": 120,
+     "brawler": {
+      "id": 16000013,
+      "name": "POCO"
+     },
+     "kills": 1,
+     "deaths": 2,
+     "damage": 31713,
+     "healing": 53994,
+     "modeStat": {
+      "type": "bountyStars",
+      "value": 2
+     },
+     "star": false,
+     "value": 53994
+    }
+   ],
+   "new": true
+  },
+  "safe": {
+   "top": [
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-12-01T00:17:17Z",
+     "map": "Hot Potato",
+     "mode": "heist",
+     "result": "victory",
+     "duration": 88,
+     "brawler": {
+      "id": 16000018,
+      "name": "DARRYL"
+     },
+     "kills": 4,
+     "deaths": 2,
+     "damage": 23668,
+     "healing": 21238,
+     "modeStat": {
+      "type": "safeDamage",
+      "value": 40480
+     },
+     "star": false,
+     "value": 40480
+    },
+    {
+     "who": "#2QL9URJRV",
+     "name": null,
+     "time": "2026-11-30T05:45:48Z",
+     "map": "Bridge Too Far",
+     "mode": "heist",
+     "result": "victory",
+     "duration": 120,
+     "brawler": {
+      "id": 16000073,
+      "name": "CHUCK"
+     },
+     "kills": 3,
+     "deaths": 2,
+     "damage": 18400,
+     "healing": 26762,
+     "modeStat": {
+      "type": "safeDamage",
+      "value": 34682
+     },
+     "star": false,
+     "value": 34682
+    },
+    {
+     "who": "randoms",
+     "name": "Bibi's husband",
+     "time": "2026-11-30T06:19:09Z",
+     "map": "Kaboom Canyon",
+     "mode": "heist",
+     "result": "defeat",
+     "duration": 128,
+     "brawler": {
+      "id": 16000003,
+      "name": "BROCK"
+     },
+     "kills": 10,
+     "deaths": 4,
+     "damage": 63418,
+     "healing": 8030,
+     "modeStat": {
+      "type": "safeDamage",
+      "value": 28208
+     },
+     "star": true,
+     "value": 28208
+    }
+   ],
+   "new": true
+  },
+  "killsLoss": {
+   "top": [
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-11-30T05:38:33Z",
+     "map": "Sneaky Fields",
+     "mode": "brawlBall",
+     "result": "defeat",
+     "duration": 181,
+     "brawler": {
+      "id": 16000050,
+      "name": "GRIFF"
+     },
+     "kills": 11,
+     "deaths": 4,
+     "damage": 98043,
+     "healing": 7266,
+     "modeStat": {
+      "type": "goals",
+      "value": 1
+     },
+     "star": true,
+     "value": 11
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-11-29T04:07:40Z",
+     "map": "Pinball Dreams",
+     "mode": "brawlBall",
+     "result": "defeat",
+     "duration": 177,
+     "brawler": {
+      "id": 16000041,
+      "name": "LOU"
+     },
+     "kills": 10,
+     "deaths": 3,
+     "damage": 57833,
+     "healing": 27840,
+     "modeStat": {
+      "type": "goals",
+      "value": 0
+     },
+     "star": false,
+     "value": 10
+    },
+    {
+     "who": "randoms",
+     "name": "Bibi's husband",
+     "time": "2026-11-30T06:19:09Z",
+     "map": "Kaboom Canyon",
+     "mode": "heist",
+     "result": "defeat",
+     "duration": 128,
+     "brawler": {
+      "id": 16000003,
+      "name": "BROCK"
+     },
+     "kills": 10,
+     "deaths": 4,
+     "damage": 63418,
+     "healing": 8030,
+     "modeStat": {
+      "type": "safeDamage",
+      "value": 28208
+     },
+     "star": true,
+     "value": 10
+    }
+   ],
+   "new": true
+  },
+  "deathsWin": {
+   "top": [
+    {
+     "who": "randoms",
+     "name": "Namrizz",
+     "time": "2026-11-29T00:03:12Z",
+     "map": "Hideout",
+     "mode": "bounty",
+     "result": "victory",
+     "duration": 118,
+     "brawler": {
+      "id": 16000043,
+      "name": "EDGAR"
+     },
+     "kills": 1,
+     "deaths": 5,
+     "damage": 44888,
+     "healing": 26452,
+     "modeStat": {
+      "type": "bountyStars",
+      "value": 3
+     },
+     "star": false,
+     "value": 5
+    },
+    {
+     "who": "randoms",
+     "name": "🦕2",
+     "time": "2026-11-30T02:15:42Z",
+     "map": "Triple Dribble",
+     "mode": "brawlBall",
+     "result": "victory",
+     "duration": 156,
+     "brawler": {
+      "id": 16000030,
+      "name": "EMZ"
+     },
+     "kills": 8,
+     "deaths": 5,
+     "damage": 66898,
+     "healing": 17878,
+     "modeStat": {
+      "type": "goals",
+      "value": 0
+     },
+     "star": false,
+     "value": 5
+    },
+    {
+     "who": "#2QL9URJRV",
+     "name": null,
+     "time": "2026-11-30T06:01:16Z",
+     "map": "Sneaky Fields",
+     "mode": "brawlBall",
+     "result": "victory",
+     "duration": 146,
+     "brawler": {
+      "id": 16000071,
+      "name": "DOUG"
+     },
+     "kills": 4,
+     "deaths": 5,
+     "damage": 30431,
+     "healing": 14677,
+     "modeStat": {
+      "type": "goals",
+      "value": 0
+     },
+     "star": false,
+     "value": 5
+    }
+   ],
+   "new": true
+  },
+  "fastWin": {
+   "top": [
+    {
+     "who": "team",
+     "time": "2026-11-29T00:15:28Z",
+     "map": "Sneaky Fields",
+     "mode": "brawlBall",
+     "result": "victory",
+     "duration": 71,
+     "kills": 11,
+     "deaths": 3,
+     "players": [
+      {
+       "tag": "#2QL9URJRV",
+       "name": "tang he shui",
+       "brawler": {
+        "id": 16000071,
+        "name": "DOUG"
+       },
+       "kills": 5,
+       "deaths": 1,
+       "damage": 21796
+      },
+      {
+       "tag": "#QUJL8CLUC",
+       "name": "YAWOOZEE",
+       "brawler": {
+        "id": 16000050,
+        "name": "GRIFF"
+       },
+       "kills": 3,
+       "deaths": 0,
+       "damage": 28320
+      },
+      {
+       "tag": "#2UVJVUQ8QQ",
+       "name": "_z",
+       "brawler": {
+        "id": 16000084,
+        "name": "MOE"
+       },
+       "kills": 3,
+       "deaths": 2,
+       "damage": 29160
+      }
+     ],
+     "value": 71
+    },
+    {
+     "who": "team",
+     "time": "2026-11-30T23:39:54Z",
+     "map": "Parallel Plays",
+     "mode": "hotZone",
+     "result": "victory",
+     "duration": 72,
+     "kills": 7,
+     "deaths": 3,
+     "players": [
+      {
+       "tag": "#2QL9URJRV",
+       "name": "cozzlo",
+       "brawler": {
+        "id": 16000069,
+        "name": "HANK"
+       },
+       "kills": 3,
+       "deaths": 1,
+       "damage": 19427
+      },
+      {
+       "tag": "#QUJL8CLUC",
+       "name": "YAWOOZEE",
+       "brawler": {
+        "id": 16000038,
+        "name": "SURGE"
+       },
+       "kills": 2,
+       "deaths": 1,
+       "damage": 23240
+      },
+      {
+       "tag": "#2UJP208QLL",
+       "name": "❦ anto",
+       "brawler": {
+        "id": 16000043,
+        "name": "EDGAR"
+       },
+       "kills": 2,
+       "deaths": 1,
+       "damage": 30145
+      }
+     ],
+     "value": 72
+    },
+    {
+     "who": "team",
+     "time": "2026-11-29T00:13:58Z",
+     "map": "Sneaky Fields",
+     "mode": "brawlBall",
+     "result": "victory",
+     "duration": 77,
+     "kills": 10,
+     "deaths": 1,
+     "players": [
+      {
+       "tag": "#2QL9URJRV",
+       "name": "tang he shui",
+       "brawler": {
+        "id": 16000071,
+        "name": "DOUG"
+       },
+       "kills": 1,
+       "deaths": 1,
+       "damage": 13700
+      },
+      {
+       "tag": "#QUJL8CLUC",
+       "name": "YAWOOZEE",
+       "brawler": {
+        "id": 16000050,
+        "name": "GRIFF"
+       },
+       "kills": 5,
+       "deaths": 0,
+       "damage": 28208
+      },
+      {
+       "tag": "#2UVJVUQ8QQ",
+       "name": "_z",
+       "brawler": {
+        "id": 16000084,
+        "name": "MOE"
+       },
+       "kills": 4,
+       "deaths": 0,
+       "damage": 38848
+      }
+     ],
+     "value": 77
+    }
+   ],
+   "new": true
+  },
+  "fastLoss": {
+   "top": [
+    {
+     "who": "team",
+     "time": "2026-11-30T00:42:45Z",
+     "map": "Sneaky Fields",
+     "mode": "brawlBall",
+     "result": "defeat",
+     "duration": 28,
+     "kills": 1,
+     "deaths": 2,
+     "players": [
+      {
+       "tag": "#2QL9URJRV",
+       "name": "cozzlo",
+       "brawler": {
+        "id": 16000071,
+        "name": "DOUG"
+       },
+       "kills": 0,
+       "deaths": 0,
+       "damage": 9615
+      },
+      {
+       "tag": "#QUJL8CLUC",
+       "name": "YAWOOZEE",
+       "brawler": {
+        "id": 16000050,
+        "name": "GRIFF"
+       },
+       "kills": 1,
+       "deaths": 1,
+       "damage": 8390
+      },
+      {
+       "tag": "#2L28GPPQC8",
+       "name": "99nights",
+       "brawler": {
+        "id": 16000009,
+        "name": "DYNAMIKE"
+       },
+       "kills": 0,
+       "deaths": 1,
+       "damage": 8520
+      }
+     ],
+     "value": 28
+    },
+    {
+     "who": "team",
+     "time": "2026-11-30T01:42:07Z",
+     "map": "Pinball Dreams",
+     "mode": "brawlBall",
+     "result": "defeat",
+     "duration": 36,
+     "kills": 1,
+     "deaths": 4,
+     "players": [
+      {
+       "tag": "#2QL9URJRV",
+       "name": "cozzlo",
+       "brawler": {
+        "id": 16000103,
+        "name": "NAJIA"
+       },
+       "kills": 0,
+       "deaths": 1,
+       "damage": 11993
+      },
+      {
+       "tag": "#QUJL8CLUC",
+       "name": "YAWOOZEE",
+       "brawler": {
+        "id": 16000070,
+        "name": "CORDELIUS"
+       },
+       "kills": 1,
+       "deaths": 1,
+       "damage": 13040
+      },
+      {
+       "tag": "#CGCC2VRR",
+       "name": "ASESINO797",
+       "brawler": {
+        "id": 16000038,
+        "name": "SURGE"
+       },
+       "kills": 0,
+       "deaths": 2,
+       "damage": 6460
+      }
+     ],
+     "value": 36
+    },
+    {
+     "who": "team",
+     "time": "2026-11-29T00:41:13Z",
+     "map": "Center Stage",
+     "mode": "brawlBall",
+     "result": "defeat",
+     "duration": 57,
+     "kills": 1,
+     "deaths": 7,
+     "players": [
+      {
+       "tag": "#2QL9URJRV",
+       "name": "tang he shui",
+       "brawler": {
+        "id": 16000035,
+        "name": "GALE"
+       },
+       "kills": 1,
+       "deaths": 2,
+       "damage": 11785
+      },
+      {
+       "tag": "#QUJL8CLUC",
+       "name": "YAWOOZEE",
+       "brawler": {
+        "id": 16000031,
+        "name": "MR. P"
+       },
+       "kills": 0,
+       "deaths": 2,
+       "damage": 20480
+      },
+      {
+       "tag": "#2GUYLJPV2L",
+       "name": "SYN_COREY",
+       "brawler": {
+        "id": 16000043,
+        "name": "EDGAR"
+       },
+       "kills": 0,
+       "deaths": 3,
+       "damage": 1080
+      }
+     ],
+     "value": 57
+    }
+   ],
+   "new": true
+  },
+  "teamKills": {
+   "top": [
+    {
+     "who": "team",
+     "time": "2026-11-29T04:07:40Z",
+     "map": "Pinball Dreams",
+     "mode": "brawlBall",
+     "result": "defeat",
+     "duration": 177,
+     "kills": 21,
+     "deaths": 10,
+     "players": [
+      {
+       "tag": "#2QL9URJRV",
+       "name": "cozzlo",
+       "brawler": {
+        "id": 16000069,
+        "name": "HANK"
+       },
+       "kills": 8,
+       "deaths": 4,
+       "damage": 73529
+      },
+      {
+       "tag": "#QUJL8CLUC",
+       "name": "YAWOOZEE",
+       "brawler": {
+        "id": 16000041,
+        "name": "LOU"
+       },
+       "kills": 10,
+       "deaths": 3,
+       "damage": 57833
+      },
+      {
+       "tag": "#2QG8VCJ0PJ",
+       "name": "RotciV",
+       "brawler": {
+        "id": 16000105,
+        "name": "STARR NOVA"
+       },
+       "kills": 3,
+       "deaths": 3,
+       "damage": 45900
+      }
+     ],
+     "value": 21
+    },
+    {
+     "who": "team",
+     "time": "2026-11-30T05:38:33Z",
+     "map": "Sneaky Fields",
+     "mode": "brawlBall",
+     "result": "defeat",
+     "duration": 181,
+     "kills": 21,
+     "deaths": 10,
+     "players": [
+      {
+       "tag": "#2QL9URJRV",
+       "name": "cozzlo",
+       "brawler": {
+        "id": 16000071,
+        "name": "DOUG"
+       },
+       "kills": 7,
+       "deaths": 2,
+       "damage": 60159
+      },
+      {
+       "tag": "#QUJL8CLUC",
+       "name": "YAWOOZEE",
+       "brawler": {
+        "id": 16000050,
+        "name": "GRIFF"
+       },
+       "kills": 11,
+       "deaths": 4,
+       "damage": 98043
+      },
+      {
+       "tag": "#2QL09LRQPU",
+       "name": "Min_zn4y",
+       "brawler": {
+        "id": 16000061,
+        "name": "GUS"
+       },
+       "kills": 3,
+       "deaths": 4,
+       "damage": 62512
+      }
+     ],
+     "value": 21
+    },
+    {
+     "who": "team",
+     "time": "2026-11-30T02:27:59Z",
+     "map": "Dueling Beetles",
+     "mode": "hotZone",
+     "result": "victory",
+     "duration": 125,
+     "kills": 19,
+     "deaths": 5,
+     "players": [
+      {
+       "tag": "#2LC0VL99LJ",
+       "name": "Tupapi😡😡",
+       "brawler": {
+        "id": 16000030,
+        "name": "EMZ"
+       },
+       "kills": 6,
+       "deaths": 3,
+       "damage": 50773
+      },
+      {
+       "tag": "#2QL9URJRV",
+       "name": "cozzlo",
+       "brawler": {
+        "id": 16000069,
+        "name": "HANK"
+       },
+       "kills": 5,
+       "deaths": 1,
+       "damage": 53656
+      },
+      {
+       "tag": "#QUJL8CLUC",
+       "name": "YAWOOZEE",
+       "brawler": {
+        "id": 16000047,
+        "name": "SQUEAK"
+       },
+       "kills": 8,
+       "deaths": 1,
+       "damage": 78717
+      }
+     ],
+     "value": 19
+    }
+   ],
+   "new": true
+  },
+  "winStreak": {
+   "top": [
+    {
+     "who": "team",
+     "value": 4,
+     "start": "2026-11-30T00:14:46Z",
+     "end": "2026-11-30T00:29:59Z"
+    },
+    {
+     "who": "team",
+     "value": 3,
+     "start": "2026-11-29T00:13:58Z",
+     "end": "2026-11-29T00:20:42Z"
+    },
+    {
+     "who": "team",
+     "value": 2,
+     "start": "2026-11-29T00:25:25Z",
+     "end": "2026-11-29T00:30:37Z"
+    }
+   ],
+   "new": true
+  },
+  "noDeath": {
+   "top": [
+    {
+     "who": "#2QL9URJRV",
+     "value": 2,
+     "start": "2026-11-29T00:00:57Z",
+     "end": "2026-11-29T00:03:12Z"
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "value": 2,
+     "start": "2026-11-29T00:13:58Z",
+     "end": "2026-11-29T00:15:28Z"
+    },
+    {
+     "who": "#2QL9URJRV",
+     "value": 2,
+     "start": "2026-11-30T00:22:16Z",
+     "end": "2026-11-30T00:29:59Z"
+    }
+   ],
+   "new": true
+  },
+  "careerStars": {
+   "top": [
+    {
+     "who": "#QUJL8CLUC",
+     "value": 41,
+     "starGames": 155,
+     "games": 181,
+     "startingGames": 40,
+     "startingStarPlayers": 12
+    },
+    {
+     "who": "#2QL9URJRV",
+     "value": 7,
+     "starGames": 115,
+     "games": 141,
+     "startingGames": 0,
+     "startingStarPlayers": 0
+    }
+   ],
+   "new": true
+  },
+  "bKD": {
+   "top": [
+    {
+     "who": "#QUJL8CLUC",
+     "brawler": {
+      "id": 16000050,
+      "name": "GRIFF"
+     },
+     "games": 13,
+     "wins": 8,
+     "losses": 4,
+     "draws": 1,
+     "kills": 75,
+     "deaths": 19,
+     "kdGames": 13,
+     "damage": 622783,
+     "dmgKills": 68,
+     "starPlayers": 5,
+     "starGames": 9,
+     "value": 3.9474
+    },
+    {
+     "who": "#2QL9URJRV",
+     "brawler": {
+      "id": 16000071,
+      "name": "DOUG"
+     },
+     "games": 10,
+     "wins": 5,
+     "losses": 4,
+     "draws": 1,
+     "kills": 37,
+     "deaths": 14,
+     "kdGames": 10,
+     "damage": 308837,
+     "dmgKills": 37,
+     "starPlayers": 1,
+     "starGames": 8,
+     "value": 2.6429
+    },
+    {
+     "who": "#2QL9URJRV",
+     "brawler": {
+      "id": 16000069,
+      "name": "HANK"
+     },
+     "games": 17,
+     "wins": 8,
+     "losses": 9,
+     "draws": 0,
+     "kills": 61,
+     "deaths": 25,
+     "kdGames": 17,
+     "damage": 692514,
+     "dmgKills": 61,
+     "starPlayers": 3,
+     "starGames": 16,
+     "value": 2.44
+    }
+   ],
+   "new": true
+  },
+  "bStars": {
+   "top": [
+    {
+     "who": "#QUJL8CLUC",
+     "brawler": {
+      "id": 16000064,
+      "name": "GRAY"
+     },
+     "games": 16,
+     "wins": 9,
+     "losses": 7,
+     "draws": 0,
+     "kills": 46,
+     "deaths": 26,
+     "kdGames": 16,
+     "damage": 207409,
+     "dmgKills": 27,
+     "starPlayers": 7,
+     "starGames": 15,
+     "value": 7
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "brawler": {
+      "id": 16000045,
+      "name": "STU"
+     },
+     "games": 16,
+     "wins": 12,
+     "losses": 4,
+     "draws": 0,
+     "kills": 48,
+     "deaths": 24,
+     "kdGames": 16,
+     "damage": 412091,
+     "dmgKills": 47,
+     "starPlayers": 5,
+     "starGames": 12,
+     "value": 5
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "brawler": {
+      "id": 16000050,
+      "name": "GRIFF"
+     },
+     "games": 13,
+     "wins": 8,
+     "losses": 4,
+     "draws": 1,
+     "kills": 75,
+     "deaths": 19,
+     "kdGames": 13,
+     "damage": 622783,
+     "dmgKills": 68,
+     "starPlayers": 5,
+     "starGames": 9,
+     "value": 5
+    }
+   ],
+   "new": true
+  },
+  "bWin": {
+   "top": [
+    {
+     "who": "#QUJL8CLUC",
+     "brawler": {
+      "id": 16000045,
+      "name": "STU"
+     },
+     "games": 16,
+     "wins": 12,
+     "losses": 4,
+     "draws": 0,
+     "kills": 48,
+     "deaths": 24,
+     "kdGames": 16,
+     "damage": 412091,
+     "dmgKills": 47,
+     "starPlayers": 5,
+     "starGames": 12,
+     "value": 0.75
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "brawler": {
+      "id": 16000050,
+      "name": "GRIFF"
+     },
+     "games": 13,
+     "wins": 8,
+     "losses": 4,
+     "draws": 1,
+     "kills": 75,
+     "deaths": 19,
+     "kdGames": 13,
+     "damage": 622783,
+     "dmgKills": 68,
+     "starPlayers": 5,
+     "starGames": 9,
+     "value": 0.6667
+    },
+    {
+     "who": "#2QL9URJRV",
+     "brawler": {
+      "id": 16000043,
+      "name": "EDGAR"
+     },
+     "games": 23,
+     "wins": 13,
+     "losses": 10,
+     "draws": 0,
+     "kills": 58,
+     "deaths": 37,
+     "kdGames": 23,
+     "damage": 411351,
+     "dmgKills": 58,
+     "starPlayers": 2,
+     "starGames": 21,
+     "value": 0.5652
+    }
+   ],
+   "new": true
+  },
+  "bDpk": {
+   "top": [
+    {
+     "who": "#QUJL8CLUC",
+     "brawler": {
+      "id": 16000031,
+      "name": "MR. P"
+     },
+     "games": 11,
+     "wins": 3,
+     "losses": 8,
+     "draws": 0,
+     "kills": 28,
+     "deaths": 28,
+     "kdGames": 11,
+     "damage": 403478,
+     "dmgKills": 16,
+     "starPlayers": 1,
+     "starGames": 8,
+     "value": 25217.4
+    },
+    {
+     "who": "#2QL9URJRV",
+     "brawler": {
+      "id": 16000109,
+      "name": "COSMO"
+     },
+     "games": 14,
+     "wins": 7,
+     "losses": 7,
+     "draws": 0,
+     "kills": 45,
+     "deaths": 25,
+     "kdGames": 14,
+     "damage": 571919,
+     "dmgKills": 45,
+     "starPlayers": 1,
+     "starGames": 13,
+     "value": 12709.3
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "brawler": {
+      "id": 16000067,
+      "name": "WILLOW"
+     },
+     "games": 13,
+     "wins": 5,
+     "losses": 8,
+     "draws": 0,
+     "kills": 24,
+     "deaths": 20,
+     "kdGames": 13,
+     "damage": 206696,
+     "dmgKills": 17,
+     "starPlayers": 0,
+     "starGames": 8,
+     "value": 12158.6
+    }
+   ],
+   "new": true
+  }
  }
 }
