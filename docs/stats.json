@@ -2152,7 +2152,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-01T06:05:40Z",
+   "lastChecked": "2026-12-01T06:16:08Z",
    "lastError": null,
    "possibleGaps": 0
   },
@@ -4028,7 +4028,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-01T06:05:40Z",
+   "lastChecked": "2026-12-01T06:16:08Z",
    "lastError": null,
    "possibleGaps": 0
   }
@@ -6668,76 +6668,76 @@
    ],
    "new": true
   },
-  "kd": {
+  "noDeathKills": {
    "top": [
-    {
-     "who": "randoms",
-     "name": "DGL",
-     "time": "2026-11-29T05:19:49Z",
-     "map": "Ring of Fire",
-     "mode": "hotZone",
-     "result": "victory",
-     "duration": 103,
-     "brawler": {
-      "id": 16000014,
-      "name": "BO"
-     },
-     "kills": 9,
-     "deaths": 1,
-     "damage": 59452,
-     "healing": 988,
-     "modeStat": {
-      "type": "hotZoneTime",
-      "value": 38
-     },
-     "star": true,
-     "value": 9.0
-    },
     {
      "who": "#QUJL8CLUC",
      "name": null,
-     "time": "2026-11-30T00:18:13Z",
-     "map": "Sneaky Fields",
+     "time": "2026-11-30T02:15:42Z",
+     "map": "Triple Dribble",
      "mode": "brawlBall",
      "result": "victory",
-     "duration": 134,
+     "duration": 156,
      "brawler": {
-      "id": 16000050,
-      "name": "GRIFF"
+      "id": 16000038,
+      "name": "SURGE"
      },
-     "kills": 9,
-     "deaths": 1,
-     "damage": 67117,
-     "healing": 9316,
+     "kills": 7,
+     "deaths": 0,
+     "damage": 57195,
+     "healing": 18160,
      "modeStat": {
       "type": "goals",
       "value": 1
      },
      "star": true,
-     "value": 9.0
+     "value": 7
+    },
+    {
+     "who": "#2QL9URJRV",
+     "name": null,
+     "time": "2026-11-30T06:35:32Z",
+     "map": "Hard Rock Mine",
+     "mode": "gemGrab",
+     "result": "victory",
+     "duration": 94,
+     "brawler": {
+      "id": 16000069,
+      "name": "HANK"
+     },
+     "kills": 7,
+     "deaths": 0,
+     "damage": 43531,
+     "healing": 31001,
+     "modeStat": {
+      "type": "gemsHeld",
+      "value": 5
+     },
+     "star": true,
+     "value": 7
     },
     {
      "who": "#QUJL8CLUC",
      "name": null,
-     "time": "2026-11-29T05:24:03Z",
-     "map": "Pinball Dreams",
-     "mode": "brawlBall",
+     "time": "2026-11-30T23:46:22Z",
+     "map": "Open Business",
+     "mode": "hotZone",
      "result": "victory",
-     "duration": 170,
+     "duration": 119,
      "brawler": {
-      "id": 16000050,
-      "name": "GRIFF"
+      "id": 16000022,
+      "name": "TICK"
      },
-     "kills": 8,
-     "deaths": 1,
-     "damage": 80550,
-     "healing": 24783,
+     "kills": 7,
+     "deaths": 0,
+     "damage": 60839,
+     "healing": 18346,
      "modeStat": {
-      "type": "goals",
-      "value": 0
+      "type": "hotZoneTime",
+      "value": 47
      },
      "star": true,
-     "value": 8.0
+     "value": 7
     }
    ],
    "new": true
