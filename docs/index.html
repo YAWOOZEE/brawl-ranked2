@@ -1140,7 +1140,7 @@
     { id: "kills", shelf: "single", title: "Most Kills", rule: "Most kills in one game", fmt: function (v) { return [v, "kills"]; } },
     { id: "deaths", shelf: "single", title: "Most Deaths", rule: "Most deaths in one game", fmt: function (v) { return [v, "deaths"]; } },
     { id: "damage", shelf: "single", title: "Most Damage", rule: "Most damage in one game", fmt: function (v) { return [kText(v), "damage"]; } },
-    { id: "kd", shelf: "single", title: "Best K/D", rule: "Best K/D in one game (at least 3 kills; 0 deaths counts as 1)", fmt: function (v) { return [v.toFixed(2), "K/D"]; } },
+    { id: "noDeathKills", shelf: "single", title: "Untouched Slayer", rule: "Most kills in one game without dying", fmt: function (v) { return [v, "kills"]; } },
     { id: "dpkHigh", shelf: "single", title: "Most Dmg per Kill", rule: "Most damage per kill in one game (at least 2 kills)", fmt: function (v) { return [kText(v), "per kill"]; } },
     { id: "dpkLow", shelf: "single", title: "Least Dmg per Kill", rule: "Least damage per kill in one game (at least 3 kills)", fmt: function (v) { return [kText(v), "per kill"]; } },
     { id: "healing", shelf: "single", title: "Most Healing", rule: "Most healing in one game", fmt: function (v) { return [kText(v), "healed"]; } },
