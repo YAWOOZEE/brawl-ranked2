@@ -2120,7 +2120,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-01T08:50:41Z",
+   "lastChecked": "2026-12-01T09:05:41Z",
    "lastError": null,
    "possibleGaps": 0
   },
@@ -3996,7 +3996,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-01T08:50:41Z",
+   "lastChecked": "2026-12-01T09:05:41Z",
    "lastError": null,
    "possibleGaps": 0
   }
@@ -7925,8 +7925,8 @@
      },
      "obj": {
       "rating": 77,
-      "beats": 0.6321,
-      "games": 106,
+      "beats": 0.6348,
+      "games": 141,
       "modes": {
        "bounty": {
         "value": 5.824,
@@ -7952,6 +7952,11 @@
         "value": 11.175,
         "games": 20,
         "beats": 0.5333
+       },
+       "knockout": {
+        "value": 0.039,
+        "games": 35,
+        "beats": 0.6429
        }
       }
      },
@@ -8032,9 +8037,9 @@
       "games": 141
      },
      "obj": {
-      "rating": 75,
-      "beats": 0.5873,
-      "games": 106,
+      "rating": 73,
+      "beats": 0.5526,
+      "games": 141,
       "modes": {
        "bounty": {
         "value": 3.0,
@@ -8060,6 +8065,11 @@
         "value": 14.753,
         "games": 20,
         "beats": 0.7167
+       },
+       "knockout": {
+        "value": -0.066,
+        "games": 35,
+        "beats": 0.4476
        }
       }
      },
@@ -8140,9 +8150,9 @@
       "games": 141
      },
      "obj": {
-      "rating": 72,
-      "beats": 0.5409,
-      "games": 106,
+      "rating": 70,
+      "beats": 0.5118,
+      "games": 141,
       "modes": {
        "bounty": {
         "value": 4.824,
@@ -8168,6 +8178,11 @@
         "value": 8.138,
         "games": 20,
         "beats": 0.35
+       },
+       "knockout": {
+        "value": -0.346,
+        "games": 35,
+        "beats": 0.4238
        }
       }
      },
@@ -8235,9 +8250,9 @@
        "games": 11
       },
       "obj": {
-       "rating": 75,
-       "beats": 0.5884,
-       "games": 8,
+       "rating": 72,
+       "beats": 0.55,
+       "games": 11,
        "modes": {
         "brawlBall": {
          "value": 0.0,
@@ -8253,6 +8268,11 @@
          "value": 12.483,
          "games": 4,
          "beats": 0.6083
+        },
+        "knockout": {
+         "value": -0.095,
+         "games": 3,
+         "beats": 0.4476
         }
        }
       },
@@ -8300,14 +8320,19 @@
        "games": 10
       },
       "obj": {
-       "rating": 72,
-       "beats": 0.549,
-       "games": 4,
+       "rating": 82,
+       "beats": 0.7139,
+       "games": 10,
        "modes": {
         "bounty": {
          "value": 4.75,
          "games": 4,
          "beats": 0.549
+        },
+        "knockout": {
+         "value": 0.765,
+         "games": 6,
+         "beats": 0.8238
         }
        }
       },
@@ -8318,7 +8343,7 @@
        "games": 9
       }
      },
-     "ovr": 72,
+     "ovr": 73,
      "wins": 6,
      "losses": 4,
      "draws": 0,
@@ -8356,13 +8381,18 @@
       },
       "obj": {
        "rating": 88,
-       "beats": 0.8088,
-       "games": 14,
+       "beats": 0.807,
+       "games": 15,
        "modes": {
         "bounty": {
          "value": 7.857,
          "games": 14,
          "beats": 0.8088
+        },
+        "knockout": {
+         "value": 0.577,
+         "games": 1,
+         "beats": 0.781
         }
        }
       },
@@ -8556,9 +8586,9 @@
        "games": 17
       },
       "obj": {
-       "rating": 84,
-       "beats": 0.7459,
-       "games": 15,
+       "rating": 83,
+       "beats": 0.7338,
+       "games": 17,
        "modes": {
         "brawlBall": {
          "value": 0.118,
@@ -8574,6 +8604,11 @@
          "value": 17.226,
          "games": 9,
          "beats": 0.75
+        },
+        "knockout": {
+         "value": 0.268,
+         "games": 2,
+         "beats": 0.6429
         }
        }
       },
@@ -8630,8 +8665,8 @@
       },
       "obj": {
        "rating": 74,
-       "beats": 0.5761,
-       "games": 13,
+       "beats": 0.5739,
+       "games": 14,
        "modes": {
         "bounty": {
          "value": 3.833,
@@ -8642,6 +8677,11 @@
          "value": 14.152,
          "games": 7,
          "beats": 0.675
+        },
+        "knockout": {
+         "value": 0.0,
+         "games": 1,
+         "beats": 0.5452
         }
        }
       },
@@ -8697,9 +8737,9 @@
        "games": 19
       },
       "obj": {
-       "rating": 74,
-       "beats": 0.5824,
-       "games": 13,
+       "rating": 76,
+       "beats": 0.618,
+       "games": 19,
        "modes": {
         "bounty": {
          "value": 4.2,
@@ -8720,6 +8760,11 @@
          "value": 7873.671,
          "games": 2,
          "beats": 0.2963
+        },
+        "knockout": {
+         "value": 0.36,
+         "games": 6,
+         "beats": 0.6952
         }
        }
       },
@@ -8775,9 +8820,9 @@
        "games": 23
       },
       "obj": {
-       "rating": 72,
-       "beats": 0.549,
-       "games": 11,
+       "rating": 78,
+       "beats": 0.6476,
+       "games": 23,
        "modes": {
         "bounty": {
          "value": 5.75,
@@ -8803,6 +8848,11 @@
          "value": 11.556,
          "games": 1,
          "beats": 0.5542
+        },
+        "knockout": {
+         "value": 0.469,
+         "games": 12,
+         "beats": 0.7381
         }
        }
       },
@@ -8813,7 +8863,7 @@
        "games": 21
       }
      },
-     "ovr": 70,
+     "ovr": 71,
      "wins": 13,
      "losses": 10,
      "draws": 0,
@@ -8923,9 +8973,9 @@
        "games": 14
       },
       "obj": {
-       "rating": 69,
-       "beats": 0.4897,
-       "games": 10,
+       "rating": 68,
+       "beats": 0.4777,
+       "games": 14,
        "modes": {
         "bounty": {
          "value": 3.333,
@@ -8951,6 +9001,11 @@
          "value": 14.334,
          "games": 3,
          "beats": 0.6917
+        },
+        "knockout": {
+         "value": -0.275,
+         "games": 4,
+         "beats": 0.4476
         }
        }
       },
@@ -8976,25 +9031,25 @@
   "games": 141,
   "grades": {
    "#QUJL8CLUC": {
-    "S": 11,
-    "A": 28,
-    "B": 56,
-    "C": 29,
-    "D": 15
+    "S": 12,
+    "A": 29,
+    "B": 54,
+    "C": 30,
+    "D": 14
    },
    "#2QL9URJRV": {
     "S": 7,
     "A": 20,
-    "B": 53,
-    "C": 44,
-    "D": 15
+    "B": 56,
+    "C": 40,
+    "D": 16
    },
    "randoms": {
     "S": 5,
-    "A": 13,
+    "A": 14,
     "B": 51,
     "C": 52,
-    "D": 18
+    "D": 17
    }
   }
  }
