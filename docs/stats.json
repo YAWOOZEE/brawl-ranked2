@@ -2120,7 +2120,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-01T06:57:40Z",
+   "lastChecked": "2026-12-01T07:48:16Z",
    "lastError": null,
    "possibleGaps": 0
   },
@@ -3996,7 +3996,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-01T06:57:40Z",
+   "lastChecked": "2026-12-01T07:48:16Z",
    "lastError": null,
    "possibleGaps": 0
   }
@@ -7892,5 +7892,316 @@
    ],
    "new": true
   }
+ },
+ "cards": {
+  "cards": [
+   {
+    "who": "#QUJL8CLUC",
+    "games": 141,
+    "ratings": {
+     "dmg": {
+      "rating": 73,
+      "value": 17509.838,
+      "beats": 0.5674,
+      "games": 141
+     },
+     "kil": {
+      "rating": 78,
+      "value": 1.448,
+      "beats": 0.6454,
+      "games": 141
+     },
+     "sup": {
+      "rating": 75,
+      "value": 6749.933,
+      "beats": 0.5934,
+      "games": 141
+     },
+     "sur": {
+      "rating": 70,
+      "value": 1.004,
+      "beats": 0.5083,
+      "games": 141
+     },
+     "obj": {
+      "rating": 77,
+      "beats": 0.6321,
+      "games": 106,
+      "modes": {
+       "bounty": {
+        "value": 5.824,
+        "games": 34,
+        "beats": 0.6127
+       },
+       "brawlBall": {
+        "value": 0.176,
+        "games": 26,
+        "beats": 0.7051
+       },
+       "gemGrab": {
+        "value": 4.059,
+        "games": 17,
+        "beats": 0.7745
+       },
+       "heist": {
+        "value": 11716.458,
+        "games": 9,
+        "beats": 0.4444
+       },
+       "hotZone": {
+        "value": 11.175,
+        "games": 20,
+        "beats": 0.5333
+       }
+      }
+     },
+     "clu": {
+      "rating": 77,
+      "value": 0.2522,
+      "stars": 29,
+      "games": 115
+     }
+    },
+    "ovr": 75,
+    "top": [
+     {
+      "id": 16000045,
+      "name": "STU",
+      "games": 15
+     },
+     {
+      "id": 16000050,
+      "name": "GRIFF",
+      "games": 11
+     },
+     {
+      "id": 16000041,
+      "name": "LOU",
+      "games": 11
+     }
+    ],
+    "showcase": {
+     "id": 16000045,
+     "name": "STU"
+    },
+    "title": "Gojira",
+    "art": null,
+    "pins": [],
+    "profile": {
+     "name": "YAWOOZEE",
+     "nameColor": "0xfff05637",
+     "trophies": 53431,
+     "highestTrophies": 53431,
+     "totalPrestigeLevel": 23,
+     "expLevel": 154,
+     "fameTierName": "SATURNIAN FAME I",
+     "rankedRankName": "DIAMOND II",
+     "rankedElo": 3962,
+     "highestAllTimeRankedRankName": "MYTHIC I",
+     "highestAllTimeRankedElo": 6078,
+     "icon": 28001136
+    },
+    "skin": "HEADLESS RIDER STU"
+   },
+   {
+    "who": "#2QL9URJRV",
+    "games": 141,
+    "ratings": {
+     "dmg": {
+      "rating": 64,
+      "value": 13675.481,
+      "beats": 0.3983,
+      "games": 141
+     },
+     "kil": {
+      "rating": 73,
+      "value": 1.13,
+      "beats": 0.5544,
+      "games": 141
+     },
+     "sup": {
+      "rating": 82,
+      "value": 8328.006,
+      "beats": 0.7045,
+      "games": 141
+     },
+     "sur": {
+      "rating": 76,
+      "value": 0.864,
+      "beats": 0.6028,
+      "games": 141
+     },
+     "obj": {
+      "rating": 75,
+      "beats": 0.5873,
+      "games": 106,
+      "modes": {
+       "bounty": {
+        "value": 3.0,
+        "games": 34,
+        "beats": 0.4191
+       },
+       "brawlBall": {
+        "value": 0.109,
+        "games": 26,
+        "beats": 0.7051
+       },
+       "gemGrab": {
+        "value": 2.118,
+        "games": 17,
+        "beats": 0.6765
+       },
+       "heist": {
+        "value": 10451.074,
+        "games": 9,
+        "beats": 0.4259
+       },
+       "hotZone": {
+        "value": 14.753,
+        "games": 20,
+        "beats": 0.7167
+       }
+      }
+     },
+     "clu": {
+      "rating": 49,
+      "value": 0.0609,
+      "stars": 7,
+      "games": 115
+     }
+    },
+    "ovr": 69,
+    "top": [
+     {
+      "id": 16000043,
+      "name": "EDGAR",
+      "games": 23
+     },
+     {
+      "id": 16000075,
+      "name": "MICO",
+      "games": 19
+     },
+     {
+      "id": 16000069,
+      "name": "HANK",
+      "games": 17
+     }
+    ],
+    "showcase": {
+     "id": 16000043,
+     "name": "EDGAR"
+    },
+    "title": "Gojira",
+    "art": null,
+    "pins": [],
+    "profile": {
+     "name": "cozzlo",
+     "nameColor": "0xffa8e132",
+     "trophies": 31445,
+     "highestTrophies": 31459,
+     "totalPrestigeLevel": 7,
+     "expLevel": 118,
+     "fameTierName": "LUNAR FAME III",
+     "rankedRankName": "DIAMOND II",
+     "rankedElo": 3962,
+     "highestAllTimeRankedRankName": "MYTHIC I",
+     "highestAllTimeRankedElo": 5827,
+     "icon": 28001134
+    },
+    "skin": "MECHA EDGAR"
+   },
+   {
+    "who": "randoms",
+    "games": 141,
+    "ratings": {
+     "dmg": {
+      "rating": 76,
+      "value": 18045.639,
+      "beats": 0.6028,
+      "games": 141
+     },
+     "kil": {
+      "rating": 76,
+      "value": 1.291,
+      "beats": 0.604,
+      "games": 141
+     },
+     "sup": {
+      "rating": 72,
+      "value": 6096.384,
+      "beats": 0.5473,
+      "games": 141
+     },
+     "sur": {
+      "rating": 58,
+      "value": 1.525,
+      "beats": 0.3026,
+      "games": 141
+     },
+     "obj": {
+      "rating": 72,
+      "beats": 0.5409,
+      "games": 106,
+      "modes": {
+       "bounty": {
+        "value": 4.824,
+        "games": 34,
+        "beats": 0.549
+       },
+       "brawlBall": {
+        "value": 0.206,
+        "games": 26,
+        "beats": 0.7051
+       },
+       "gemGrab": {
+        "value": 1.765,
+        "games": 17,
+        "beats": 0.6373
+       },
+       "heist": {
+        "value": 7045.744,
+        "games": 9,
+        "beats": 0.2778
+       },
+       "hotZone": {
+        "value": 8.138,
+        "games": 20,
+        "beats": 0.35
+       }
+      }
+     },
+     "clu": {
+      "rating": 64,
+      "value": 0.1652,
+      "stars": 19,
+      "games": 115
+     }
+    },
+    "ovr": 70,
+    "top": [
+     {
+      "id": 16000043,
+      "name": "EDGAR",
+      "games": 14
+     },
+     {
+      "id": 16000030,
+      "name": "EMZ",
+      "games": 6
+     },
+     {
+      "id": 16000065,
+      "name": "MANDY",
+      "games": 6
+     }
+    ],
+    "showcase": {
+     "id": 16000043,
+     "name": "EDGAR"
+    }
+   }
+  ],
+  "pool": 846
  }
 }
