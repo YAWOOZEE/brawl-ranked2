@@ -486,10 +486,15 @@
   .bl-rec b { font-size: 24px; font-weight: 750; font-variant-numeric: tabular-nums; display: block; }
   .bl-rec small { color: var(--muted); font-size: 12px; }
   .bl-dist { display: grid; gap: 6px; min-width: 0; }
-  .bl-dist .row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: center; font-size: 12px; }
+  .bl-dist .row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: start; font-size: 12px; }
   .bl-dist .row > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
   .gbar { display: flex; height: 14px; border-radius: 99px; overflow: hidden; background: var(--hover); }
-  .gbar i { display: grid; place-items: center; font-style: normal; font-size: 9px; font-weight: 800; color: rgba(0, 0, 0, .7); min-width: 0; overflow: hidden; }
+  .gbar { height: 10px; }
+  .gbar i { min-width: 3px; }
+  .gcnt { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 5px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text); }
+  .gcnt span { display: inline-flex; align-items: center; gap: 4px; }
+  .gcnt b { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; font-size: 10px; font-weight: 850;
+    background: var(--gc); color: rgba(0, 0, 0, .75); }
   .bl-filters { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 10px; margin: 0 -2px 4px; -webkit-overflow-scrolling: touch; }
   .bl-filters select {
     flex: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--text); background: var(--surface);
@@ -592,6 +597,8 @@
   @media (prefers-reduced-motion: reduce) { .gr.gS::after, .gr.gS::before, .bg { animation: none !important; } .bg-more { transition: none; } }
   @media (max-width: 520px) {
     .bl-sum { grid-template-columns: 1fr; }
+    .bl-dist .row { grid-template-columns: 1fr; gap: 4px; }
+    .bl-dist { gap: 10px; }
     .vs small { display: none; }
     .vs img, .vs .ph { width: 18px; height: 18px; }
     .pl { grid-template-columns: 30px minmax(0, 1fr) auto auto; gap: 8px; }
@@ -1758,10 +1765,13 @@
       '<div class="bl-dist">' + whoList.map(function (who) {
         var c = d.grades[who] || {}, n = 0;
         "SABCD".split("").forEach(function (L) { n += c[L] || 0; });
-        return '<div class="row"><span>' + esc(whoName(who)) + '</span><div class="gbar">' + "SABCD".split("").map(function (L) {
+        // Bar shows the mix; the counts sit underneath so every grade is readable at any width.
+        return '<div class="row"><span>' + esc(whoName(who)) + '</span><div><div class="gbar">' + "SABCD".split("").map(function (L) {
           var k = c[L] || 0;
-          return k ? '<i style="flex:' + k + ";background:" + COL[L] + '" title="' + L + ": " + k + '">' + (k / n > 0.06 ? L + " " + k : "") + "</i>" : "";
-        }).join("") + "</div></div>";
+          return k ? '<i style="flex:' + k + ";background:" + COL[L] + '" title="' + L + ": " + k + '"></i>' : "";
+        }).join("") + '</div><div class="gcnt">' + "SABCD".split("").map(function (L) {
+          return '<span style="--gc:' + COL[L] + '"><b>' + L + "</b>" + (c[L] || 0) + "</span>";
+        }).join("") + "</div></div></div>";
       }).join("") + "</div>";
 
     // Filters.
