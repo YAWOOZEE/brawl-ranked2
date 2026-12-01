@@ -735,7 +735,7 @@ def solo_badges(item, team, p):
     if mode == "hotZone" and win and zone is not None and zone <= 5:
         out.append("tourist")
     stars = _mode_stat(p, "bountyStars")
-    if mode == "bounty" and win and stars is not None and stars > 10:
+    if mode == "bounty" and win and stars is not None and stars >= 15:
         out.append("smooth")
     return out
 
