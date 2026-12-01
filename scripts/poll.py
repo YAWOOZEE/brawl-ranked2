@@ -992,10 +992,27 @@ def build_records(pcfgs, tags, stores, brawler_list, now):
 # of pool games the player's average beats (a tie counts as half).
 
 CARD_WEIGHTS = {"dmg": .20, "kil": .20, "sur": .20, "obj": .15, "sup": .15, "clu": .10}
-# Objective stat per mode: (modeStat type, per minute?). Stars and gems are what you hold at
-# the end of the game, so they stay raw; the rest build up over the game.
+# Objective stat per mode: (stat, per minute?). Stars and gems are what you hold at the end of
+# the game, so they stay raw; the rest build up over the game. Knockout has no mode stat in the
+# API; its objective is eliminating without being eliminated, so it uses net kills
+# (kills - deaths) per minute.
 CARD_OBJ = {"hotZone": ("hotZoneTime", True), "bounty": ("bountyStars", False), "heist": ("safeDamage", True),
-            "brawlBall": ("goals", True), "gemGrab": ("gemsHeld", False)}
+            "brawlBall": ("goals", True), "gemGrab": ("gemsHeld", False), "knockout": ("netKills", True)}
+
+
+def obj_value(p, mode, mins):
+    """This player's objective stat for one game (None if the mode has none or it's missing)."""
+    if mode not in CARD_OBJ or not mins:
+        return None
+    kind, per_min = CARD_OBJ[mode]
+    if kind == "netKills":
+        k, d = _stat(p, "kills"), _stat(p, "deaths")
+        v = None if k is None or d is None else k - d
+    else:
+        v = _mode_stat(p, kind)
+    if v is None:
+        return None
+    return v / mins if per_min else float(v)
 CARD_TREND = timedelta(days=7)
 CARD_TREND_MIN = 5   # need at least this many recent games to show trend arrows
 
@@ -1043,12 +1060,7 @@ def _card_rows(tags, stores):
                 k, d, dmg, heal = (_stat(p, x) for x in ("kills", "deaths", "damageDealt", "healing"))
                 if None in (k, d, dmg, heal):
                     continue
-                obj = None
-                if mode in CARD_OBJ:
-                    kind, per_min = CARD_OBJ[mode]
-                    v = _mode_stat(p, kind)
-                    if v is not None:
-                        obj = v / mins if per_min else float(v)
+                obj = obj_value(p, mode, mins)
                 tag = norm_tag(p.get("tag", ""))
                 row = {"mode": mode, "dmg": dmg / mins, "kil": k / mins, "dth": d / mins, "sup": heal / mins,
                        "obj": obj, "starGame": bool(star), "star": bool(star) and norm_tag(star) == tag,
@@ -1259,13 +1271,10 @@ def _game_grade(p, mode, mins, pool_by, cfg):
         if key == "sur":
             q = 1 - q
         out[key] = {"rating": _rating(q), "value": round(v, 3)}
-    if mode in CARD_OBJ:
-        kind, per_min = CARD_OBJ[mode]
-        v = _mode_stat(p, kind)
-        vals_pool = pool_by.get("obj:" + mode)
-        if v is not None and vals_pool:
-            ov = v / mins if per_min else float(v)
-            out["obj"] = {"rating": _rating(_beats(ov, vals_pool)), "value": round(ov, 3)}
+    ov = obj_value(p, mode, mins)
+    vals_pool = pool_by.get("obj:" + mode)
+    if ov is not None and vals_pool:
+        out["obj"] = {"rating": _rating(_beats(ov, vals_pool)), "value": round(ov, 3)}
     w = cfg["weights"]
     have = [x for x in w if x in out]
     tw = sum(w[x] for x in have)

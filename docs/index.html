@@ -1698,7 +1698,7 @@
   var CARD_STATS = [["dmg", "DMG"], ["kil", "KIL"], ["sur", "SUR"], ["sup", "SUP"], ["obj", "OBJ"], ["clu", "CLU"]];
   var ROLE = { dmg: "Carry", kil: "Slayer", sur: "Survivor", sup: "Support", obj: "Objective", clu: "Clutch" };
   var ROLE_RANDOM = { dmg: "Hired Gun", kil: "Loose Cannon", sur: "Professional Hider", sup: "Free Healer", obj: "Zone Tourist", clu: "Lucky Charm" };
-  var OBJ_UNIT = { hotZone: ["s in zone/min", 1], bounty: ["stars held", 1], heist: ["safe dmg/min", 0], brawlBall: ["goals/min", 2], gemGrab: ["gems held", 1] };
+  var OBJ_UNIT = { hotZone: ["s in zone/min", 1], bounty: ["stars held", 1], heist: ["safe dmg/min", 0], brawlBall: ["goals/min", 2], gemGrab: ["gems held", 1], knockout: ["net kills/min", 2] };
   function tierOf(ovr) { return ovr >= 81 ? "special" : ovr >= 73 ? "gold" : ovr >= 65 ? "silver" : "bronze"; }
   function nameColor(c) { var m = /^0x[0-9a-f]{2}([0-9a-f]{6})$/i.exec(c || ""); return m ? "#" + m[1] : null; }
   function pct0(q) { return Math.round(q * 100) + "%"; }
@@ -1794,7 +1794,7 @@
     document.getElementById("pc-rand").innerHTML = rnd.map(function (c) { return card(c, mine.length); }).join("");
     document.getElementById("foot-cards").textContent =
       "Ratings use every tracked ranked game and update as new games come in. Each stat is per minute and compared with a pool of " +
-      cd.pool + " player-games (everyone in our games, both teams). OBJ compares each mode only with the same mode; Knockout has no objective. " +
+      cd.pool + " player-games (everyone in our games, both teams). OBJ compares each mode only with the same mode; Knockout's objective is net kills (kills − deaths) per minute. " +
       "CLU is Star Player rate (40% or more = 99). Tier: Bronze to 64, Silver 65–72, Gold 73–80, Special 81+. Arrows: last 7 days vs all-time.";
 
     if (renderCards.wired) return;
