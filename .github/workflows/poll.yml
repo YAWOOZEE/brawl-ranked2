@@ -9,7 +9,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["config.json", "docs/**", "scripts/**", ".github/workflows/**"]
+    paths: ["config.json", "cards.json", "docs/**", "scripts/**", ".github/workflows/**"]
 
 permissions:
   contents: write   # commit new battles

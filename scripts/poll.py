@@ -34,6 +34,7 @@ NAMES = ROOT / "data" / "players.json"
 BRAWLERS = ROOT / "data" / "brawlers.json"
 STATE = ROOT / "data" / "poll-state.json"
 STATS = ROOT / "docs" / "stats.json"
+CARDS = ROOT / "cards.json"
 
 API_BASE = os.environ.get("BS_API_BASE", "https://bsproxy.royaleapi.dev/v1").rstrip("/")
 RANKED_TYPE = "soloRanked"
@@ -181,27 +182,47 @@ def refresh_brawlers(key):
         return current
 
 
+PROFILE_EVERY = timedelta(hours=3)
+PROFILE_FIELDS = ("name", "nameColor", "trophies", "highestTrophies", "totalPrestigeLevel", "expLevel", "fameTierName",
+                  "rankedRankName", "rankedElo", "highestAllTimeRankedRankName", "highestAllTimeRankedElo")
+
+
+def profile_summary(prof):
+    """The parts of a player's profile the site shows (cards, tab labels)."""
+    out = {k: prof.get(k) for k in PROFILE_FIELDS if prof.get(k) is not None}
+    icon = (prof.get("icon") or {}).get("id")
+    if icon:
+        out["icon"] = icon
+    # Equipped skin per brawler id (names only; the API has no skin art).
+    out["skins"] = {str(b["id"]): (b.get("skin") or {}).get("name") for b in prof.get("brawlers") or []
+                    if b.get("id") and (b.get("skin") or {}).get("name")}
+    return out
+
+
 def refresh_names(tags, key):
-    """Current in-game names from each player's profile (tab labels). Refreshed daily, or
-    when a player is added; a failed lookup keeps the old name."""
+    """Current in-game names and profile info (tab labels, player cards). Refreshed every few
+    hours, or when a player is added; a failed lookup keeps the old data."""
     current = read_json(NAMES, {})
     names = dict(current.get("names") or {})
+    profiles = dict(current.get("profiles") or {})
     fetched = current.get("fetchedAt")
-    due = not fetched or now_utc() - parse_iso(fetched) >= timedelta(days=1) or any(t not in names for t in tags)
+    due = (not fetched or now_utc() - parse_iso(fetched) >= PROFILE_EVERY
+           or any(t not in names or t not in profiles for t in tags))
     if not due or not key:
-        return names
+        return names, profiles
     ok = False
     for tag in tags:
         try:
             prof = api_get("/players/%s" % urllib.parse.quote(tag, safe=""), key, attempts=2)
             if prof.get("name"):
                 names[tag] = prof["name"]
+                profiles[tag] = profile_summary(prof)
                 ok = True
         except FetchError as e:
-            log("warning", "Profile lookup for %s failed, keeping old name: %s" % (tag, e))
+            log("warning", "Profile lookup for %s failed, keeping old data: %s" % (tag, e))
     if ok:
-        write_if_changed(NAMES, {"fetchedAt": iso(now_utc()), "names": names})
-    return names
+        write_if_changed(NAMES, {"fetchedAt": iso(now_utc()), "names": names, "profiles": profiles})
+    return names, profiles
 
 
 # ---------- storage ----------
@@ -962,6 +983,175 @@ def build_records(pcfgs, tags, stores, brawler_list, now):
             for rid, top in recs.items()}
 
 
+# ---------- player cards ----------
+# Ratings: every stat per minute of game time, compared with a pool of every player-game in
+# every tracked game (both teams). rating = 40 + 59 x percentile, where percentile is the share
+# of pool games the player's average beats (a tie counts as half).
+
+CARD_WEIGHTS = {"dmg": .20, "kil": .20, "sur": .20, "obj": .15, "clu": .15, "sup": .10}
+# Objective stat per mode: (modeStat type, per minute?). Stars and gems are what you hold at
+# the end of the game, so they stay raw; the rest build up over the game.
+CARD_OBJ = {"hotZone": ("hotZoneTime", True), "bounty": ("bountyStars", False), "heist": ("safeDamage", True),
+            "brawlBall": ("goals", True), "gemGrab": ("gemsHeld", False)}
+CARD_TREND = timedelta(days=7)
+CARD_TREND_MIN = 5   # need at least this many recent games to show trend arrows
+
+
+def _rating(q):
+    return int(round(40 + 59 * q))
+
+
+def _beats(v, vals):
+    if not vals:
+        return None
+    lt = sum(1 for x in vals if x < v)
+    eq = sum(1 for x in vals if x == v)
+    return (lt + 0.5 * eq) / len(vals)
+
+
+def _card_rows(tags, stores):
+    """(pool rows, rows per group). Group: each tracked tag, plus 'randoms' (third in duo games)."""
+    games = {}
+    for t in tags:
+        for item in stores.get(t, []):
+            b = item.get("battle") or {}
+            if b.get("type") == RANKED_TYPE and b.get("result") in RESULTS and item.get("battleTime"):
+                games.setdefault(item["battleTime"], item)
+    a, b2 = (tags[0], tags[1]) if len(tags) >= 2 else (tags[0], None)
+    pool, groups = [], {t: [] for t in tags[:2]}
+    if b2:
+        groups["randoms"] = []
+    for bt, item in games.items():
+        b = item.get("battle") or {}
+        dur = b.get("duration")
+        if not isinstance(dur, int) or dur <= 0:
+            continue
+        mins = dur / 60.0
+        mode = (item.get("event") or {}).get("mode") or b.get("mode")
+        star = (b.get("starPlayer") or {}).get("tag")
+        when = parse_battle_time(bt)
+        for team in b.get("teams") or []:
+            tags_here = {norm_tag(p.get("tag", "")) for p in team}
+            duo = b2 is not None and a in tags_here and b2 in tags_here
+            for p in team:
+                k, d, dmg, heal = (_stat(p, x) for x in ("kills", "deaths", "damageDealt", "healing"))
+                if None in (k, d, dmg, heal):
+                    continue
+                obj = None
+                if mode in CARD_OBJ:
+                    kind, per_min = CARD_OBJ[mode]
+                    v = _mode_stat(p, kind)
+                    if v is not None:
+                        obj = v / mins if per_min else float(v)
+                tag = norm_tag(p.get("tag", ""))
+                row = {"mode": mode, "dmg": dmg / mins, "kil": k / mins, "dth": d / mins, "sup": heal / mins,
+                       "obj": obj, "starGame": bool(star), "star": bool(star) and norm_tag(star) == tag,
+                       "when": when, "brawler": p.get("brawler") or {}}
+                pool.append(row)
+                if tag in groups:
+                    groups[tag].append(row)
+                elif duo:
+                    groups["randoms"].append(row)
+    return pool, groups
+
+
+def _card_ratings(rows, pool, pool_by):
+    """Ratings for a set of player-games. Returns {stat: {rating, value, beats, games}} and overall."""
+    if not rows:
+        return None, None
+    out = {}
+    n = len(rows)
+    for key, src in (("dmg", "dmg"), ("kil", "kil"), ("sup", "sup"), ("sur", "dth")):
+        avg = sum(r[src] for r in rows) / n
+        q = _beats(avg, pool_by[src])
+        if key == "sur":
+            q = 1 - q   # fewer deaths per minute is better
+        out[key] = {"rating": _rating(q), "value": round(avg, 3), "beats": round(q, 4), "games": n}
+    by_mode = {}
+    for r in rows:
+        if r["obj"] is not None:
+            by_mode.setdefault(r["mode"], []).append(r["obj"])
+    if by_mode:
+        w = sum(len(v) for v in by_mode.values())
+        q = sum(_beats(sum(v) / len(v), pool_by["obj:" + m]) * len(v) for m, v in by_mode.items()) / w
+        out["obj"] = {"rating": _rating(q), "beats": round(q, 4), "games": w,
+                      "modes": {m: {"value": round(sum(v) / len(v), 3), "games": len(v),
+                                    "beats": round(_beats(sum(v) / len(v), pool_by["obj:" + m]), 4)}
+                                for m, v in sorted(by_mode.items())}}
+    sg = sum(1 for r in rows if r["starGame"])
+    if sg:
+        sp = sum(1 for r in rows if r["star"])
+        rate = sp / sg
+        out["clu"] = {"rating": int(round(40 + 59 * min(rate / 0.40, 1))), "value": round(rate, 4),
+                      "stars": sp, "games": sg}
+    have = [k for k in CARD_WEIGHTS if k in out]
+    total_w = sum(CARD_WEIGHTS[k] for k in have)
+    ovr = int(round(sum(out[k]["rating"] * CARD_WEIGHTS[k] for k in have) / total_w)) if total_w else None
+    return out, ovr
+
+
+def _norm_brawler(name, brawler_list):
+    n = norm_name(name or "")
+    for b in brawler_list:
+        if norm_name(b.get("name", "")) == n:
+            return {"id": b["id"], "name": b["name"]}
+    return None
+
+
+def build_cards(tags, stores, brawler_list, profiles, now):
+    cfg = (read_json(CARDS, {}) or {}).get("players") or {}
+    cfg = {norm_tag(k): v for k, v in cfg.items() if isinstance(v, dict)}
+    pool, groups = _card_rows(tags, stores)
+    pool_by = {k: [r[k] for r in pool] for k in ("dmg", "kil", "sup", "dth")}
+    for m in CARD_OBJ:
+        pool_by["obj:" + m] = [r["obj"] for r in pool if r["mode"] == m and r["obj"] is not None]
+    cut = now - CARD_TREND
+    cards = []
+    for who, rows in groups.items():
+        ratings, ovr = _card_ratings(rows, pool, pool_by)
+        if ratings is None:
+            continue
+        counts = {}
+        for r in rows:
+            br = r["brawler"]
+            key = br.get("id") or br.get("name")
+            c = counts.setdefault(key, {"id": br.get("id"), "name": br.get("name"), "games": 0})
+            c["games"] += 1
+        top = sorted(counts.values(), key=lambda c: (-c["games"], c["name"] or ""))
+        card = {"who": who, "games": len(rows), "ratings": ratings, "ovr": ovr, "top": top[:3],
+                "showcase": {"id": top[0]["id"], "name": top[0]["name"]} if top else None}
+        # Trend: last 7 days vs all-time, only once there is older data to compare against.
+        recent = [r for r in rows if r["when"] >= cut]
+        if who != "randoms" and len(recent) >= CARD_TREND_MIN and len(recent) < len(rows):
+            rr, rovr = _card_ratings(recent, pool, pool_by)
+            card["trend"] = dict({k: v["rating"] - ratings[k]["rating"] for k, v in rr.items() if k in ratings},
+                                 ovr=rovr - ovr, games=len(recent))
+        if who != "randoms":
+            c = cfg.get(who, {})
+            pick = _norm_brawler(c.get("brawler"), brawler_list) if c.get("brawler") else None
+            if pick:
+                card["showcase"] = pick
+            pins = []
+            for pin in (c.get("pins") or [])[:2]:
+                if not isinstance(pin, str) or not pin.strip():
+                    continue
+                if "/" in pin or "." in pin:
+                    pins.append({"src": pin.strip()})
+                else:
+                    br = _norm_brawler(pin, brawler_list)
+                    if br:
+                        pins.append({"brawler": br})
+            card.update(title=c.get("title") or "", art=(c.get("art") or "").strip() or None, pins=pins,
+                        profile=profiles.get(who))
+            prof = profiles.get(who) or {}
+            if card["showcase"] and (prof.get("skins") or {}).get(str(card["showcase"]["id"])):
+                card["skin"] = prof["skins"][str(card["showcase"]["id"])]
+            if card.get("profile"):
+                card["profile"] = {k: v for k, v in card["profile"].items() if k != "skins"}
+        cards.append(card)
+    return {"cards": cards, "pool": len(pool)}
+
+
 # ---------- main ----------
 
 def player_configs(config):
@@ -1059,7 +1249,7 @@ def main():
                     log("notice", "%s: %d ranked game(s) filled in from %s's log" % (tag, n, other))
 
     brawler_list = refresh_brawlers(key).get("items", [])
-    names = refresh_names(tags, key)
+    names, profiles = refresh_names(tags, key)
     players = []
     for pcfg, tag in zip(pcfgs, tags):
         st = state["players"][tag]
@@ -1074,6 +1264,7 @@ def main():
         stats["duo"] = build_duo(tags[0], tags[1], stores)
     stats["badges"] = build_badges(tags, stores)
     stats["records"] = build_records(pcfgs, tags, stores, brawler_list, started)
+    stats["cards"] = build_cards(tags, stores, brawler_list, profiles, started)
 
     old = read_json(STATS, {})
     olds = old.get("players") or []

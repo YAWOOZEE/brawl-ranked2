@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ranked Stats</title>
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f6f6f4;
@@ -356,7 +359,126 @@
   @media (prefers-reduced-motion: reduce) { .plq, .newtag { animation: none !important; } .plate:hover::after { transition: none; } }
   @media (max-width: 520px) {
     .rshelf { grid-template-columns: minmax(0, 1fr); padding: 10px; }
+    .tabs.views { display: grid; grid-template-columns: repeat(3, 1fr); }
     .tabs.views button { font-size: 13px; padding: 8px 4px; }
+  }
+  /* ---------- Player cards ---------- */
+  .cardsrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; margin: 6px 0 26px; }
+  .cardsrow.small { margin-top: 0; }
+  .pc-wrap { width: min(var(--cw, 300px), 100%); perspective: 1100px; container-type: inline-size; }
+  .pc-cap { text-align: center; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .pc {
+    position: relative; width: 100%; aspect-ratio: 300 / 468; cursor: pointer; transform-style: preserve-3d;
+    transition: transform .6s cubic-bezier(.2, .8, .2, 1); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    animation: pcin .7s cubic-bezier(.2, .9, .3, 1.15) backwards; animation-delay: var(--d, 0s);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pc.tilting { transition: transform .08s linear; }
+  .pc:focus-visible { outline: none; }
+  .pc:focus-visible .face { box-shadow: 0 0 0 3px var(--accent); }
+  .pc .flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, .9, .3, 1); }
+  .pc.flipped .flip { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    clip-path: polygon(10% 0, 90% 0, 100% 6%, 100% 90%, 50% 100%, 0 90%, 0 6%);
+    background: var(--rim); padding: 7px; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .45));
+  }
+  .face.back { transform: rotateY(180deg); }
+  .face > .in {
+    position: relative; height: 100%; overflow: hidden; color: var(--ink);
+    clip-path: polygon(10% 0, 90% 0, 100% 6%, 100% 90%, 50% 100%, 0 90%, 0 6%);
+    background: var(--metal);
+  }
+  /* Rays + fine grain behind everything. */
+  .face > .in::before {
+    content: ""; position: absolute; inset: -20%; pointer-events: none; opacity: var(--rays, .18);
+    background: repeating-conic-gradient(from 0deg at 70% 30%, rgba(255, 255, 255, .55) 0deg 4deg, transparent 4deg 12deg);
+    mask-image: radial-gradient(circle at 70% 30%, #000, transparent 70%); -webkit-mask-image: radial-gradient(circle at 70% 30%, #000, transparent 70%);
+  }
+  .face.front > .in::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+    background: linear-gradient(180deg, transparent 52%, rgba(0, 0, 0, .1) 100%);
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .35), inset 0 0 22px rgba(0, 0, 0, .18);
+  }
+  /* Moving sheen (follows the pointer; drifts on its own for gold and up). */
+  .shine {
+    position: absolute; inset: 0; pointer-events: none; z-index: 5; mix-blend-mode: overlay;
+    background: linear-gradient(115deg, transparent calc(var(--mx, 30%) - 25%), rgba(255, 255, 255, .75) var(--mx, 30%), transparent calc(var(--mx, 30%) + 25%));
+    opacity: .55; transition: opacity .3s;
+  }
+  .holo {
+    position: absolute; inset: 0; pointer-events: none; z-index: 4; mix-blend-mode: color-dodge; opacity: .38;
+    background: repeating-linear-gradient(120deg, #ff6b9b 0%, #ffd36b 8%, #7dffb0 16%, #6bc7ff 24%, #c08bff 32%, #ff6b9b 40%);
+    background-size: 300% 300%; background-position: var(--mx, 30%) var(--my, 30%);
+    mask-image: linear-gradient(160deg, #000 10%, transparent 55%, #000 95%); -webkit-mask-image: linear-gradient(160deg, #000 10%, transparent 55%, #000 95%);
+  }
+
+  .t-bronze { --rim: linear-gradient(160deg, #f3c39a, #7a3f17 40%, #e0a170 70%, #5c2c0c); --metal: linear-gradient(165deg, #f2c49c 0%, #cf8b58 38%, #9a5427 72%, #c98a5d 100%); --ink: #2a1406; --rays: .12; }
+  .t-silver { --rim: linear-gradient(160deg, #ffffff, #8b939d 40%, #e6eaef 70%, #6b737d); --metal: linear-gradient(165deg, #fbfcfd 0%, #d4d9df 36%, #a3abb5 70%, #dfe3e8 100%); --ink: #1d232b; --rays: .2; }
+  .t-gold { --rim: linear-gradient(160deg, #fff6c4, #a8740a 38%, #ffe082 66%, #7a5204); --metal: linear-gradient(165deg, #fff3b8 0%, #f4cf5a 30%, #d6a224 62%, #f7dc80 100%); --ink: #3a2700; --rays: .26; }
+  .t-special {
+    --rim: linear-gradient(160deg, #ffe9a8, #6a3cff 35%, #29e3ff 60%, #ff4fb8 85%); --ink: #fff7df; --rays: .3;
+    --metal: radial-gradient(120% 80% at 70% 20%, #5a2fd6 0%, #2a1470 45%, #120a33 100%);
+  }
+  .t-special .ovr, .t-special .rt b { text-shadow: 0 0 12px rgba(255, 220, 120, .55); }
+  @media (hover: none) {
+    .t-gold .shine, .t-special .shine { animation: drift 5s ease-in-out infinite; }
+    .t-special .holo { animation: holo 7s linear infinite; }
+  }
+
+  .pc-art { position: absolute; right: -4%; top: 5%; width: 76%; height: 49%; display: flex; align-items: flex-end; justify-content: center; z-index: 1; }
+  .pc-art img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .4)); }
+  .pc-left { position: absolute; left: 9%; top: 8%; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 26%; }
+  .ovr { font: 800 18cqw/0.9 "Barlow Condensed", system-ui, sans-serif; letter-spacing: -.02em; }
+  .role { font: 700 4cqw/1.1 "Barlow Condensed", system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; text-align: center; }
+  .pc-left hr { width: 70%; border: 0; border-top: 1.5px solid currentColor; opacity: .35; margin: 3px 0; }
+  .pc-icon { width: 12.6cqw; height: 12.6cqw; border-radius: 8px; box-shadow: 0 0 0 2px rgba(0, 0, 0, .25), 0 3px 6px rgba(0, 0, 0, .3); background: rgba(0, 0, 0, .15); }
+  .pc-pin { width: 10cqw; height: 10cqw; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
+  .pc-trend { font: 700 4.3cqw "Barlow Condensed", system-ui, sans-serif; }
+  .up { color: #0f8a3c; } .down { color: #c2271b; }
+  .t-special .up { color: #6dffa0; } .t-special .down { color: #ff7d6e; }
+  .pc-nm { position: absolute; left: 6%; right: 6%; top: 55%; z-index: 3; text-align: center; }
+  .pc-name {
+    font: 800 9.3cqw/1 "Barlow Condensed", system-ui, sans-serif; letter-spacing: .01em; text-transform: uppercase;
+    color: var(--nc, #fff); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 2px 4px 3px;
+    text-shadow: 1.5px 0 0 #111, -1.5px 0 0 #111, 0 1.5px 0 #111, 0 -1.5px 0 #111, 1px 1px 0 #111, -1px -1px 0 #111, 1px -1px 0 #111, -1px 1px 0 #111, 0 3px 0 rgba(0, 0, 0, .45);
+  }
+  .pc-title { font: 600 italic 4.3cqw/1.2 "Barlow Condensed", system-ui, sans-serif; opacity: .8; margin-top: 2px; min-height: 1.2em; }
+  .pc-stats {
+    position: absolute; left: 12%; right: 12%; top: 67.5%; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; column-gap: 4.6cqw;
+    border-top: 1.5px solid rgba(0, 0, 0, .2); padding-top: 2cqw;
+  }
+  .t-special .pc-stats { border-top-color: rgba(255, 255, 255, .25); }
+  .rt { display: flex; align-items: baseline; gap: 2cqw; font: 600 5.3cqw/1.35 "Barlow Condensed", system-ui, sans-serif; }
+  .rt b { font-weight: 800; font-size: 6.3cqw; min-width: 1.4em; font-variant-numeric: tabular-nums; }
+  .rt span { letter-spacing: .06em; opacity: .85; }
+  .rt i { font-style: normal; font-size: 3.4cqw; margin-left: auto; }
+  .pc-top { position: absolute; left: 0; right: 0; bottom: 4.2%; z-index: 3; display: flex; justify-content: center; gap: 2.6cqw; }
+  .pc-top span { display: flex; flex-direction: column; align-items: center; font: 700 3.4cqw "Barlow Condensed", system-ui, sans-serif; opacity: .9; }
+  .pc-top img, .pc-top .ph { width: 8cqw; height: 8cqw; border-radius: 6px; object-fit: cover; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .25); background: rgba(0, 0, 0, .15); }
+  .pc-top .ph { display: grid; place-items: center; font-size: 10px; }
+  .pc-flipme { position: absolute; right: 9%; top: 8.5%; z-index: 3; font: 700 3.4cqw "Barlow Condensed", system-ui, sans-serif; letter-spacing: .08em; opacity: .55; }
+
+  .face.back .in { padding: 7.3cqw 6.6cqw 11cqw; display: flex; flex-direction: column; font-family: "Barlow Condensed", system-ui, sans-serif; }
+  .face.back h4 { margin: 1cqw 0 2.6cqw; text-align: center; font-size: 5.7cqw; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .bk { position: relative; z-index: 3; display: grid; grid-template-columns: 11cqw 1fr auto; gap: 0 2.6cqw; font-size: 4.3cqw; line-height: 1.25; }
+  .bk b { font-weight: 800; }
+  .bk em { font-style: normal; opacity: .75; text-align: right; font-variant-numeric: tabular-nums; }
+  .bk small { grid-column: 2 / 4; font-size: 3.6cqw; opacity: .72; margin-top: -1px; }
+  .bk-prof { position: relative; z-index: 3; margin-top: 8px; padding-top: 6px; border-top: 1.5px solid rgba(0, 0, 0, .18);
+    display: grid; grid-template-columns: 1fr auto; gap: 0 2.6cqw; font-size: 4.2cqw; line-height: 1.3; }
+  .t-special .bk-prof { border-top-color: rgba(255, 255, 255, .25); }
+  .bk-prof span:nth-child(even) { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bk-how { position: relative; z-index: 3; margin-top: auto; font-size: 3.5cqw; line-height: 1.25; opacity: .72; text-align: center; padding: 0 6px; }
+  .cards-foot { text-align: center; max-width: 640px; margin: 4px auto 0; }
+
+  @keyframes pcin { from { opacity: 0; transform: translateY(18px) rotateY(-25deg) scale(.92); } to { opacity: 1; } }
+  @property --mx { syntax: '<percentage>'; inherits: true; initial-value: 30%; }
+  @keyframes drift { 0%, 100% { --mx: 10%; } 50% { --mx: 90%; } }
+  @keyframes holo { to { background-position: 300% 300%; } }
+  @media (prefers-reduced-motion: reduce) { .pc, .shine, .holo { animation: none !important; } .pc, .pc .flip { transition: none; } }
+  @media (max-width: 420px) {
+    .cardsrow { gap: 22px; }
   }
 </style>
 </head>
@@ -370,6 +492,7 @@
       <button type="button" role="tab" data-view="duo" aria-selected="false">Duo</button>
       <button type="button" role="tab" data-view="badges" aria-selected="false" hidden>Badges</button>
       <button type="button" role="tab" data-view="records" aria-selected="false" hidden>Records</button>
+      <button type="button" role="tab" data-view="cards" aria-selected="false" hidden>Cards</button>
     </div>
   </header>
 
@@ -572,6 +695,12 @@
     <div class="rshelf" id="rs-brawler"></div>
     <p class="foot" id="foot-records"></p>
     <div class="bpop" id="rpop" role="dialog" hidden></div>
+  </div>
+
+  <div id="view-cards" hidden>
+    <div class="cardsrow" id="pc-main"></div>
+    <div class="cardsrow small" id="pc-rand"></div>
+    <p class="foot cards-foot" id="foot-cards"></p>
   </div>
 </main>
 
@@ -786,13 +915,13 @@
   function parseHash() {
     var h = location.hash.slice(1).split("/");
     if (SUBS.player.indexOf(h[0]) >= 0) return { view: "me", sub: h[0] };
-    if (h[0] === "badges" || h[0] === "records") return { view: h[0], sub: null };
+    if (h[0] === "badges" || h[0] === "records" || h[0] === "cards") return { view: h[0], sub: null };
     var view = ["me", "partner", "duo"].indexOf(h[0]) >= 0 ? h[0] : "me";
     var subs = view === "duo" ? SUBS.duo : SUBS.player;
     return { view: view, sub: subs.indexOf(h[1]) >= 0 ? h[1] : subs[0] };
   }
   function writeHash() {
-    if (route.view === "badges" || route.view === "records") { try { history.replaceState(null, "", "#" + route.view); } catch (e) {} return; }
+    if (route.view === "badges" || route.view === "records" || route.view === "cards") { try { history.replaceState(null, "", "#" + route.view); } catch (e) {} return; }
     var first = route.view === "duo" ? "pairs" : "brawlers";
     var h = route.view === "me" && route.sub === "brawlers" ? "" : "#" + route.view + (route.sub === first ? "" : "/" + route.sub);
     try { history.replaceState(null, "", h || location.pathname + location.search); } catch (e) {}
@@ -803,15 +932,16 @@
     });
   }
   function show() {
-    var duo = route.view === "duo", badges = route.view === "badges", records = route.view === "records";
+    var duo = route.view === "duo", badges = route.view === "badges", records = route.view === "records", cards = route.view === "cards";
     selectButtons("views", "view", route.view);
-    document.getElementById("view-player").hidden = duo || badges || records;
+    document.getElementById("view-player").hidden = duo || badges || records || cards;
+    document.getElementById("view-cards").hidden = !cards;
     document.getElementById("view-duo").hidden = !duo;
     document.getElementById("view-badges").hidden = !badges;
     document.getElementById("view-records").hidden = !records;
     if (!badges && renderBadges.close) renderBadges.close();
     if (!records && renderRecords.close) renderRecords.close();
-    if (badges || records) return;
+    if (badges || records || cards) return;
     var subs = duo ? SUBS.duo : SUBS.player;
     selectButtons(duo ? "duotabs" : "subtabs", "tab", route.sub);
     subs.forEach(function (t) { document.getElementById("tab-" + t).hidden = t !== route.sub; });
@@ -819,9 +949,9 @@
   }
   document.querySelectorAll("#views button").forEach(function (b) {
     b.addEventListener("click", function () {
-      var v = b.dataset.view, kind = function (x) { return x === "duo" || x === "badges" || x === "records" ? x : "player"; };
+      var v = b.dataset.view, kind = function (x) { return x === "duo" || x === "badges" || x === "records" || x === "cards" ? x : "player"; };
       var keepSub = kind(v) === kind(route.view) && route.sub;
-      route = { view: v, sub: v === "badges" || v === "records" ? null : keepSub ? route.sub : (v === "duo" ? "pairs" : "brawlers") };
+      route = { view: v, sub: v === "badges" || v === "records" || v === "cards" ? null : keepSub ? route.sub : (v === "duo" ? "pairs" : "brawlers") };
       show(); writeHash();
     });
   });
@@ -1317,6 +1447,145 @@
     window.addEventListener("resize", close);
   }
 
+  // ---------- Player cards ----------
+  // Ratings come from stats.json (scripts/poll.py, build_cards). Title, showcased brawler, art and
+  // pins come from cards.json at the top of the project.
+  var CARD_STATS = [["dmg", "DMG"], ["kil", "KIL"], ["sur", "SUR"], ["sup", "SUP"], ["obj", "OBJ"], ["clu", "CLU"]];
+  var ROLE = { dmg: "Carry", kil: "Slayer", sur: "Survivor", sup: "Support", obj: "Objective", clu: "Clutch" };
+  var ROLE_RANDOM = { dmg: "Hired Gun", kil: "Loose Cannon", sur: "Professional Hider", sup: "Free Healer", obj: "Zone Tourist", clu: "Lucky Charm" };
+  var OBJ_UNIT = { hotZone: ["s in zone/min", 1], bounty: ["stars held", 1], heist: ["safe dmg/min", 0], brawlBall: ["goals/min", 2], gemGrab: ["gems held", 1] };
+  function tierOf(ovr) { return ovr >= 81 ? "special" : ovr >= 73 ? "gold" : ovr >= 65 ? "silver" : "bronze"; }
+  function nameColor(c) { var m = /^0x[0-9a-f]{2}([0-9a-f]{6})$/i.exec(c || ""); return m ? "#" + m[1] : null; }
+  function pct0(q) { return Math.round(q * 100) + "%"; }
+  function rankName(n) { return title(n).replace(/\b(I{1,3}|Iv|V)\b/gi, function (m) { return m.toUpperCase(); }); }
+
+  function renderCards(cd, players) {
+    var names = {};
+    players.forEach(function (p) { names[p.player] = p.name; });
+    function roleOf(c) {
+      var best = null;
+      CARD_STATS.forEach(function (s) { var r = c.ratings[s[0]]; if (r && (!best || r.rating > c.ratings[best].rating)) best = s[0]; });
+      return (c.who === "randoms" ? ROLE_RANDOM : ROLE)[best] || "";
+    }
+    function art(c) {
+      var sc = c.showcase || {};
+      var fallback = sc.id ? "https://cdn.brawlify.com/brawlers/borderless/" + sc.id + ".png" : "";
+      var src = c.art ? c.art : sc.id ? "https://cdn.brawlify.com/brawlers/model/" + sc.id + ".png" : fallback;
+      return src ? '<img src="' + esc(src) + '" alt="' + esc(title(sc.name || "")) + '" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src=\'' + fallback + '\'}">' : "";
+    }
+    function trendMark(c, k) {
+      var d = c.trend && c.trend[k];
+      if (!d) return "";
+      return '<i class="' + (d > 0 ? "up" : "down") + '" title="Last 7 days vs all-time: ' + (d > 0 ? "+" : "") + d + '">' + (d > 0 ? "▲" : "▼") + Math.abs(d) + "</i>";
+    }
+    function front(c, rand) {
+      var prof = c.profile || {}, nm = rand ? "The Random" : (prof.name || names[c.who] || c.who);
+      var nc = rand ? null : nameColor(prof.nameColor);
+      var left = '<div class="ovr">' + c.ovr + '</div><div class="role">' + esc(roleOf(c)) + "</div>";
+      if (c.trend && c.trend.ovr) left += '<div class="pc-trend ' + (c.trend.ovr > 0 ? "up" : "down") + '">' + (c.trend.ovr > 0 ? "▲" : "▼") + Math.abs(c.trend.ovr) + "</div>";
+      if (!rand) {
+        left += "<hr>";
+        if (prof.icon) left += '<img class="pc-icon" src="https://cdn.brawlify.com/profile-icons/regular/' + prof.icon + '.png" alt="" onerror="this.remove()">';
+        (c.pins || []).forEach(function (p) {
+          var src = p.src || (p.brawler ? "https://cdn.brawlify.com/brawlers/emoji/" + p.brawler.id + ".png" : "");
+          if (src) left += '<img class="pc-pin" src="' + esc(src) + '" alt="" onerror="this.remove()">';
+        });
+      }
+      var stats = CARD_STATS.map(function (s) {
+        var r = c.ratings[s[0]];
+        return '<div class="rt"><b>' + (r ? r.rating : "–") + "</b><span>" + s[1] + "</span>" + trendMark(c, s[0]) + "</div>";
+      });
+      // Two columns read down: DMG KIL SUR | SUP OBJ CLU
+      var grid = [stats[0], stats[3], stats[1], stats[4], stats[2], stats[5]].join("");
+      var top = (c.top || []).map(function (b) {
+        var t = title(b.name || "?");
+        return '<span title="' + esc(t) + ": " + b.games + ' games">' + (b.id ? '<img src="https://cdn.brawlify.com/brawlers/borderless/' + b.id + '.png" alt="">' : '<span class="ph">' + esc(t[0]) + "</span>") + b.games + "</span>";
+      }).join("");
+      return '<div class="face front"><div class="in">' + (tierOf(c.ovr) === "special" ? '<div class="holo"></div>' : "") + '<div class="shine"></div>' +
+        '<div class="pc-art">' + art(c) + '</div><div class="pc-left">' + left + '</div><div class="pc-flipme">TAP ↻</div>' +
+        '<div class="pc-nm"><div class="pc-name"' + (nc ? ' style="--nc:' + nc + '"' : "") + ">" + esc(nm) + '</div><div class="pc-title">' +
+        esc(rand ? "Random third · " + c.games + " games" : c.title || "") + "</div></div>" +
+        '<div class="pc-stats">' + grid + '</div><div class="pc-top">' + top + "</div></div></div>";
+    }
+    function back(c, rand) {
+      var R = c.ratings, prof = c.profile || {}, rows = [];
+      function row(k, main, sub) {
+        var r = R[k];
+        rows.push("<b>" + (r ? r.rating : "–") + "</b><span>" + k.toUpperCase() + " · " + main + "</span><em>" + (r && r.beats != null ? "beats " + pct0(r.beats) : "") + "</em>" + (sub ? "<small>" + sub + "</small>" : ""));
+      }
+      if (R.dmg) row("dmg", kText(R.dmg.value) + " dmg/min");
+      if (R.kil) row("kil", R.kil.value.toFixed(2) + " kills/min");
+      if (R.sur) row("sur", R.sur.value.toFixed(2) + " deaths/min");
+      if (R.sup) row("sup", kText(R.sup.value) + " healing/min");
+      if (R.obj) row("obj", R.obj.games + " objective games", Object.keys(R.obj.modes).map(function (m) {
+        var x = R.obj.modes[m], u = OBJ_UNIT[m] || ["", 1];
+        return modeName(m) + " " + (u[1] === 0 ? kText(x.value) : x.value.toFixed(u[1])) + " " + u[0] + " (" + pct0(x.beats) + ")";
+      }).join(" · "));
+      if (R.clu) rows.push("<b>" + R.clu.rating + "</b><span>CLU · " + pct0(R.clu.value) + " Star Player</span><em>" + R.clu.stars + "/" + R.clu.games + "</em>");
+      var p = [];
+      if (!rand && c.profile) {
+        if (prof.trophies != null) p.push("<span>Trophies</span><span>" + prof.trophies.toLocaleString() + (prof.highestTrophies ? " (best " + prof.highestTrophies.toLocaleString() + ")" : "") + "</span>");
+        if (prof.rankedRankName) p.push("<span>Ranked now</span><span>" + esc(rankName(prof.rankedRankName)) + (prof.rankedElo != null ? " · " + prof.rankedElo.toLocaleString() : "") + "</span>");
+        if (prof.highestAllTimeRankedRankName) p.push("<span>Ranked best</span><span>" + esc(rankName(prof.highestAllTimeRankedRankName)) + (prof.highestAllTimeRankedElo != null ? " · " + prof.highestAllTimeRankedElo.toLocaleString() : "") + "</span>");
+        if (prof.totalPrestigeLevel != null) p.push("<span>Total prestige</span><span>" + prof.totalPrestigeLevel + "</span>");
+        if (prof.expLevel) p.push("<span>Level</span><span>" + prof.expLevel + (prof.fameTierName ? " · " + esc(rankName(prof.fameTierName)) : "") + "</span>");
+      }
+      if (c.skin) p.push("<span>Showcase</span><span>" + esc(title(c.skin)) + "</span>");
+      p.push("<span>Games rated</span><span>" + c.games + "</span>");
+      var nm = rand ? "The Random" : ((c.profile || {}).name || names[c.who]);
+      return '<div class="face back"><div class="in"><div class="shine"></div><h4>' + esc(nm) + " · " + c.ovr + '</h4><div class="bk">' + rows.join("") + "</div>" +
+        '<div class="bk-prof">' + p.join("") + "</div>" +
+        '<div class="bk-how">Each stat is per minute, compared with every player in our tracked ranked games (both teams). Rating = 40 + 59 × share of games beaten. Overall: DMG, KIL, SUR 20% · OBJ, CLU 15% · SUP 10%.</div></div></div>';
+    }
+    function card(c, i) {
+      var rand = c.who === "randoms";
+      return '<div class="pc-wrap" style="--cw:' + (rand ? 250 : 300) + 'px"><div class="pc t-' + tierOf(c.ovr) + '" tabindex="0" role="button" aria-label="' +
+        esc((rand ? "The Random" : names[c.who]) + " card, overall " + c.ovr + ". Tap to flip.") + '" style="--d:' + (i * 0.12) + 's"><div class="flip">' +
+        front(c, rand) + back(c, rand) + "</div></div>" + (rand ? '<div class="pc-cap">Our random third teammates, all combined</div>' : "") + "</div>";
+    }
+    var mine = cd.cards.filter(function (c) { return c.who !== "randoms"; });
+    var rnd = cd.cards.filter(function (c) { return c.who === "randoms"; });
+    document.getElementById("pc-main").innerHTML = mine.map(card).join("");
+    document.getElementById("pc-rand").innerHTML = rnd.map(function (c) { return card(c, mine.length); }).join("");
+    document.getElementById("foot-cards").textContent =
+      "Ratings use every tracked ranked game and update as new games come in. Each stat is per minute and compared with a pool of " +
+      cd.pool + " player-games (everyone in our games, both teams). OBJ compares each mode only with the same mode; Knockout has no objective. " +
+      "CLU is Star Player rate (40% or more = 99). Tier: Bronze to 64, Silver 65–72, Gold 73–80, Special 81+. Arrows: last 7 days vs all-time.";
+
+    if (renderCards.wired) return;
+    renderCards.wired = true;
+    var view = document.getElementById("view-cards");
+    view.addEventListener("click", function (ev) {
+      var pc = ev.target.closest(".pc");
+      if (pc) pc.classList.toggle("flipped");
+    });
+    view.addEventListener("keydown", function (ev) {
+      var pc = ev.target.closest(".pc");
+      if (pc && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); pc.classList.toggle("flipped"); }
+    });
+    var fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (fine && !reduce) {
+      view.addEventListener("pointermove", function (ev) {
+        var pc = ev.target.closest(".pc");
+        if (!pc) return;
+        var r = pc.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        pc.classList.add("tilting");
+        pc.style.setProperty("--ry", ((x - 0.5) * 16).toFixed(2) + "deg");
+        pc.style.setProperty("--rx", ((0.5 - y) * 12).toFixed(2) + "deg");
+        pc.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        pc.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      });
+      view.addEventListener("pointerout", function (ev) {
+        var pc = ev.target.closest(".pc");
+        if (pc && !pc.contains(ev.relatedTarget)) {
+          pc.classList.remove("tilting");
+          ["--rx", "--ry", "--mx", "--my"].forEach(function (k) { pc.style.removeProperty(k); });
+        }
+      });
+    }
+  }
+
   fetch("stats.json?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function (s) {
@@ -1329,11 +1598,14 @@
       btns[2].hidden = !data.duo;
       btns[3].hidden = !data.badges;
       btns[4].hidden = !data.records;
+      btns[5].hidden = !data.cards;
       if ((route.view === "partner" && !data.players[1]) || (route.view === "duo" && !data.duo) ||
-          (route.view === "badges" && !data.badges) || (route.view === "records" && !data.records)) route = { view: "me", sub: "brawlers" };
+          (route.view === "badges" && !data.badges) || (route.view === "records" && !data.records) ||
+          (route.view === "cards" && !data.cards)) route = { view: "me", sub: "brawlers" };
       if (data.duo) renderDuo(data.duo, data.players);
       if (data.badges) renderBadges(data.badges, data.players);
       if (data.records) renderRecords(data.records, data.players);
+      if (data.cards) renderCards(data.cards, data.players);
       show();
     })
     .catch(function (e) {

@@ -1,0 +1,17 @@
+{
+  "_help": "Player cards (Cards tab). Per player: title under the name; brawler to showcase (empty = most played); art = an image you put in docs/art/ (e.g. \"art/doug-draco.png\"), used instead of the default brawler art; pins = up to 2 brawler names (shown as that brawler's pin) or image paths in docs/art/.",
+  "players": {
+    "#QUJL8CLUC": {
+      "title": "Gojira",
+      "brawler": "",
+      "art": "",
+      "pins": []
+    },
+    "#2QL9URJRV": {
+      "title": "Gojira",
+      "brawler": "",
+      "art": "",
+      "pins": []
+    }
+  }
+}
