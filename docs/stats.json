@@ -3,51 +3,51 @@
   {
    "player": "#QUJL8CLUC",
    "cutoff": "2026-11-28T23:49:27Z",
-   "trackedGames": 126,
+   "trackedGames": 140,
    "startingGames": 40,
    "startingStarPlayers": 12,
    "startingKDGames": 40,
-   "newestBattle": "2026-11-30T23:43:01Z",
+   "newestBattle": "2026-12-01T00:34:41Z",
    "totals": {
-    "wins": 72,
-    "losses": 93,
+    "wins": 78,
+    "losses": 101,
     "draws": 1,
-    "games": 166,
-    "starPlayers": 39,
-    "starGames": 140
+    "games": 180,
+    "starPlayers": 41,
+    "starGames": 154
    },
    "brawlers": [
     {
      "id": 16000064,
      "name": "GRAY",
      "wins": 9,
-     "losses": 6,
+     "losses": 7,
      "draws": 0,
-     "games": 15,
+     "games": 16,
      "starPlayers": 7,
-     "starGames": 14,
-     "kills": 44,
-     "deaths": 24,
-     "kdGames": 15,
-     "damage": 191686,
-     "dmgKills": 25,
-     "dmgGames": 9
+     "starGames": 15,
+     "kills": 46,
+     "deaths": 26,
+     "kdGames": 16,
+     "damage": 207409,
+     "dmgKills": 27,
+     "dmgGames": 10
     },
     {
      "id": 16000045,
      "name": "STU",
-     "wins": 11,
+     "wins": 12,
      "losses": 4,
      "draws": 0,
-     "games": 15,
+     "games": 16,
      "starPlayers": 5,
-     "starGames": 11,
-     "kills": 47,
-     "deaths": 23,
-     "kdGames": 15,
-     "damage": 405017,
-     "dmgKills": 46,
-     "dmgGames": 14
+     "starGames": 12,
+     "kills": 48,
+     "deaths": 24,
+     "kdGames": 16,
+     "damage": 412091,
+     "dmgKills": 47,
+     "dmgGames": 15
     },
     {
      "id": 16000050,
@@ -69,17 +69,33 @@
      "id": 16000067,
      "name": "WILLOW",
      "wins": 5,
+     "losses": 8,
+     "draws": 0,
+     "games": 13,
+     "starPlayers": 0,
+     "starGames": 8,
+     "kills": 24,
+     "deaths": 20,
+     "kdGames": 13,
+     "damage": 206696,
+     "dmgKills": 17,
+     "dmgGames": 10
+    },
+    {
+     "id": 16000041,
+     "name": "LOU",
+     "wins": 4,
      "losses": 7,
      "draws": 0,
-     "games": 12,
+     "games": 11,
      "starPlayers": 0,
-     "starGames": 7,
-     "kills": 23,
-     "deaths": 18,
-     "kdGames": 12,
-     "damage": 178106,
-     "dmgKills": 16,
-     "dmgGames": 9
+     "starGames": 8,
+     "kills": 35,
+     "deaths": 24,
+     "kdGames": 11,
+     "damage": 407804,
+     "dmgKills": 35,
+     "dmgGames": 11
     },
     {
      "id": 16000031,
@@ -96,22 +112,6 @@
      "damage": 403478,
      "dmgKills": 16,
      "dmgGames": 9
-    },
-    {
-     "id": 16000041,
-     "name": "LOU",
-     "wins": 3,
-     "losses": 7,
-     "draws": 0,
-     "games": 10,
-     "starPlayers": 0,
-     "starGames": 7,
-     "kills": 33,
-     "deaths": 23,
-     "kdGames": 10,
-     "damage": 368888,
-     "dmgKills": 33,
-     "dmgGames": 10
     },
     {
      "id": 16000023,
@@ -149,33 +149,65 @@
      "id": 16000038,
      "name": "SURGE",
      "wins": 4,
-     "losses": 3,
+     "losses": 4,
      "draws": 0,
-     "games": 7,
+     "games": 8,
      "starPlayers": 3,
-     "starGames": 7,
+     "starGames": 8,
      "kills": 26,
-     "deaths": 10,
-     "kdGames": 7,
-     "damage": 327755,
+     "deaths": 14,
+     "kdGames": 8,
+     "damage": 340735,
      "dmgKills": 26,
-     "dmgGames": 7
+     "dmgGames": 8
     },
     {
      "id": 16000012,
      "name": "CROW",
-     "wins": 0,
+     "wins": 1,
      "losses": 6,
      "draws": 0,
-     "games": 6,
+     "games": 7,
      "starPlayers": 0,
-     "starGames": 5,
-     "kills": 16,
-     "deaths": 20,
+     "starGames": 6,
+     "kills": 18,
+     "deaths": 22,
+     "kdGames": 7,
+     "damage": 203500,
+     "dmgKills": 13,
+     "dmgGames": 5
+    },
+    {
+     "id": 16000047,
+     "name": "SQUEAK",
+     "wins": 1,
+     "losses": 5,
+     "draws": 0,
+     "games": 6,
+     "starPlayers": 1,
+     "starGames": 6,
+     "kills": 22,
+     "deaths": 17,
      "kdGames": 6,
-     "damage": 145386,
-     "dmgKills": 11,
-     "dmgGames": 4
+     "damage": 275395,
+     "dmgKills": 22,
+     "dmgGames": 6
+    },
+    {
+     "id": 16000003,
+     "name": "BROCK",
+     "wins": 1,
+     "losses": 4,
+     "draws": 0,
+     "games": 5,
+     "starPlayers": 2,
+     "starGames": 5,
+     "kills": 13,
+     "deaths": 7,
+     "kdGames": 5,
+     "damage": 68691,
+     "dmgKills": 6,
+     "dmgGames": 2
     },
     {
      "id": 16000002,
@@ -210,19 +242,19 @@
      "dmgGames": 3
     },
     {
-     "id": 16000047,
-     "name": "SQUEAK",
-     "wins": 1,
-     "losses": 4,
+     "id": 16000017,
+     "name": "TARA",
+     "wins": 4,
+     "losses": 1,
      "draws": 0,
      "games": 5,
-     "starPlayers": 1,
-     "starGames": 5,
-     "kills": 20,
-     "deaths": 13,
+     "starPlayers": 2,
+     "starGames": 4,
+     "kills": 17,
+     "deaths": 10,
      "kdGames": 5,
-     "damage": 222357,
-     "dmgKills": 20,
+     "damage": 159284,
+     "dmgKills": 17,
      "dmgGames": 5
     },
     {
@@ -242,36 +274,68 @@
      "dmgGames": 4
     },
     {
-     "id": 16000003,
-     "name": "BROCK",
-     "wins": 1,
-     "losses": 3,
-     "draws": 0,
-     "games": 4,
-     "starPlayers": 2,
-     "starGames": 4,
-     "kills": 10,
-     "deaths": 6,
-     "kdGames": 4,
-     "damage": 29481,
-     "dmgKills": 3,
-     "dmgGames": 1
-    },
-    {
-     "id": 16000017,
-     "name": "TARA",
-     "wins": 3,
+     "id": 16000018,
+     "name": "DARRYL",
+     "wins": 2,
      "losses": 1,
      "draws": 0,
-     "games": 4,
+     "games": 3,
+     "starPlayers": 0,
+     "starGames": 3,
+     "kills": 9,
+     "deaths": 5,
+     "kdGames": 3,
+     "damage": 77589,
+     "dmgKills": 7,
+     "dmgGames": 2
+    },
+    {
+     "id": 16000056,
+     "name": "EVE",
+     "wins": 2,
+     "losses": 1,
+     "draws": 0,
+     "games": 3,
+     "starPlayers": 0,
+     "starGames": 3,
+     "kills": 6,
+     "deaths": 8,
+     "kdGames": 3,
+     "damage": 40621,
+     "dmgKills": 3,
+     "dmgGames": 2
+    },
+    {
+     "id": 16000028,
+     "name": "SANDY",
+     "wins": 1,
+     "losses": 2,
+     "draws": 0,
+     "games": 3,
      "starPlayers": 1,
      "starGames": 3,
-     "kills": 13,
-     "deaths": 10,
-     "kdGames": 4,
-     "damage": 131024,
-     "dmgKills": 13,
-     "dmgGames": 4
+     "kills": 6,
+     "deaths": 5,
+     "kdGames": 3,
+     "damage": 83419,
+     "dmgKills": 2,
+     "dmgGames": 2
+    },
+    {
+     "id": 16000102,
+     "name": "SIRIUS",
+     "wins": 0,
+     "losses": 3,
+     "draws": 0,
+     "games": 3,
+     "starPlayers": 0,
+     "starGames": 3,
+     "kills": 5,
+     "deaths": 9,
+     "kdGames": 3,
+     "damage": 91801,
+     "dmgKills": 5,
+     "dmgGames": 3
     },
     {
      "id": 16000005,
@@ -318,38 +382,6 @@
      "deaths": 2,
      "kdGames": 2,
      "damage": 30156,
-     "dmgKills": 3,
-     "dmgGames": 1
-    },
-    {
-     "id": 16000018,
-     "name": "DARRYL",
-     "wins": 1,
-     "losses": 1,
-     "draws": 0,
-     "games": 2,
-     "starPlayers": 0,
-     "starGames": 2,
-     "kills": 5,
-     "deaths": 3,
-     "kdGames": 2,
-     "damage": 53921,
-     "dmgKills": 3,
-     "dmgGames": 1
-    },
-    {
-     "id": 16000056,
-     "name": "EVE",
-     "wins": 2,
-     "losses": 0,
-     "draws": 0,
-     "games": 2,
-     "starPlayers": 0,
-     "starGames": 2,
-     "kills": 6,
-     "deaths": 3,
-     "kdGames": 2,
-     "damage": 17941,
      "dmgKills": 3,
      "dmgGames": 1
     },
@@ -434,35 +466,19 @@
      "dmgGames": 1
     },
     {
-     "id": 16000028,
-     "name": "SANDY",
-     "wins": 1,
-     "losses": 1,
+     "id": 16000022,
+     "name": "TICK",
+     "wins": 2,
+     "losses": 0,
      "draws": 0,
      "games": 2,
-     "starPlayers": 1,
+     "starPlayers": 2,
      "starGames": 2,
-     "kills": 5,
-     "deaths": 3,
+     "kills": 9,
+     "deaths": 0,
      "kdGames": 2,
-     "damage": 35605,
-     "dmgKills": 1,
-     "dmgGames": 1
-    },
-    {
-     "id": 16000102,
-     "name": "SIRIUS",
-     "wins": 0,
-     "losses": 2,
-     "draws": 0,
-     "games": 2,
-     "starPlayers": 0,
-     "starGames": 2,
-     "kills": 2,
-     "deaths": 7,
-     "kdGames": 2,
-     "damage": 38180,
-     "dmgKills": 2,
+     "damage": 99337,
+     "dmgKills": 9,
      "dmgGames": 2
     },
     {
@@ -576,22 +592,6 @@
      "damage": 37829,
      "dmgKills": 3,
      "dmgGames": 1
-    },
-    {
-     "id": 16000022,
-     "name": "TICK",
-     "wins": 1,
-     "losses": 0,
-     "draws": 0,
-     "games": 1,
-     "starPlayers": 1,
-     "starGames": 1,
-     "kills": 2,
-     "deaths": 0,
-     "kdGames": 1,
-     "damage": 38498,
-     "dmgKills": 2,
-     "dmgGames": 1
     }
    ],
    "matchups": [
@@ -607,9 +607,17 @@
      "id": 16000003,
      "name": "BROCK",
      "wins": 4,
-     "losses": 13,
+     "losses": 14,
      "draws": 0,
-     "games": 17
+     "games": 18
+    },
+    {
+     "id": 16000050,
+     "name": "GRIFF",
+     "wins": 7,
+     "losses": 8,
+     "draws": 0,
+     "games": 15
     },
     {
      "id": 16000005,
@@ -628,12 +636,28 @@
      "games": 14
     },
     {
-     "id": 16000050,
-     "name": "GRIFF",
-     "wins": 6,
-     "losses": 7,
+     "id": 16000075,
+     "name": "MICO",
+     "wins": 7,
+     "losses": 6,
      "draws": 0,
      "games": 13
+    },
+    {
+     "id": 16000014,
+     "name": "BO",
+     "wins": 4,
+     "losses": 8,
+     "draws": 0,
+     "games": 12
+    },
+    {
+     "id": 16000043,
+     "name": "EDGAR",
+     "wins": 3,
+     "losses": 9,
+     "draws": 0,
+     "games": 12
     },
     {
      "id": 16000081,
@@ -644,10 +668,10 @@
      "games": 12
     },
     {
-     "id": 16000043,
-     "name": "EDGAR",
-     "wins": 2,
-     "losses": 9,
+     "id": 16000039,
+     "name": "COLETTE",
+     "wins": 8,
+     "losses": 3,
      "draws": 0,
      "games": 11
     },
@@ -660,26 +684,50 @@
      "games": 11
     },
     {
-     "id": 16000075,
-     "name": "MICO",
-     "wins": 6,
-     "losses": 5,
+     "id": 16000015,
+     "name": "PIPER",
+     "wins": 4,
+     "losses": 7,
      "draws": 0,
      "games": 11
     },
     {
-     "id": 16000039,
-     "name": "COLETTE",
-     "wins": 7,
-     "losses": 2,
+     "id": 16000004,
+     "name": "RICO",
+     "wins": 6,
+     "losses": 4,
+     "draws": 1,
+     "games": 11
+    },
+    {
+     "id": 16000020,
+     "name": "FRANK",
+     "wins": 4,
+     "losses": 6,
      "draws": 0,
-     "games": 9
+     "games": 10
     },
     {
      "id": 16000007,
      "name": "JESSIE",
      "wins": 2,
-     "losses": 7,
+     "losses": 8,
+     "draws": 0,
+     "games": 10
+    },
+    {
+     "id": 16000063,
+     "name": "CHESTER",
+     "wins": 2,
+     "losses": 6,
+     "draws": 1,
+     "games": 9
+    },
+    {
+     "id": 16000030,
+     "name": "EMZ",
+     "wins": 4,
+     "losses": 5,
      "draws": 0,
      "games": 9
     },
@@ -692,22 +740,6 @@
      "games": 9
     },
     {
-     "id": 16000015,
-     "name": "PIPER",
-     "wins": 3,
-     "losses": 6,
-     "draws": 0,
-     "games": 9
-    },
-    {
-     "id": 16000004,
-     "name": "RICO",
-     "wins": 5,
-     "losses": 3,
-     "draws": 1,
-     "games": 9
-    },
-    {
      "id": 16000022,
      "name": "TICK",
      "wins": 3,
@@ -716,35 +748,11 @@
      "games": 9
     },
     {
-     "id": 16000014,
-     "name": "BO",
-     "wins": 2,
-     "losses": 6,
-     "draws": 0,
-     "games": 8
-    },
-    {
-     "id": 16000063,
-     "name": "CHESTER",
-     "wins": 2,
-     "losses": 5,
+     "id": 16000047,
+     "name": "SQUEAK",
+     "wins": 4,
+     "losses": 3,
      "draws": 1,
-     "games": 8
-    },
-    {
-     "id": 16000030,
-     "name": "EMZ",
-     "wins": 3,
-     "losses": 5,
-     "draws": 0,
-     "games": 8
-    },
-    {
-     "id": 16000020,
-     "name": "FRANK",
-     "wins": 3,
-     "losses": 5,
-     "draws": 0,
      "games": 8
     },
     {
@@ -764,20 +772,20 @@
      "games": 7
     },
     {
+     "id": 16000018,
+     "name": "DARRYL",
+     "wins": 1,
+     "losses": 6,
+     "draws": 0,
+     "games": 7
+    },
+    {
      "id": 16000038,
      "name": "SURGE",
      "wins": 3,
      "losses": 4,
      "draws": 0,
      "games": 7
-    },
-    {
-     "id": 16000018,
-     "name": "DARRYL",
-     "wins": 1,
-     "losses": 5,
-     "draws": 0,
-     "games": 6
     },
     {
      "id": 16000009,
@@ -793,14 +801,6 @@
      "wins": 2,
      "losses": 4,
      "draws": 0,
-     "games": 6
-    },
-    {
-     "id": 16000047,
-     "name": "SQUEAK",
-     "wins": 4,
-     "losses": 1,
-     "draws": 1,
      "games": 6
     },
     {
@@ -836,12 +836,44 @@
      "games": 5
     },
     {
+     "id": 16000103,
+     "name": "NAJIA",
+     "wins": 2,
+     "losses": 3,
+     "draws": 0,
+     "games": 5
+    },
+    {
      "id": 16000000,
      "name": "SHELLY",
      "wins": 2,
      "losses": 3,
      "draws": 0,
      "games": 5
+    },
+    {
+     "id": 16000110,
+     "name": "VINCE",
+     "wins": 2,
+     "losses": 3,
+     "draws": 0,
+     "games": 5
+    },
+    {
+     "id": 16000040,
+     "name": "AMBER",
+     "wins": 0,
+     "losses": 4,
+     "draws": 0,
+     "games": 4
+    },
+    {
+     "id": 16000046,
+     "name": "BELLE",
+     "wins": 2,
+     "losses": 2,
+     "draws": 0,
+     "games": 4
     },
     {
      "id": 16000010,
@@ -876,36 +908,12 @@
      "games": 4
     },
     {
-     "id": 16000103,
-     "name": "NAJIA",
-     "wins": 2,
-     "losses": 2,
-     "draws": 0,
-     "games": 4
-    },
-    {
      "id": 16000086,
      "name": "SHADE",
      "wins": 3,
      "losses": 1,
      "draws": 0,
      "games": 4
-    },
-    {
-     "id": 16000110,
-     "name": "VINCE",
-     "wins": 2,
-     "losses": 2,
-     "draws": 0,
-     "games": 4
-    },
-    {
-     "id": 16000046,
-     "name": "BELLE",
-     "wins": 2,
-     "losses": 1,
-     "draws": 0,
-     "games": 3
     },
     {
      "id": 16000082,
@@ -916,8 +924,32 @@
      "games": 3
     },
     {
+     "id": 16000035,
+     "name": "GALE",
+     "wins": 2,
+     "losses": 1,
+     "draws": 0,
+     "games": 3
+    },
+    {
      "id": 16000048,
      "name": "GROM",
+     "wins": 2,
+     "losses": 1,
+     "draws": 0,
+     "games": 3
+    },
+    {
+     "id": 16000085,
+     "name": "KENJI",
+     "wins": 1,
+     "losses": 2,
+     "draws": 0,
+     "games": 3
+    },
+    {
+     "id": 16000091,
+     "name": "LUMI",
      "wins": 2,
      "losses": 1,
      "draws": 0,
@@ -964,14 +996,6 @@
      "games": 2
     },
     {
-     "id": 16000040,
-     "name": "AMBER",
-     "wins": 0,
-     "losses": 2,
-     "draws": 0,
-     "games": 2
-    },
-    {
      "id": 16000051,
      "name": "ASH",
      "wins": 0,
@@ -1012,14 +1036,6 @@
      "games": 2
     },
     {
-     "id": 16000085,
-     "name": "KENJI",
-     "wins": 0,
-     "losses": 2,
-     "draws": 0,
-     "games": 2
-    },
-    {
      "id": 16000077,
      "name": "LARRY & LAWRIE",
      "wins": 1,
@@ -1044,10 +1060,34 @@
      "games": 2
     },
     {
+     "id": 16000078,
+     "name": "MELODIE",
+     "wins": 2,
+     "losses": 0,
+     "draws": 0,
+     "games": 2
+    },
+    {
      "id": 16000097,
      "name": "MINA",
      "wins": 2,
      "losses": 0,
+     "draws": 0,
+     "games": 2
+    },
+    {
+     "id": 16000011,
+     "name": "MORTIS",
+     "wins": 2,
+     "losses": 0,
+     "draws": 0,
+     "games": 2
+    },
+    {
+     "id": 16000031,
+     "name": "MR. P",
+     "wins": 1,
+     "losses": 1,
      "draws": 0,
      "games": 2
     },
@@ -1068,8 +1108,24 @@
      "games": 2
     },
     {
+     "id": 16000099,
+     "name": "PIERCE",
+     "wins": 2,
+     "losses": 0,
+     "draws": 0,
+     "games": 2
+    },
+    {
      "id": 16000095,
      "name": "ALLI",
+     "wins": 0,
+     "losses": 1,
+     "draws": 0,
+     "games": 1
+    },
+    {
+     "id": 16000058,
+     "name": "BONNIE",
      "wins": 0,
      "losses": 1,
      "draws": 0,
@@ -1108,14 +1164,6 @@
      "games": 1
     },
     {
-     "id": 16000035,
-     "name": "GALE",
-     "wins": 1,
-     "losses": 0,
-     "draws": 0,
-     "games": 1
-    },
-    {
      "id": 16000021,
      "name": "GENE",
      "wins": 0,
@@ -1148,6 +1196,14 @@
      "games": 1
     },
     {
+     "id": 16000087,
+     "name": "JUJU",
+     "wins": 1,
+     "losses": 0,
+     "draws": 0,
+     "games": 1
+    },
+    {
      "id": 16000094,
      "name": "KAZE",
      "wins": 0,
@@ -1156,42 +1212,10 @@
      "games": 1
     },
     {
-     "id": 16000091,
-     "name": "LUMI",
-     "wins": 1,
-     "losses": 0,
-     "draws": 0,
-     "games": 1
-    },
-    {
      "id": 16000052,
      "name": "MEG",
      "wins": 0,
      "losses": 1,
-     "draws": 0,
-     "games": 1
-    },
-    {
-     "id": 16000078,
-     "name": "MELODIE",
-     "wins": 1,
-     "losses": 0,
-     "draws": 0,
-     "games": 1
-    },
-    {
-     "id": 16000011,
-     "name": "MORTIS",
-     "wins": 1,
-     "losses": 0,
-     "draws": 0,
-     "games": 1
-    },
-    {
-     "id": 16000031,
-     "name": "MR. P",
-     "wins": 1,
-     "losses": 0,
      "draws": 0,
      "games": 1
     },
@@ -1212,16 +1236,24 @@
      "games": 1
     },
     {
-     "id": 16000099,
-     "name": "PIERCE",
+     "id": 16000060,
+     "name": "SAM",
      "wins": 1,
      "losses": 0,
      "draws": 0,
      "games": 1
     },
     {
-     "id": 16000060,
-     "name": "SAM",
+     "id": 16000028,
+     "name": "SANDY",
+     "wins": 0,
+     "losses": 1,
+     "draws": 0,
+     "games": 1
+    },
+    {
+     "id": 16000102,
+     "name": "SIRIUS",
      "wins": 1,
      "losses": 0,
      "draws": 0,
@@ -1242,18 +1274,18 @@
      "map": "Hideout",
      "mode": "bounty",
      "modeId": 3,
-     "wins": 10,
+     "wins": 11,
      "losses": 3,
      "draws": 0,
-     "games": 13,
+     "games": 14,
      "brawlers": [
       {
        "id": 16000045,
        "name": "STU",
-       "wins": 10,
+       "wins": 11,
        "losses": 3,
        "draws": 0,
-       "games": 13
+       "games": 14
       }
      ]
     },
@@ -1415,17 +1447,17 @@
      "mode": "bounty",
      "modeId": 3,
      "wins": 4,
-     "losses": 6,
+     "losses": 7,
      "draws": 0,
-     "games": 10,
+     "games": 11,
      "brawlers": [
       {
        "id": 16000067,
        "name": "WILLOW",
        "wins": 3,
-       "losses": 5,
+       "losses": 6,
        "draws": 0,
-       "games": 8
+       "games": 9
       },
       {
        "id": 16000064,
@@ -1438,6 +1470,50 @@
       {
        "id": 16000081,
        "name": "LILY",
+       "wins": 0,
+       "losses": 1,
+       "draws": 0,
+       "games": 1
+      }
+     ]
+    },
+    {
+     "id": 15000368,
+     "map": "Belle's Rock",
+     "mode": "knockout",
+     "modeId": 20,
+     "wins": 5,
+     "losses": 4,
+     "draws": 0,
+     "games": 9,
+     "brawlers": [
+      {
+       "id": 16000064,
+       "name": "GRAY",
+       "wins": 3,
+       "losses": 1,
+       "draws": 0,
+       "games": 4
+      },
+      {
+       "id": 16000041,
+       "name": "LOU",
+       "wins": 1,
+       "losses": 2,
+       "draws": 0,
+       "games": 3
+      },
+      {
+       "id": 16000052,
+       "name": "MEG",
+       "wins": 1,
+       "losses": 0,
+       "draws": 0,
+       "games": 1
+      },
+      {
+       "id": 16000102,
+       "name": "SIRIUS",
        "wins": 0,
        "losses": 1,
        "draws": 0,
@@ -1474,36 +1550,44 @@
      ]
     },
     {
-     "id": 15000368,
-     "map": "Belle's Rock",
-     "mode": "knockout",
-     "modeId": 20,
-     "wins": 5,
-     "losses": 2,
+     "id": 15000292,
+     "map": "Open Business",
+     "mode": "hotZone",
+     "modeId": 17,
+     "wins": 2,
+     "losses": 5,
      "draws": 0,
      "games": 7,
      "brawlers": [
       {
-       "id": 16000064,
-       "name": "GRAY",
-       "wins": 3,
-       "losses": 0,
-       "draws": 0,
-       "games": 3
-      },
-      {
        "id": 16000041,
        "name": "LOU",
        "wins": 1,
-       "losses": 2,
+       "losses": 3,
        "draws": 0,
-       "games": 3
+       "games": 4
       },
       {
-       "id": 16000052,
-       "name": "MEG",
+       "id": 16000005,
+       "name": "SPIKE",
+       "wins": 0,
+       "losses": 1,
+       "draws": 0,
+       "games": 1
+      },
+      {
+       "id": 16000022,
+       "name": "TICK",
        "wins": 1,
        "losses": 0,
+       "draws": 0,
+       "games": 1
+      },
+      {
+       "id": 16000067,
+       "name": "WILLOW",
+       "wins": 0,
+       "losses": 1,
        "draws": 0,
        "games": 1
       }
@@ -1570,8 +1654,8 @@
      ]
     },
     {
-     "id": 15000292,
-     "map": "Open Business",
+     "id": 15000306,
+     "map": "Dueling Beetles",
      "mode": "hotZone",
      "modeId": 17,
      "wins": 1,
@@ -1580,24 +1664,68 @@
      "games": 6,
      "brawlers": [
       {
-       "id": 16000041,
-       "name": "LOU",
+       "id": 16000047,
+       "name": "SQUEAK",
        "wins": 1,
-       "losses": 3,
+       "losses": 4,
        "draws": 0,
-       "games": 4
+       "games": 5
       },
       {
-       "id": 16000005,
-       "name": "SPIKE",
+       "id": 16000038,
+       "name": "SURGE",
+       "wins": 0,
+       "losses": 1,
+       "draws": 0,
+       "games": 1
+      }
+     ]
+    },
+    {
+     "id": 15000007,
+     "map": "Hard Rock Mine",
+     "mode": "gemGrab",
+     "modeId": 0,
+     "wins": 2,
+     "losses": 4,
+     "draws": 0,
+     "games": 6,
+     "brawlers": [
+      {
+       "id": 16000028,
+       "name": "SANDY",
+       "wins": 0,
+       "losses": 2,
+       "draws": 0,
+       "games": 2
+      },
+      {
+       "id": 16000035,
+       "name": "GALE",
        "wins": 0,
        "losses": 1,
        "draws": 0,
        "games": 1
       },
       {
-       "id": 16000067,
-       "name": "WILLOW",
+       "id": 16000081,
+       "name": "LILY",
+       "wins": 1,
+       "losses": 0,
+       "draws": 0,
+       "games": 1
+      },
+      {
+       "id": 16000041,
+       "name": "LOU",
+       "wins": 1,
+       "losses": 0,
+       "draws": 0,
+       "games": 1
+      },
+      {
+       "id": 16000031,
+       "name": "MR. P",
        "wins": 0,
        "losses": 1,
        "draws": 0,
@@ -1650,66 +1778,22 @@
      ]
     },
     {
-     "id": 15000306,
-     "map": "Dueling Beetles",
-     "mode": "hotZone",
-     "modeId": 17,
+     "id": 15000082,
+     "map": "Layer Cake",
+     "mode": "bounty",
+     "modeId": 3,
      "wins": 1,
      "losses": 4,
      "draws": 0,
      "games": 5,
      "brawlers": [
       {
-       "id": 16000047,
-       "name": "SQUEAK",
+       "id": 16000017,
+       "name": "TARA",
        "wins": 1,
-       "losses": 3,
-       "draws": 0,
-       "games": 4
-      },
-      {
-       "id": 16000038,
-       "name": "SURGE",
-       "wins": 0,
        "losses": 1,
        "draws": 0,
-       "games": 1
-      }
-     ]
-    },
-    {
-     "id": 15000007,
-     "map": "Hard Rock Mine",
-     "mode": "gemGrab",
-     "modeId": 0,
-     "wins": 2,
-     "losses": 3,
-     "draws": 0,
-     "games": 5,
-     "brawlers": [
-      {
-       "id": 16000035,
-       "name": "GALE",
-       "wins": 0,
-       "losses": 1,
-       "draws": 0,
-       "games": 1
-      },
-      {
-       "id": 16000081,
-       "name": "LILY",
-       "wins": 1,
-       "losses": 0,
-       "draws": 0,
-       "games": 1
-      },
-      {
-       "id": 16000041,
-       "name": "LOU",
-       "wins": 1,
-       "losses": 0,
-       "draws": 0,
-       "games": 1
+       "games": 2
       },
       {
        "id": 16000031,
@@ -1720,8 +1804,16 @@
        "games": 1
       },
       {
-       "id": 16000028,
-       "name": "SANDY",
+       "id": 16000102,
+       "name": "SIRIUS",
+       "wins": 0,
+       "losses": 1,
+       "draws": 0,
+       "games": 1
+      },
+      {
+       "id": 16000038,
+       "name": "SURGE",
        "wins": 0,
        "losses": 1,
        "draws": 0,
@@ -1754,6 +1846,42 @@
        "losses": 0,
        "draws": 0,
        "games": 2
+      }
+     ]
+    },
+    {
+     "id": 15000011,
+     "map": "Undermine",
+     "mode": "gemGrab",
+     "modeId": 0,
+     "wins": 4,
+     "losses": 1,
+     "draws": 0,
+     "games": 5,
+     "brawlers": [
+      {
+       "id": 16000050,
+       "name": "GRIFF",
+       "wins": 2,
+       "losses": 1,
+       "draws": 0,
+       "games": 3
+      },
+      {
+       "id": 16000012,
+       "name": "CROW",
+       "wins": 1,
+       "losses": 0,
+       "draws": 0,
+       "games": 1
+      },
+      {
+       "id": 16000011,
+       "name": "MORTIS",
+       "wins": 1,
+       "losses": 0,
+       "draws": 0,
+       "games": 1
       }
      ]
     },
@@ -1878,26 +2006,46 @@
      ]
     },
     {
-     "id": 15000011,
-     "map": "Undermine",
-     "mode": "gemGrab",
-     "modeId": 0,
-     "wins": 3,
+     "id": 15000072,
+     "map": "Bridge Too Far",
+     "mode": "heist",
+     "modeId": 2,
+     "wins": 1,
      "losses": 1,
      "draws": 0,
-     "games": 4,
+     "games": 2,
      "brawlers": [
       {
-       "id": 16000050,
-       "name": "GRIFF",
-       "wins": 2,
+       "id": 16000056,
+       "name": "EVE",
+       "wins": 1,
        "losses": 1,
        "draws": 0,
-       "games": 3
+       "games": 2
+      }
+     ]
+    },
+    {
+     "id": 15000010,
+     "map": "Gem Fort",
+     "mode": "gemGrab",
+     "modeId": 0,
+     "wins": 2,
+     "losses": 0,
+     "draws": 0,
+     "games": 2,
+     "brawlers": [
+      {
+       "id": 16000041,
+       "name": "LOU",
+       "wins": 1,
+       "losses": 0,
+       "draws": 0,
+       "games": 1
       },
       {
-       "id": 16000011,
-       "name": "MORTIS",
+       "id": 16000022,
+       "name": "TICK",
        "wins": 1,
        "losses": 0,
        "draws": 0,
@@ -1906,36 +2054,28 @@
      ]
     },
     {
-     "id": 15000082,
-     "map": "Layer Cake",
-     "mode": "bounty",
-     "modeId": 3,
-     "wins": 0,
-     "losses": 3,
+     "id": 15000053,
+     "map": "Hot Potato",
+     "mode": "heist",
+     "modeId": 2,
+     "wins": 1,
+     "losses": 1,
      "draws": 0,
-     "games": 3,
+     "games": 2,
      "brawlers": [
       {
-       "id": 16000031,
-       "name": "MR. P",
+       "id": 16000002,
+       "name": "BULL",
        "wins": 0,
        "losses": 1,
        "draws": 0,
        "games": 1
       },
       {
-       "id": 16000102,
-       "name": "SIRIUS",
-       "wins": 0,
-       "losses": 1,
-       "draws": 0,
-       "games": 1
-      },
-      {
-       "id": 16000017,
-       "name": "TARA",
-       "wins": 0,
-       "losses": 1,
+       "id": 16000018,
+       "name": "DARRYL",
+       "wins": 1,
+       "losses": 0,
        "draws": 0,
        "games": 1
       }
@@ -1990,48 +2130,8 @@
      ]
     },
     {
-     "id": 15000072,
-     "map": "Bridge Too Far",
-     "mode": "heist",
-     "modeId": 2,
-     "wins": 1,
-     "losses": 0,
-     "draws": 0,
-     "games": 1,
-     "brawlers": [
-      {
-       "id": 16000056,
-       "name": "EVE",
-       "wins": 1,
-       "losses": 0,
-       "draws": 0,
-       "games": 1
-      }
-     ]
-    },
-    {
-     "id": 15000010,
-     "map": "Gem Fort",
-     "mode": "gemGrab",
-     "modeId": 0,
-     "wins": 1,
-     "losses": 0,
-     "draws": 0,
-     "games": 1,
-     "brawlers": [
-      {
-       "id": 16000022,
-       "name": "TICK",
-       "wins": 1,
-       "losses": 0,
-       "draws": 0,
-       "games": 1
-      }
-     ]
-    },
-    {
-     "id": 15000053,
-     "map": "Hot Potato",
+     "id": 15000019,
+     "map": "Safe Zone",
      "mode": "heist",
      "modeId": 2,
      "wins": 0,
@@ -2040,8 +2140,8 @@
      "games": 1,
      "brawlers": [
       {
-       "id": 16000002,
-       "name": "BULL",
+       "id": 16000003,
+       "name": "BROCK",
        "wins": 0,
        "losses": 1,
        "draws": 0,
@@ -2052,90 +2152,90 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-11-30T23:43:53Z",
+   "lastChecked": "2026-12-01T00:35:59Z",
    "lastError": null,
    "possibleGaps": 0
   },
   {
    "player": "#2QL9URJRV",
    "cutoff": null,
-   "trackedGames": 126,
+   "trackedGames": 140,
    "startingGames": 0,
    "startingStarPlayers": 0,
    "startingKDGames": 0,
-   "newestBattle": "2026-11-30T23:43:01Z",
+   "newestBattle": "2026-12-01T00:34:41Z",
    "totals": {
-    "wins": 53,
-    "losses": 72,
+    "wins": 59,
+    "losses": 80,
     "draws": 1,
-    "games": 126,
-    "starPlayers": 6,
-    "starGames": 100
+    "games": 140,
+    "starPlayers": 7,
+    "starGames": 114
    },
    "brawlers": [
     {
      "id": 16000043,
      "name": "EDGAR",
      "wins": 13,
-     "losses": 9,
+     "losses": 10,
      "draws": 0,
-     "games": 22,
+     "games": 23,
      "starPlayers": 2,
-     "starGames": 20,
+     "starGames": 21,
      "kills": 58,
-     "deaths": 35,
-     "kdGames": 22,
-     "damage": 401721,
+     "deaths": 37,
+     "kdGames": 23,
+     "damage": 411351,
      "dmgKills": 58,
-     "dmgGames": 22
+     "dmgGames": 23
     },
     {
      "id": 16000075,
      "name": "MICO",
-     "wins": 5,
-     "losses": 10,
+     "wins": 7,
+     "losses": 12,
      "draws": 0,
-     "games": 15,
+     "games": 19,
      "starPlayers": 0,
-     "starGames": 13,
-     "kills": 34,
-     "deaths": 18,
-     "kdGames": 15,
-     "damage": 247544,
-     "dmgKills": 34,
-     "dmgGames": 15
+     "starGames": 17,
+     "kills": 40,
+     "deaths": 22,
+     "kdGames": 19,
+     "damage": 308197,
+     "dmgKills": 40,
+     "dmgGames": 19
     },
     {
      "id": 16000069,
      "name": "HANK",
-     "wins": 7,
-     "losses": 6,
+     "wins": 8,
+     "losses": 8,
      "draws": 0,
-     "games": 13,
-     "starPlayers": 2,
-     "starGames": 12,
-     "kills": 53,
-     "deaths": 20,
-     "kdGames": 13,
-     "damage": 566893,
-     "dmgKills": 53,
-     "dmgGames": 13
+     "games": 16,
+     "starPlayers": 3,
+     "starGames": 15,
+     "kills": 61,
+     "deaths": 24,
+     "kdGames": 16,
+     "damage": 680964,
+     "dmgKills": 61,
+     "dmgGames": 16
     },
     {
      "id": 16000109,
      "name": "COSMO",
-     "wins": 5,
-     "losses": 6,
+     "wins": 7,
+     "losses": 7,
      "draws": 0,
-     "games": 11,
+     "games": 14,
      "starPlayers": 1,
-     "starGames": 10,
-     "kills": 36,
-     "deaths": 20,
-     "kdGames": 11,
-     "damage": 475581,
-     "dmgKills": 36,
-     "dmgGames": 11
+     "starGames": 13,
+     "kills": 45,
+     "deaths": 25,
+     "kdGames": 14,
+     "damage": 571919,
+     "dmgKills": 45,
+     "dmgGames": 14
     },
     {
      "id": 16000071,
@@ -2218,6 +2318,22 @@
      "dmgGames": 6
     },
     {
+     "id": 16000073,
+     "name": "CHUCK",
+     "wins": 2,
+     "losses": 3,
+     "draws": 0,
+     "games": 5,
+     "starPlayers": 0,
+     "starGames": 5,
+     "kills": 16,
+     "deaths": 23,
+     "kdGames": 5,
+     "damage": 167392,
+     "dmgKills": 16,
+     "dmgGames": 5
+    },
+    {
      "id": 16000047,
      "name": "SQUEAK",
      "wins": 0,
@@ -2232,22 +2348,6 @@
      "damage": 79879,
      "dmgKills": 3,
      "dmgGames": 5
-    },
-    {
-     "id": 16000073,
-     "name": "CHUCK",
-     "wins": 1,
-     "losses": 3,
-     "draws": 0,
-     "games": 4,
-     "starPlayers": 0,
-     "starGames": 4,
-     "kills": 14,
-     "deaths": 19,
-     "kdGames": 4,
-     "damage": 146052,
-     "dmgKills": 14,
-     "dmgGames": 4
     },
     {
      "id": 16000101,
@@ -2282,6 +2382,22 @@
      "dmgGames": 3
     },
     {
+     "id": 16000022,
+     "name": "TICK",
+     "wins": 1,
+     "losses": 2,
+     "draws": 0,
+     "games": 3,
+     "starPlayers": 0,
+     "starGames": 3,
+     "kills": 4,
+     "deaths": 3,
+     "kdGames": 3,
+     "damage": 75390,
+     "dmgKills": 4,
+     "dmgGames": 3
+    },
+    {
      "id": 16000002,
      "name": "BULL",
      "wins": 0,
@@ -2294,6 +2410,22 @@
      "deaths": 2,
      "kdGames": 2,
      "damage": 1760,
+     "dmgKills": 0,
+     "dmgGames": 2
+    },
+    {
+     "id": 16000001,
+     "name": "COLT",
+     "wins": 1,
+     "losses": 1,
+     "draws": 0,
+     "games": 2,
+     "starPlayers": 0,
+     "starGames": 2,
+     "kills": 0,
+     "deaths": 3,
+     "kdGames": 2,
+     "damage": 47760,
      "dmgKills": 0,
      "dmgGames": 2
     },
@@ -2328,38 +2460,6 @@
      "damage": 62418,
      "dmgKills": 1,
      "dmgGames": 2
-    },
-    {
-     "id": 16000022,
-     "name": "TICK",
-     "wins": 1,
-     "losses": 1,
-     "draws": 0,
-     "games": 2,
-     "starPlayers": 0,
-     "starGames": 2,
-     "kills": 2,
-     "deaths": 1,
-     "kdGames": 2,
-     "damage": 49815,
-     "dmgKills": 2,
-     "dmgGames": 2
-    },
-    {
-     "id": 16000001,
-     "name": "COLT",
-     "wins": 1,
-     "losses": 0,
-     "draws": 0,
-     "games": 1,
-     "starPlayers": 0,
-     "starGames": 1,
-     "kills": 0,
-     "deaths": 2,
-     "kdGames": 1,
-     "damage": 20720,
-     "dmgKills": 0,
-     "dmgGames": 1
     },
     {
      "id": 16000005,
@@ -2407,9 +2507,17 @@
      "id": 16000003,
      "name": "BROCK",
      "wins": 4,
-     "losses": 13,
+     "losses": 14,
      "draws": 0,
-     "games": 17
+     "games": 18
+    },
+    {
+     "id": 16000050,
+     "name": "GRIFF",
+     "wins": 7,
+     "losses": 8,
+     "draws": 0,
+     "games": 15
     },
     {
      "id": 16000005,
@@ -2428,12 +2536,28 @@
      "games": 14
     },
     {
-     "id": 16000050,
-     "name": "GRIFF",
-     "wins": 6,
-     "losses": 7,
+     "id": 16000075,
+     "name": "MICO",
+     "wins": 7,
+     "losses": 6,
      "draws": 0,
      "games": 13
+    },
+    {
+     "id": 16000014,
+     "name": "BO",
+     "wins": 4,
+     "losses": 8,
+     "draws": 0,
+     "games": 12
+    },
+    {
+     "id": 16000043,
+     "name": "EDGAR",
+     "wins": 3,
+     "losses": 9,
+     "draws": 0,
+     "games": 12
     },
     {
      "id": 16000081,
@@ -2444,10 +2568,10 @@
      "games": 12
     },
     {
-     "id": 16000043,
-     "name": "EDGAR",
-     "wins": 2,
-     "losses": 9,
+     "id": 16000039,
+     "name": "COLETTE",
+     "wins": 8,
+     "losses": 3,
      "draws": 0,
      "games": 11
     },
@@ -2460,26 +2584,50 @@
      "games": 11
     },
     {
-     "id": 16000075,
-     "name": "MICO",
-     "wins": 6,
-     "losses": 5,
+     "id": 16000015,
+     "name": "PIPER",
+     "wins": 4,
+     "losses": 7,
      "draws": 0,
      "games": 11
     },
     {
-     "id": 16000039,
-     "name": "COLETTE",
-     "wins": 7,
-     "losses": 2,
+     "id": 16000004,
+     "name": "RICO",
+     "wins": 6,
+     "losses": 4,
+     "draws": 1,
+     "games": 11
+    },
+    {
+     "id": 16000020,
+     "name": "FRANK",
+     "wins": 4,
+     "losses": 6,
      "draws": 0,
-     "games": 9
+     "games": 10
     },
     {
      "id": 16000007,
      "name": "JESSIE",
      "wins": 2,
-     "losses": 7,
+     "losses": 8,
+     "draws": 0,
+     "games": 10
+    },
+    {
+     "id": 16000063,
+     "name": "CHESTER",
+     "wins": 2,
+     "losses": 6,
+     "draws": 1,
+     "games": 9
+    },
+    {
+     "id": 16000030,
+     "name": "EMZ",
+     "wins": 4,
+     "losses": 5,
      "draws": 0,
      "games": 9
     },
@@ -2492,22 +2640,6 @@
      "games": 9
     },
     {
-     "id": 16000015,
-     "name": "PIPER",
-     "wins": 3,
-     "losses": 6,
-     "draws": 0,
-     "games": 9
-    },
-    {
-     "id": 16000004,
-     "name": "RICO",
-     "wins": 5,
-     "losses": 3,
-     "draws": 1,
-     "games": 9
-    },
-    {
      "id": 16000022,
      "name": "TICK",
      "wins": 3,
@@ -2516,35 +2648,11 @@
      "games": 9
     },
     {
-     "id": 16000014,
-     "name": "BO",
-     "wins": 2,
-     "losses": 6,
-     "draws": 0,
-     "games": 8
-    },
-    {
-     "id": 16000063,
-     "name": "CHESTER",
-     "wins": 2,
-     "losses": 5,
+     "id": 16000047,
+     "name": "SQUEAK",
+     "wins": 4,
+     "losses": 3,
      "draws": 1,
-     "games": 8
-    },
-    {
-     "id": 16000030,
-     "name": "EMZ",
-     "wins": 3,
-     "losses": 5,
-     "draws": 0,
-     "games": 8
-    },
-    {
-     "id": 16000020,
-     "name": "FRANK",
-     "wins": 3,
-     "losses": 5,
-     "draws": 0,
      "games": 8
     },
     {
@@ -2564,20 +2672,20 @@
      "games": 7
     },
     {
+     "id": 16000018,
+     "name": "DARRYL",
+     "wins": 1,
+     "losses": 6,
+     "draws": 0,
+     "games": 7
+    },
+    {
      "id": 16000038,
      "name": "SURGE",
      "wins": 3,
      "losses": 4,
      "draws": 0,
      "games": 7
-    },
-    {
-     "id": 16000018,
-     "name": "DARRYL",
-     "wins": 1,
-     "losses": 5,
-     "draws": 0,
-     "games": 6
     },
     {
      "id": 16000009,
@@ -2593,14 +2701,6 @@
      "wins": 2,
      "losses": 4,
      "draws": 0,
-     "games": 6
-    },
-    {
-     "id": 16000047,
-     "name": "SQUEAK",
-     "wins": 4,
-     "losses": 1,
-     "draws": 1,
      "games": 6
     },
     {
@@ -2636,12 +2736,44 @@
      "games": 5
     },
     {
+     "id": 16000103,
+     "name": "NAJIA",
+     "wins": 2,
+     "losses": 3,
+     "draws": 0,
+     "games": 5
+    },
+    {
      "id": 16000000,
      "name": "SHELLY",
      "wins": 2,
      "losses": 3,
      "draws": 0,
      "games": 5
+    },
+    {
+     "id": 16000110,
+     "name": "VINCE",
+     "wins": 2,
+     "losses": 3,
+     "draws": 0,
+     "games": 5
+    },
+    {
+     "id": 16000040,
+     "name": "AMBER",
+     "wins": 0,
+     "losses": 4,
+     "draws": 0,
+     "games": 4
+    },
+    {
+     "id": 16000046,
+     "name": "BELLE",
+     "wins": 2,
+     "losses": 2,
+     "draws": 0,
+     "games": 4
     },
     {
      "id": 16000010,
@@ -2676,36 +2808,12 @@
      "games": 4
     },
     {
-     "id": 16000103,
-     "name": "NAJIA",
-     "wins": 2,
-     "losses": 2,
-     "draws": 0,
-     "games": 4
-    },
-    {
      "id": 16000086,
      "name": "SHADE",
      "wins": 3,
      "losses": 1,
      "draws": 0,
      "games": 4
-    },
-    {
-     "id": 16000110,
-     "name": "VINCE",
-     "wins": 2,
-     "losses": 2,
-     "draws": 0,
-     "games": 4
-    },
-    {
-     "id": 16000046,
-     "name": "BELLE",
-     "wins": 2,
-     "losses": 1,
-     "draws": 0,
-     "games": 3
     },
     {
      "id": 16000082,
@@ -2716,8 +2824,32 @@
      "games": 3
     },
     {
+     "id": 16000035,
+     "name": "GALE",
+     "wins": 2,
+     "losses": 1,
+     "draws": 0,
+     "games": 3
+    },
+    {
      "id": 16000048,
      "name": "GROM",
+     "wins": 2,
+     "losses": 1,
+     "draws": 0,
+     "games": 3
+    },
+    {
+     "id": 16000085,
+     "name": "KENJI",
+     "wins": 1,
+     "losses": 2,
+     "draws": 0,
+     "games": 3
+    },
+    {
+     "id": 16000091,
+     "name": "LUMI",
      "wins": 2,
      "losses": 1,
      "draws": 0,
@@ -2764,14 +2896,6 @@
      "games": 2
     },
     {
-     "id": 16000040,
-     "name": "AMBER",
-     "wins": 0,
-     "losses": 2,
-     "draws": 0,
-     "games": 2
-    },
-    {
      "id": 16000051,
      "name": "ASH",
      "wins": 0,
@@ -2812,14 +2936,6 @@
      "games": 2
     },
     {
-     "id": 16000085,
-     "name": "KENJI",
-     "wins": 0,
-     "losses": 2,
-     "draws": 0,
-     "games": 2
-    },
-    {
      "id": 16000077,
      "name": "LARRY & LAWRIE",
      "wins": 1,
@@ -2844,10 +2960,34 @@
      "games": 2
     },
     {
+     "id": 16000078,
+     "name": "MELODIE",
+     "wins": 2,
+     "losses": 0,
+     "draws": 0,
+     "games": 2
+    },
+    {
      "id": 16000097,
      "name": "MINA",
      "wins": 2,
      "losses": 0,
+     "draws": 0,
+     "games": 2
+    },
+    {
+     "id": 16000011,
+     "name": "MORTIS",
+     "wins": 2,
+     "losses": 0,
+     "draws": 0,
+     "games": 2
+    },
+    {
+     "id": 16000031,
+     "name": "MR. P",
+     "wins": 1,
+     "losses": 1,
      "draws": 0,
      "games": 2
     },
@@ -2868,8 +3008,24 @@
      "games": 2
     },
     {
+     "id": 16000099,
+     "name": "PIERCE",
+     "wins": 2,
+     "losses": 0,
+     "draws": 0,
+     "games": 2
+    },
+    {
      "id": 16000095,
      "name": "ALLI",
+     "wins": 0,
+     "losses": 1,
+     "draws": 0,
+     "games": 1
+    },
+    {
+     "id": 16000058,
+     "name": "BONNIE",
      "wins": 0,
      "losses": 1,
      "draws": 0,
@@ -2908,14 +3064,6 @@
      "games": 1
     },
     {
-     "id": 16000035,
-     "name": "GALE",
-     "wins": 1,
-     "losses": 0,
-     "draws": 0,
-     "games": 1
-    },
-    {
      "id": 16000021,
      "name": "GENE",
      "wins": 0,
@@ -2948,6 +3096,14 @@
      "games": 1
     },
     {
+     "id": 16000087,
+     "name": "JUJU",
+     "wins": 1,
+     "losses": 0,
+     "draws": 0,
+     "games": 1
+    },
+    {
      "id": 16000094,
      "name": "KAZE",
      "wins": 0,
@@ -2956,42 +3112,10 @@
      "games": 1
     },
     {
-     "id": 16000091,
-     "name": "LUMI",
-     "wins": 1,
-     "losses": 0,
-     "draws": 0,
-     "games": 1
-    },
-    {
      "id": 16000052,
      "name": "MEG",
      "wins": 0,
      "losses": 1,
-     "draws": 0,
-     "games": 1
-    },
-    {
-     "id": 16000078,
-     "name": "MELODIE",
-     "wins": 1,
-     "losses": 0,
-     "draws": 0,
-     "games": 1
-    },
-    {
-     "id": 16000011,
-     "name": "MORTIS",
-     "wins": 1,
-     "losses": 0,
-     "draws": 0,
-     "games": 1
-    },
-    {
-     "id": 16000031,
-     "name": "MR. P",
-     "wins": 1,
-     "losses": 0,
      "draws": 0,
      "games": 1
     },
@@ -3012,16 +3136,24 @@
      "games": 1
     },
     {
-     "id": 16000099,
-     "name": "PIERCE",
+     "id": 16000060,
+     "name": "SAM",
      "wins": 1,
      "losses": 0,
      "draws": 0,
      "games": 1
     },
     {
-     "id": 16000060,
-     "name": "SAM",
+     "id": 16000028,
+     "name": "SANDY",
+     "wins": 0,
+     "losses": 1,
+     "draws": 0,
+     "games": 1
+    },
+    {
+     "id": 16000102,
+     "name": "SIRIUS",
      "wins": 1,
      "losses": 0,
      "draws": 0,
@@ -3042,10 +3174,10 @@
      "map": "Hideout",
      "mode": "bounty",
      "modeId": 3,
-     "wins": 10,
+     "wins": 11,
      "losses": 3,
      "draws": 0,
-     "games": 13,
+     "games": 14,
      "brawlers": [
       {
        "id": 16000109,
@@ -3090,6 +3222,14 @@
       {
        "id": 16000035,
        "name": "GALE",
+       "wins": 1,
+       "losses": 0,
+       "draws": 0,
+       "games": 1
+      },
+      {
+       "id": 16000075,
+       "name": "MICO",
        "wins": 1,
        "losses": 0,
        "draws": 0,
@@ -3215,9 +3355,9 @@
      "mode": "bounty",
      "modeId": 3,
      "wins": 4,
-     "losses": 6,
+     "losses": 7,
      "draws": 0,
-     "games": 10,
+     "games": 11,
      "brawlers": [
       {
        "id": 16000103,
@@ -3240,6 +3380,50 @@
        "name": "EDGAR",
        "wins": 0,
        "losses": 2,
+       "draws": 0,
+       "games": 2
+      },
+      {
+       "id": 16000075,
+       "name": "MICO",
+       "wins": 0,
+       "losses": 1,
+       "draws": 0,
+       "games": 1
+      }
+     ]
+    },
+    {
+     "id": 15000368,
+     "map": "Belle's Rock",
+     "mode": "knockout",
+     "modeId": 20,
+     "wins": 5,
+     "losses": 4,
+     "draws": 0,
+     "games": 9,
+     "brawlers": [
+      {
+       "id": 16000075,
+       "name": "MICO",
+       "wins": 3,
+       "losses": 2,
+       "draws": 0,
+       "games": 5
+      },
+      {
+       "id": 16000043,
+       "name": "EDGAR",
+       "wins": 1,
+       "losses": 1,
+       "draws": 0,
+       "games": 2
+      },
+      {
+       "id": 16000069,
+       "name": "HANK",
+       "wins": 1,
+       "losses": 1,
        "draws": 0,
        "games": 2
       }
@@ -3274,36 +3458,36 @@
      ]
     },
     {
-     "id": 15000368,
-     "map": "Belle's Rock",
-     "mode": "knockout",
-     "modeId": 20,
-     "wins": 5,
-     "losses": 2,
+     "id": 15000292,
+     "map": "Open Business",
+     "mode": "hotZone",
+     "modeId": 17,
+     "wins": 2,
+     "losses": 5,
      "draws": 0,
      "games": 7,
      "brawlers": [
       {
-       "id": 16000075,
-       "name": "MICO",
-       "wins": 3,
-       "losses": 2,
+       "id": 16000109,
+       "name": "COSMO",
+       "wins": 2,
+       "losses": 3,
        "draws": 0,
        "games": 5
       },
       {
-       "id": 16000043,
-       "name": "EDGAR",
-       "wins": 1,
-       "losses": 0,
+       "id": 16000073,
+       "name": "CHUCK",
+       "wins": 0,
+       "losses": 1,
        "draws": 0,
        "games": 1
       },
       {
-       "id": 16000069,
-       "name": "HANK",
-       "wins": 1,
-       "losses": 0,
+       "id": 16000043,
+       "name": "EDGAR",
+       "wins": 0,
+       "losses": 1,
        "draws": 0,
        "games": 1
       }
@@ -3354,8 +3538,8 @@
      ]
     },
     {
-     "id": 15000292,
-     "map": "Open Business",
+     "id": 15000306,
+     "map": "Dueling Beetles",
      "mode": "hotZone",
      "modeId": 17,
      "wins": 1,
@@ -3364,8 +3548,8 @@
      "games": 6,
      "brawlers": [
       {
-       "id": 16000109,
-       "name": "COSMO",
+       "id": 16000069,
+       "name": "HANK",
        "wins": 1,
        "losses": 3,
        "draws": 0,
@@ -3380,10 +3564,54 @@
        "games": 1
       },
       {
+       "id": 16000005,
+       "name": "SPIKE",
+       "wins": 0,
+       "losses": 1,
+       "draws": 0,
+       "games": 1
+      }
+     ]
+    },
+    {
+     "id": 15000007,
+     "map": "Hard Rock Mine",
+     "mode": "gemGrab",
+     "modeId": 0,
+     "wins": 2,
+     "losses": 4,
+     "draws": 0,
+     "games": 6,
+     "brawlers": [
+      {
        "id": 16000043,
        "name": "EDGAR",
        "wins": 0,
-       "losses": 1,
+       "losses": 2,
+       "draws": 0,
+       "games": 2
+      },
+      {
+       "id": 16000075,
+       "name": "MICO",
+       "wins": 0,
+       "losses": 2,
+       "draws": 0,
+       "games": 2
+      },
+      {
+       "id": 16000069,
+       "name": "HANK",
+       "wins": 1,
+       "losses": 0,
+       "draws": 0,
+       "games": 1
+      },
+      {
+       "id": 16000059,
+       "name": "OTIS",
+       "wins": 1,
+       "losses": 0,
        "draws": 0,
        "games": 1
       }
@@ -3426,82 +3654,30 @@
      ]
     },
     {
-     "id": 15000306,
-     "map": "Dueling Beetles",
-     "mode": "hotZone",
-     "modeId": 17,
+     "id": 15000082,
+     "map": "Layer Cake",
+     "mode": "bounty",
+     "modeId": 3,
      "wins": 1,
      "losses": 4,
      "draws": 0,
      "games": 5,
      "brawlers": [
       {
-       "id": 16000069,
-       "name": "HANK",
-       "wins": 1,
-       "losses": 2,
+       "id": 16000075,
+       "name": "MICO",
+       "wins": 0,
+       "losses": 3,
        "draws": 0,
        "games": 3
       },
       {
-       "id": 16000073,
-       "name": "CHUCK",
-       "wins": 0,
+       "id": 16000109,
+       "name": "COSMO",
+       "wins": 1,
        "losses": 1,
-       "draws": 0,
-       "games": 1
-      },
-      {
-       "id": 16000005,
-       "name": "SPIKE",
-       "wins": 0,
-       "losses": 1,
-       "draws": 0,
-       "games": 1
-      }
-     ]
-    },
-    {
-     "id": 15000007,
-     "map": "Hard Rock Mine",
-     "mode": "gemGrab",
-     "modeId": 0,
-     "wins": 2,
-     "losses": 3,
-     "draws": 0,
-     "games": 5,
-     "brawlers": [
-      {
-       "id": 16000043,
-       "name": "EDGAR",
-       "wins": 0,
-       "losses": 2,
        "draws": 0,
        "games": 2
-      },
-      {
-       "id": 16000069,
-       "name": "HANK",
-       "wins": 1,
-       "losses": 0,
-       "draws": 0,
-       "games": 1
-      },
-      {
-       "id": 16000075,
-       "name": "MICO",
-       "wins": 0,
-       "losses": 1,
-       "draws": 0,
-       "games": 1
-      },
-      {
-       "id": 16000059,
-       "name": "OTIS",
-       "wins": 1,
-       "losses": 0,
-       "draws": 0,
-       "games": 1
       }
      ]
     },
@@ -3536,6 +3712,42 @@
        "name": "DOUG",
        "wins": 0,
        "losses": 1,
+       "draws": 0,
+       "games": 1
+      }
+     ]
+    },
+    {
+     "id": 15000011,
+     "map": "Undermine",
+     "mode": "gemGrab",
+     "modeId": 0,
+     "wins": 4,
+     "losses": 1,
+     "draws": 0,
+     "games": 5,
+     "brawlers": [
+      {
+       "id": 16000035,
+       "name": "GALE",
+       "wins": 2,
+       "losses": 1,
+       "draws": 0,
+       "games": 3
+      },
+      {
+       "id": 16000061,
+       "name": "GUS",
+       "wins": 1,
+       "losses": 0,
+       "draws": 0,
+       "games": 1
+      },
+      {
+       "id": 16000075,
+       "name": "MICO",
+       "wins": 1,
+       "losses": 0,
        "draws": 0,
        "games": 1
       }
@@ -3670,50 +3882,78 @@
      ]
     },
     {
-     "id": 15000011,
-     "map": "Undermine",
-     "mode": "gemGrab",
-     "modeId": 0,
-     "wins": 3,
+     "id": 15000072,
+     "map": "Bridge Too Far",
+     "mode": "heist",
+     "modeId": 2,
+     "wins": 1,
      "losses": 1,
      "draws": 0,
-     "games": 4,
+     "games": 2,
      "brawlers": [
       {
-       "id": 16000035,
-       "name": "GALE",
-       "wins": 2,
-       "losses": 1,
-       "draws": 0,
-       "games": 3
-      },
-      {
-       "id": 16000061,
-       "name": "GUS",
+       "id": 16000073,
+       "name": "CHUCK",
        "wins": 1,
        "losses": 0,
+       "draws": 0,
+       "games": 1
+      },
+      {
+       "id": 16000022,
+       "name": "TICK",
+       "wins": 0,
+       "losses": 1,
        "draws": 0,
        "games": 1
       }
      ]
     },
     {
-     "id": 15000082,
-     "map": "Layer Cake",
-     "mode": "bounty",
-     "modeId": 3,
-     "wins": 0,
-     "losses": 3,
+     "id": 15000010,
+     "map": "Gem Fort",
+     "mode": "gemGrab",
+     "modeId": 0,
+     "wins": 2,
+     "losses": 0,
      "draws": 0,
-     "games": 3,
+     "games": 2,
      "brawlers": [
       {
-       "id": 16000075,
-       "name": "MICO",
-       "wins": 0,
-       "losses": 3,
+       "id": 16000069,
+       "name": "HANK",
+       "wins": 2,
+       "losses": 0,
        "draws": 0,
-       "games": 3
+       "games": 2
+      }
+     ]
+    },
+    {
+     "id": 15000053,
+     "map": "Hot Potato",
+     "mode": "heist",
+     "modeId": 2,
+     "wins": 1,
+     "losses": 1,
+     "draws": 0,
+     "games": 2,
+     "brawlers": [
+      {
+       "id": 16000073,
+       "name": "CHUCK",
+       "wins": 1,
+       "losses": 0,
+       "draws": 0,
+       "games": 1
+      },
+      {
+       "id": 16000039,
+       "name": "COLETTE",
+       "wins": 0,
+       "losses": 1,
+       "draws": 0,
+       "games": 1
       }
      ]
     },
@@ -3766,48 +4006,8 @@
      ]
     },
     {
-     "id": 15000072,
-     "map": "Bridge Too Far",
-     "mode": "heist",
-     "modeId": 2,
-     "wins": 1,
-     "losses": 0,
-     "draws": 0,
-     "games": 1,
-     "brawlers": [
-      {
-       "id": 16000073,
-       "name": "CHUCK",
-       "wins": 1,
-       "losses": 0,
-       "draws": 0,
-       "games": 1
-      }
-     ]
-    },
-    {
-     "id": 15000010,
-     "map": "Gem Fort",
-     "mode": "gemGrab",
-     "modeId": 0,
-     "wins": 1,
-     "losses": 0,
-     "draws": 0,
-     "games": 1,
-     "brawlers": [
-      {
-       "id": 16000069,
-       "name": "HANK",
-       "wins": 1,
-       "losses": 0,
-       "draws": 0,
-       "games": 1
-      }
-     ]
-    },
-    {
-     "id": 15000053,
-     "map": "Hot Potato",
+     "id": 15000019,
+     "map": "Safe Zone",
      "mode": "heist",
      "modeId": 2,
      "wins": 0,
@@ -3816,8 +4016,8 @@
      "games": 1,
      "brawlers": [
       {
-       "id": 16000039,
-       "name": "COLETTE",
+       "id": 16000001,
+       "name": "COLT",
        "wins": 0,
        "losses": 1,
        "draws": 0,
@@ -3828,7 +4028,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-11-30T23:43:53Z",
+   "lastChecked": "2026-12-01T00:35:59Z",
    "lastError": null,
    "possibleGaps": 0
   }
@@ -3838,12 +4038,12 @@
    "#QUJL8CLUC",
    "#2QL9URJRV"
   ],
-  "newestBattle": "2026-11-30T23:43:01Z",
+  "newestBattle": "2026-12-01T00:34:41Z",
   "totals": {
-   "wins": 53,
-   "losses": 72,
+   "wins": 59,
+   "losses": 80,
    "draws": 1,
-   "games": 126
+   "games": 140
   },
   "pairs": [
    {
@@ -3857,6 +4057,26 @@
     "games": 7
    },
    {
+    "id": 16000041,
+    "name": "LOU",
+    "id2": 16000069,
+    "name2": "HANK",
+    "wins": 2,
+    "losses": 2,
+    "draws": 0,
+    "games": 4
+   },
+   {
+    "id": 16000047,
+    "name": "SQUEAK",
+    "id2": 16000069,
+    "name2": "HANK",
+    "wins": 1,
+    "losses": 3,
+    "draws": 0,
+    "games": 4
+   },
+   {
     "id": 16000038,
     "name": "SURGE",
     "id2": 16000069,
@@ -3865,6 +4085,16 @@
     "losses": 2,
     "draws": 0,
     "games": 4
+   },
+   {
+    "id": 16000064,
+    "name": "GRAY",
+    "id2": 16000043,
+    "name2": "EDGAR",
+    "wins": 2,
+    "losses": 1,
+    "draws": 0,
+    "games": 3
    },
    {
     "id": 16000064,
@@ -3919,28 +4149,8 @@
    {
     "id": 16000041,
     "name": "LOU",
-    "id2": 16000069,
-    "name2": "HANK",
-    "wins": 1,
-    "losses": 2,
-    "draws": 0,
-    "games": 3
-   },
-   {
-    "id": 16000041,
-    "name": "LOU",
     "id2": 16000075,
     "name2": "MICO",
-    "wins": 1,
-    "losses": 2,
-    "draws": 0,
-    "games": 3
-   },
-   {
-    "id": 16000047,
-    "name": "SQUEAK",
-    "id2": 16000069,
-    "name2": "HANK",
     "wins": 1,
     "losses": 2,
     "draws": 0,
@@ -4033,16 +4243,6 @@
     "name2": "BULL",
     "wins": 0,
     "losses": 2,
-    "draws": 0,
-    "games": 2
-   },
-   {
-    "id": 16000064,
-    "name": "GRAY",
-    "id2": 16000043,
-    "name2": "EDGAR",
-    "wins": 2,
-    "losses": 0,
     "draws": 0,
     "games": 2
    },
@@ -4179,6 +4379,16 @@
    {
     "id": 16000003,
     "name": "BROCK",
+    "id2": 16000001,
+    "name2": "COLT",
+    "wins": 0,
+    "losses": 1,
+    "draws": 0,
+    "games": 1
+   },
+   {
+    "id": 16000003,
+    "name": "BROCK",
     "id2": 16000047,
     "name2": "SQUEAK",
     "wins": 0,
@@ -4267,6 +4477,26 @@
     "games": 1
    },
    {
+    "id": 16000012,
+    "name": "CROW",
+    "id2": 16000075,
+    "name2": "MICO",
+    "wins": 1,
+    "losses": 0,
+    "draws": 0,
+    "games": 1
+   },
+   {
+    "id": 16000018,
+    "name": "DARRYL",
+    "id2": 16000073,
+    "name2": "CHUCK",
+    "wins": 1,
+    "losses": 0,
+    "draws": 0,
+    "games": 1
+   },
+   {
     "id": 16000018,
     "name": "DARRYL",
     "id2": 16000071,
@@ -4283,6 +4513,16 @@
     "name2": "CHUCK",
     "wins": 1,
     "losses": 0,
+    "draws": 0,
+    "games": 1
+   },
+   {
+    "id": 16000056,
+    "name": "EVE",
+    "id2": 16000022,
+    "name2": "TICK",
+    "wins": 0,
+    "losses": 1,
     "draws": 0,
     "games": 1
    },
@@ -4497,10 +4737,30 @@
     "games": 1
    },
    {
+    "id": 16000028,
+    "name": "SANDY",
+    "id2": 16000075,
+    "name2": "MICO",
+    "wins": 0,
+    "losses": 1,
+    "draws": 0,
+    "games": 1
+   },
+   {
     "id": 16000102,
     "name": "SIRIUS",
     "id2": 16000035,
     "name2": "GALE",
+    "wins": 0,
+    "losses": 1,
+    "draws": 0,
+    "games": 1
+   },
+   {
+    "id": 16000102,
+    "name": "SIRIUS",
+    "id2": 16000069,
+    "name2": "HANK",
     "wins": 0,
     "losses": 1,
     "draws": 0,
@@ -4557,12 +4817,42 @@
     "games": 1
    },
    {
+    "id": 16000045,
+    "name": "STU",
+    "id2": 16000075,
+    "name2": "MICO",
+    "wins": 1,
+    "losses": 0,
+    "draws": 0,
+    "games": 1
+   },
+   {
     "id": 16000038,
     "name": "SURGE",
     "id2": 16000073,
     "name2": "CHUCK",
     "wins": 0,
     "losses": 1,
+    "draws": 0,
+    "games": 1
+   },
+   {
+    "id": 16000038,
+    "name": "SURGE",
+    "id2": 16000109,
+    "name2": "COSMO",
+    "wins": 0,
+    "losses": 1,
+    "draws": 0,
+    "games": 1
+   },
+   {
+    "id": 16000017,
+    "name": "TARA",
+    "id2": 16000109,
+    "name2": "COSMO",
+    "wins": 1,
+    "losses": 0,
     "draws": 0,
     "games": 1
    },
@@ -4589,6 +4879,16 @@
    {
     "id": 16000022,
     "name": "TICK",
+    "id2": 16000109,
+    "name2": "COSMO",
+    "wins": 1,
+    "losses": 0,
+    "draws": 0,
+    "games": 1
+   },
+   {
+    "id": 16000022,
+    "name": "TICK",
     "id2": 16000069,
     "name2": "HANK",
     "wins": 1,
@@ -4601,6 +4901,16 @@
     "name": "WILLOW",
     "id2": 16000109,
     "name2": "COSMO",
+    "wins": 0,
+    "losses": 1,
+    "draws": 0,
+    "games": 1
+   },
+   {
+    "id": 16000067,
+    "name": "WILLOW",
+    "id2": 16000075,
+    "name2": "MICO",
     "wins": 0,
     "losses": 1,
     "draws": 0,
@@ -4638,6 +4948,22 @@
     "starGames": 4,
     "damage": 303488,
     "dmgKills": 28,
+    "dmgGames": 6
+   },
+   {
+    "id": 16000065,
+    "name": "MANDY",
+    "wins": 3,
+    "losses": 3,
+    "draws": 0,
+    "games": 6,
+    "kills": 9,
+    "deaths": 12,
+    "kdGames": 6,
+    "starPlayers": 0,
+    "starGames": 5,
+    "damage": 191676,
+    "dmgKills": 9,
     "dmgGames": 6
    },
    {
@@ -4721,6 +5047,22 @@
     "dmgGames": 5
    },
    {
+    "id": 16000015,
+    "name": "PIPER",
+    "wins": 5,
+    "losses": 0,
+    "draws": 0,
+    "games": 5,
+    "kills": 7,
+    "deaths": 5,
+    "kdGames": 5,
+    "starPlayers": 1,
+    "starGames": 4,
+    "damage": 149898,
+    "dmgKills": 7,
+    "dmgGames": 5
+   },
+   {
     "id": 16000040,
     "name": "AMBER",
     "wins": 0,
@@ -4737,52 +5079,68 @@
     "dmgGames": 4
    },
    {
-    "id": 16000065,
-    "name": "MANDY",
-    "wins": 2,
-    "losses": 2,
-    "draws": 0,
-    "games": 4,
-    "kills": 5,
-    "deaths": 7,
-    "kdGames": 4,
-    "starPlayers": 0,
-    "starGames": 3,
-    "damage": 123168,
-    "dmgKills": 5,
-    "dmgGames": 4
-   },
-   {
-    "id": 16000015,
-    "name": "PIPER",
-    "wins": 4,
-    "losses": 0,
-    "draws": 0,
-    "games": 4,
-    "kills": 6,
-    "deaths": 3,
-    "kdGames": 4,
-    "starPlayers": 1,
-    "starGames": 3,
-    "damage": 128832,
-    "dmgKills": 6,
-    "dmgGames": 4
-   },
-   {
     "id": 16000003,
     "name": "BROCK",
     "wins": 0,
+    "losses": 4,
+    "draws": 0,
+    "games": 4,
+    "kills": 20,
+    "deaths": 17,
+    "kdGames": 4,
+    "starPlayers": 2,
+    "starGames": 4,
+    "damage": 220674,
+    "dmgKills": 20,
+    "dmgGames": 4
+   },
+   {
+    "id": 16000054,
+    "name": "FANG",
+    "wins": 1,
     "losses": 3,
     "draws": 0,
-    "games": 3,
-    "kills": 18,
-    "deaths": 12,
-    "kdGames": 3,
-    "starPlayers": 2,
+    "games": 4,
+    "kills": 17,
+    "deaths": 17,
+    "kdGames": 4,
+    "starPlayers": 1,
     "starGames": 3,
-    "damage": 178298,
-    "dmgKills": 18,
-    "dmgGames": 3
+    "damage": 144004,
+    "dmgKills": 17,
+    "dmgGames": 4
+   },
+   {
+    "id": 16000004,
+    "name": "RICO",
+    "wins": 3,
+    "losses": 1,
+    "draws": 0,
+    "games": 4,
+    "kills": 16,
+    "deaths": 14,
+    "kdGames": 4,
+    "starPlayers": 1,
+    "starGames": 3,
+    "damage": 230147,
+    "dmgKills": 16,
+    "dmgGames": 4
+   },
+   {
+    "id": 16000105,
+    "name": "STARR NOVA",
+    "wins": 0,
+    "losses": 4,
+    "draws": 0,
+    "games": 4,
+    "kills": 15,
+    "deaths": 18,
+    "kdGames": 4,
+    "starPlayers": 0,
+    "starGames": 3,
+    "damage": 148847,
+    "dmgKills": 15,
+    "dmgGames": 4
    },
    {
     "id": 16000042,
@@ -4801,22 +5159,6 @@
     "dmgGames": 3
    },
    {
-    "id": 16000054,
-    "name": "FANG",
-    "wins": 0,
-    "losses": 3,
-    "draws": 0,
-    "games": 3,
-    "kills": 9,
-    "deaths": 13,
-    "kdGames": 3,
-    "starPlayers": 0,
-    "starGames": 2,
-    "damage": 86655,
-    "dmgKills": 9,
-    "dmgGames": 3
-   },
-   {
     "id": 16000048,
     "name": "GROM",
     "wins": 0,
@@ -4830,6 +5172,22 @@
     "starGames": 3,
     "damage": 221058,
     "dmgKills": 12,
+    "dmgGames": 3
+   },
+   {
+    "id": 16000007,
+    "name": "JESSIE",
+    "wins": 2,
+    "losses": 1,
+    "draws": 0,
+    "games": 3,
+    "kills": 6,
+    "deaths": 12,
+    "kdGames": 3,
+    "starPlayers": 0,
+    "starGames": 3,
+    "damage": 105638,
+    "dmgKills": 6,
     "dmgGames": 3
    },
    {
@@ -4881,19 +5239,19 @@
     "dmgGames": 3
    },
    {
-    "id": 16000004,
-    "name": "RICO",
-    "wins": 3,
-    "losses": 0,
+    "id": 16000013,
+    "name": "POCO",
+    "wins": 2,
+    "losses": 1,
     "draws": 0,
     "games": 3,
-    "kills": 16,
+    "kills": 6,
     "deaths": 7,
     "kdGames": 3,
-    "starPlayers": 1,
-    "starGames": 2,
-    "damage": 203374,
-    "dmgKills": 16,
+    "starPlayers": 0,
+    "starGames": 3,
+    "damage": 104962,
+    "dmgKills": 6,
     "dmgGames": 3
    },
    {
@@ -4913,20 +5271,20 @@
     "dmgGames": 3
    },
    {
-    "id": 16000105,
-    "name": "STARR NOVA",
-    "wins": 0,
-    "losses": 3,
+    "id": 16000083,
+    "name": "CLANCY",
+    "wins": 2,
+    "losses": 0,
     "draws": 0,
-    "games": 3,
-    "kills": 13,
-    "deaths": 14,
-    "kdGames": 3,
-    "starPlayers": 0,
+    "games": 2,
+    "kills": 11,
+    "deaths": 6,
+    "kdGames": 2,
+    "starPlayers": 1,
     "starGames": 2,
-    "damage": 131541,
-    "dmgKills": 13,
-    "dmgGames": 3
+    "damage": 126821,
+    "dmgKills": 11,
+    "dmgGames": 2
    },
    {
     "id": 16000009,
@@ -4961,19 +5319,35 @@
     "dmgGames": 2
    },
    {
-    "id": 16000007,
-    "name": "JESSIE",
+    "id": 16000100,
+    "name": "GIGI",
     "wins": 1,
     "losses": 1,
     "draws": 0,
     "games": 2,
     "kills": 4,
-    "deaths": 8,
+    "deaths": 2,
+    "kdGames": 2,
+    "starPlayers": 1,
+    "starGames": 2,
+    "damage": 45049,
+    "dmgKills": 4,
+    "dmgGames": 2
+   },
+   {
+    "id": 16000023,
+    "name": "LEON",
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "games": 2,
+    "kills": 5,
+    "deaths": 9,
     "kdGames": 2,
     "starPlayers": 0,
     "starGames": 2,
-    "damage": 73235,
-    "dmgKills": 4,
+    "damage": 60517,
+    "dmgKills": 5,
     "dmgGames": 2
    },
    {
@@ -5009,19 +5383,19 @@
     "dmgGames": 2
    },
    {
-    "id": 16000013,
-    "name": "POCO",
+    "id": 16000107,
+    "name": "NORI",
     "wins": 1,
     "losses": 1,
     "draws": 0,
     "games": 2,
-    "kills": 2,
-    "deaths": 6,
+    "kills": 5,
+    "deaths": 8,
     "kdGames": 2,
     "starPlayers": 0,
     "starGames": 2,
-    "damage": 77709,
-    "dmgKills": 2,
+    "damage": 77309,
+    "dmgKills": 5,
     "dmgGames": 2
    },
    {
@@ -5137,22 +5511,6 @@
     "dmgGames": 1
    },
    {
-    "id": 16000083,
-    "name": "CLANCY",
-    "wins": 1,
-    "losses": 0,
-    "draws": 0,
-    "games": 1,
-    "kills": 6,
-    "deaths": 1,
-    "kdGames": 1,
-    "starPlayers": 1,
-    "starGames": 1,
-    "damage": 71438,
-    "dmgKills": 6,
-    "dmgGames": 1
-   },
-   {
     "id": 16000012,
     "name": "CROW",
     "wins": 0,
@@ -5201,22 +5559,6 @@
     "dmgGames": 1
    },
    {
-    "id": 16000100,
-    "name": "GIGI",
-    "wins": 1,
-    "losses": 0,
-    "draws": 0,
-    "games": 1,
-    "kills": 2,
-    "deaths": 0,
-    "kdGames": 1,
-    "starPlayers": 1,
-    "starGames": 1,
-    "damage": 15415,
-    "dmgKills": 2,
-    "dmgGames": 1
-   },
-   {
     "id": 16000050,
     "name": "GRIFF",
     "wins": 0,
@@ -5246,22 +5588,6 @@
     "starGames": 1,
     "damage": 39729,
     "dmgKills": 5,
-    "dmgGames": 1
-   },
-   {
-    "id": 16000023,
-    "name": "LEON",
-    "wins": 0,
-    "losses": 1,
-    "draws": 0,
-    "games": 1,
-    "kills": 0,
-    "deaths": 2,
-    "kdGames": 1,
-    "starPlayers": 0,
-    "starGames": 1,
-    "damage": 9586,
-    "dmgKills": 0,
     "dmgGames": 1
    },
    {
@@ -5345,22 +5671,6 @@
     "dmgGames": 1
    },
    {
-    "id": 16000107,
-    "name": "NORI",
-    "wins": 1,
-    "losses": 0,
-    "draws": 0,
-    "games": 1,
-    "kills": 1,
-    "deaths": 1,
-    "kdGames": 1,
-    "starPlayers": 0,
-    "starGames": 1,
-    "damage": 11255,
-    "dmgKills": 1,
-    "dmgGames": 1
-   },
-   {
     "id": 16000099,
     "name": "PIERCE",
     "wins": 1,
@@ -5374,6 +5684,22 @@
     "starGames": 1,
     "damage": 20560,
     "dmgKills": 1,
+    "dmgGames": 1
+   },
+   {
+    "id": 16000037,
+    "name": "SPROUT",
+    "wins": 0,
+    "losses": 1,
+    "draws": 0,
+    "games": 1,
+    "kills": 3,
+    "deaths": 2,
+    "kdGames": 1,
+    "starPlayers": 1,
+    "starGames": 1,
+    "damage": 49475,
+    "dmgKills": 3,
     "dmgGames": 1
    },
    {
@@ -5411,24 +5737,24 @@
   ],
   "perGame": [
    {
-    "games": 126,
-    "kills": 372,
-    "deaths": 235,
-    "damage": 4342164,
+    "games": 140,
+    "kills": 404,
+    "deaths": 263,
+    "damage": 4832691,
     "who": "#QUJL8CLUC"
    },
    {
-    "games": 126,
-    "kills": 288,
-    "deaths": 212,
-    "damage": 3329519,
+    "games": 140,
+    "kills": 315,
+    "deaths": 234,
+    "damage": 3684166,
     "who": "#2QL9URJRV"
    },
    {
-    "games": 126,
-    "kills": 314,
-    "deaths": 344,
-    "damage": 4384526,
+    "games": 140,
+    "kills": 356,
+    "deaths": 399,
+    "damage": 4929037,
     "who": "third"
    }
   ]
