@@ -624,6 +624,155 @@ def build_duo(a, b, stores):
     }
 
 
+# ---------- badges ----------
+# Each rule looks at one game. Team rules see our duo team; individual rules see one player
+# and their team. Rules only fire when every stat they need is present (never estimated).
+# Thresholds are mirrored in the badge text on the page (docs/index.html, BADGES).
+
+TEAM_BADGES = ("flawless", "graveyard", "speedrun", "weass", "deathrow")
+SOLO_BADGES = ("liability", "onemanarmy", "dmgdealer", "grim", "charity", "alien", "vulture",
+               "bark", "sga", "healer", "afk", "heistking", "squatter", "smooth", "tourist")
+RECENT_BADGES = 12
+
+
+def _stat(p, k):
+    v = (p.get("stats") or {}).get(k)
+    return v if isinstance(v, int) else None
+
+
+def _mode_stat(p, kind):
+    m = (p.get("stats") or {}).get("modeStat") or {}
+    return m.get("value") if m.get("type") == kind and isinstance(m.get("value"), int) else None
+
+
+def _team_sum(team, k):
+    vals = [_stat(p, k) for p in team]
+    return None if any(v is None for v in vals) else sum(vals)
+
+
+def team_badges(item, team):
+    b = item.get("battle") or {}
+    result, dur = b.get("result"), b.get("duration")
+    kills, deaths = _team_sum(team, "kills"), _team_sum(team, "deaths")
+    out = []
+    if result == "victory" and deaths == 0:
+        out.append("flawless")
+    if kills == 0:
+        out.append("graveyard")
+    if isinstance(dur, int) and dur < 60:
+        out.append("speedrun" if result == "victory" else "weass" if result == "defeat" else None)
+    if kills is not None and kills > 20:
+        out.append("deathrow")
+    return [x for x in out if x]
+
+
+def solo_badges(item, team, p):
+    b = item.get("battle") or {}
+    result, mode = b.get("result"), ((item.get("event") or {}).get("mode") or b.get("mode"))
+    win = result == "victory"
+    k, d, dmg, heal = _stat(p, "kills"), _stat(p, "deaths"), _stat(p, "damageDealt"), _stat(p, "healing")
+    tk, td = _team_sum(team, "kills"), _team_sum(team, "deaths")
+    out = []
+    if td is not None and td >= 3 and d == td:
+        out.append("liability")
+    if tk is not None and tk >= 3 and k == tk:
+        out.append("onemanarmy")
+    if dmg is not None and dmg > 100000:
+        out.append("dmgdealer")
+    if k is not None and d is not None:
+        kd = k / max(d, 1)   # same K/D rule as the rest of the site
+        if k >= 10 and kd > 2:
+            out.append("grim")
+        if d >= 8 and kd < 0.5:
+            out.append("charity")
+    others = [q for q in team if q is not p]
+    if win and None not in (k, d, dmg) and others and all(
+            None not in (_stat(q, "kills"), _stat(q, "deaths"), _stat(q, "damageDealt")) for q in others):
+        if all(dmg > _stat(q, "damageDealt") and k > _stat(q, "kills") and d <= _stat(q, "deaths") for q in others):
+            out.append("alien")
+    if k is not None and dmg is not None and k >= 3 and dmg / k < 3000:
+        out.append("vulture")
+    if k is not None and dmg is not None and k >= 2 and dmg / k > 35000:
+        out.append("bark")
+    star = ((b.get("starPlayer") or {}).get("tag"))
+    if result == "defeat" and star and norm_tag(star) == norm_tag(p.get("tag", "")):
+        out.append("sga")
+    if heal is not None and heal > 60000:
+        out.append("healer")
+    if dmg is not None and dmg < 5000:
+        out.append("afk")
+    safe = _mode_stat(p, "safeDamage")
+    if mode == "heist" and safe is not None and safe > 65000:
+        out.append("heistking")
+    zone = _mode_stat(p, "hotZoneTime")
+    if mode == "hotZone" and zone is not None and zone >= 55:
+        out.append("squatter")
+    if mode == "hotZone" and win and zone is not None and zone <= 5:
+        out.append("tourist")
+    stars = _mode_stat(p, "bountyStars")
+    if mode == "bounty" and win and stars is not None and stars > 10:
+        out.append("smooth")
+    return out
+
+
+def build_badges(tags, stores):
+    """Badge counts for each tracked player (all their ranked games), plus 'randoms' and
+    'team' over duo games (first two players on the same team, each game once)."""
+    groups = list(tags[:2]) + (["randoms", "team"] if len(tags) >= 2 else [])
+    counts = {bid: {g: 0 for g in groups if (g == "team") == (bid in TEAM_BADGES)}
+              for bid in TEAM_BADGES + SOLO_BADGES}
+    events = []
+
+    def earn(bid, who, item, p_or_team, name=None):
+        counts[bid][who] += 1
+        ev = item.get("event") or {}
+        brs = p_or_team if isinstance(p_or_team, list) else [p_or_team]
+        events.append({"badge": bid, "who": who, "time": iso(parse_battle_time(item["battleTime"])),
+                       "map": ev.get("map"), "mode": ev.get("mode") or (item.get("battle") or {}).get("mode"),
+                       "brawlers": [{"id": (q.get("brawler") or {}).get("id"), "name": (q.get("brawler") or {}).get("name")}
+                                    for q in brs],
+                       "name": name})
+
+    ok = lambda it: (it.get("battle") or {}).get("result") in RESULTS and it.get("battleTime")
+    # Individual badges: each tracked player in their own ranked games (their own records,
+    # so "result" is from their side).
+    for tag in tags[:2]:
+        seen = set()
+        for item in stores.get(tag, []):
+            if not ok(item) or item["battleTime"] in seen:
+                continue
+            seen.add(item["battleTime"])
+            team = team_with(item, tag)
+            if not team:
+                continue
+            me = next(q for q in team if norm_tag(q.get("tag", "")) == tag)
+            for bid in solo_badges(item, team, me):
+                earn(bid, tag, item, me)
+    # Duo games: team badges and the random third's individual badges.
+    if len(tags) >= 2:
+        a, b = tags[0], tags[1]
+        seen = set()
+        for item in stores.get(a, []) + stores.get(b, []):
+            if not ok(item) or item["battleTime"] in seen:
+                continue
+            team = team_with(item, a, b)
+            if not team:
+                continue
+            seen.add(item["battleTime"])
+            for bid in team_badges(item, team):
+                earn(bid, "team", item, team)
+            for q in team:
+                if norm_tag(q.get("tag", "")) not in (a, b):
+                    for bid in solo_badges(item, team, q):
+                        earn(bid, "randoms", item, q, name=q.get("name"))
+    order = {bid: i for i, bid in enumerate(TEAM_BADGES + SOLO_BADGES)}
+    events.sort(key=lambda e: (e["time"], -order[e["badge"]]), reverse=True)
+    last = {}
+    for e in events:
+        last.setdefault(e["badge"], e)
+    return {"counts": counts, "last": last, "recent": events[:RECENT_BADGES]}
+
+
 # ---------- main ----------
 
 def player_configs(config):
@@ -734,6 +883,7 @@ def main():
     stats = {"players": players}
     if len(tags) >= 2:
         stats["duo"] = build_duo(tags[0], tags[1], stores)
+    stats["badges"] = build_badges(tags, stores)
 
     old = read_json(STATS, {})
     olds = old.get("players") or []
