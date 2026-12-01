@@ -1033,9 +1033,12 @@ def _card_rows(tags, stores):
         mode = (item.get("event") or {}).get("mode") or b.get("mode")
         star = (b.get("starPlayer") or {}).get("tag")
         when = parse_battle_time(bt)
+        owner = norm_tag(item.get("player", ""))   # whose battlelog this came from: result is from their side
+        flip = {"victory": "defeat", "defeat": "victory", "draw": "draw"}
         for team in b.get("teams") or []:
             tags_here = {norm_tag(p.get("tag", "")) for p in team}
             duo = b2 is not None and a in tags_here and b2 in tags_here
+            result = b.get("result") if owner in tags_here else flip.get(b.get("result"))
             for p in team:
                 k, d, dmg, heal = (_stat(p, x) for x in ("kills", "deaths", "damageDealt", "healing"))
                 if None in (k, d, dmg, heal):
@@ -1049,7 +1052,8 @@ def _card_rows(tags, stores):
                 tag = norm_tag(p.get("tag", ""))
                 row = {"mode": mode, "dmg": dmg / mins, "kil": k / mins, "dth": d / mins, "sup": heal / mins,
                        "obj": obj, "starGame": bool(star), "star": bool(star) and norm_tag(star) == tag,
-                       "when": when, "brawler": p.get("brawler") or {}}
+                       "when": when, "brawler": p.get("brawler") or {}, "result": result,
+                       "map": (item.get("event") or {}).get("map")}
                 pool.append(row)
                 if tag in groups:
                     groups[tag].append(row)
@@ -1058,8 +1062,9 @@ def _card_rows(tags, stores):
     return pool, groups
 
 
-def _card_ratings(rows, pool, pool_by):
-    """Ratings for a set of player-games. Returns {stat: {rating, value, beats, games}} and overall."""
+def _card_ratings(rows, pool, pool_by, min_obj=1):
+    """Ratings for a set of player-games. Returns {stat: {rating, value, beats, games}} and overall.
+    OBJ needs at least min_obj games in modes with an objective stat; otherwise it's left out."""
     if not rows:
         return None, None
     out = {}
@@ -1074,7 +1079,7 @@ def _card_ratings(rows, pool, pool_by):
     for r in rows:
         if r["obj"] is not None:
             by_mode.setdefault(r["mode"], []).append(r["obj"])
-    if by_mode:
+    if by_mode and sum(len(v) for v in by_mode.values()) >= min_obj:
         w = sum(len(v) for v in by_mode.values())
         q = sum(_beats(sum(v) / len(v), pool_by["obj:" + m]) * len(v) for m, v in by_mode.items()) / w
         out["obj"] = {"rating": _rating(q), "beats": round(q, 4), "games": w,
@@ -1150,7 +1155,54 @@ def build_cards(tags, stores, brawler_list, profiles, now):
             if card.get("profile"):
                 card["profile"] = {k: v for k, v in card["profile"].items() if k != "skins"}
         cards.append(card)
-    return {"cards": cards, "pool": len(pool)}
+    return {"cards": cards, "pool": len(pool), "brawlers": _brawler_cards(groups, pool, pool_by),
+            "brawlerMin": BRAWLER_CARD_MIN}
+
+
+BRAWLER_CARD_MIN = 10      # games on a brawler to unlock its mini card
+BRAWLER_CARD_MIN_OBJ = 3   # objective games needed for an OBJ rating on a mini card
+BEST_MAP_MIN = 5           # games on a map to count as the brawler's best map
+
+
+def _brawler_cards(groups, pool, pool_by):
+    """Mini cards: the same ratings as the player cards, from one player's games on one brawler."""
+    out = {}
+    for who, rows in groups.items():
+        by_br = {}
+        for r in rows:
+            br = r["brawler"]
+            key = str(br.get("id") or "name:" + norm_name(br.get("name", "?")))
+            by_br.setdefault(key, []).append(r)
+        cards = {}
+        for key, rs in by_br.items():
+            if len(rs) < BRAWLER_CARD_MIN:
+                continue
+            ratings, ovr = _card_ratings(rs, pool, pool_by, min_obj=BRAWLER_CARD_MIN_OBJ)
+            if ratings is None:
+                continue
+            res = {"victory": 0, "defeat": 0, "draw": 0}
+            maps = {}
+            for r in rs:
+                res[r["result"]] = res.get(r["result"], 0) + 1
+                if r.get("map"):
+                    m = maps.setdefault(r["map"], {"map": r["map"], "mode": r["mode"], "wins": 0, "losses": 0, "draws": 0, "games": 0})
+                    m["games"] += 1
+                    m[{"victory": "wins", "defeat": "losses"}.get(r["result"], "draws")] += 1
+            best = None
+            for m in maps.values():
+                wl = m["wins"] + m["losses"]
+                if m["games"] < BEST_MAP_MIN or not wl:
+                    continue
+                rate = m["wins"] / wl
+                if best is None or (rate, m["games"]) > (best["rate"], best["games"]) or \
+                        ((rate, m["games"]) == (best["rate"], best["games"]) and m["map"] < best["map"]):
+                    best = dict(m, rate=round(rate, 4))
+            br = rs[0]["brawler"]
+            cards[key] = {"id": br.get("id"), "name": br.get("name"), "games": len(rs), "ratings": ratings, "ovr": ovr,
+                          "wins": res["victory"], "losses": res["defeat"], "draws": res["draw"],
+                          "stars": sum(1 for r in rs if r["star"]), "bestMap": best}
+        out[who] = cards
+    return out
 
 
 def _pool_by(pool):

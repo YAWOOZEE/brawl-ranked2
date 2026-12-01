@@ -613,6 +613,46 @@
     .bg-hd { gap: 8px; }
     .res { min-width: 0; }
   }
+  /* ---------- Mini brawler cards (dropdowns in the brawler tables) ---------- */
+  .dd { display: grid; grid-template-rows: 1fr; animation: ddopen .28s ease-out; }
+  .dd > div { overflow: hidden; min-height: 0; }
+  .dd.closing { animation: ddclose .2s ease-in forwards; }
+  @keyframes ddopen { from { grid-template-rows: 0fr; opacity: 0; } to { grid-template-rows: 1fr; opacity: 1; } }
+  @keyframes ddclose { from { grid-template-rows: 1fr; opacity: 1; } to { grid-template-rows: 0fr; opacity: 0; } }
+  .wrap > table > tbody > tr.detail > td:has(.dd) { padding: 4px 10px 14px; }
+  .mc-row { position: sticky; left: 10px; display: flex; gap: 16px; align-items: center; width: max-content; max-width: calc(100vw - 52px); padding-top: 6px; }
+  .mc { position: relative; width: 250px; flex: none; clip-path: polygon(9% 0, 91% 0, 100% 5%, 100% 92%, 50% 100%, 0 92%, 0 5%);
+    background: var(--rim); padding: 5px; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .4)); }
+  .mc-in { position: relative; overflow: hidden; color: var(--ink); background: var(--metal); padding: 14px 16px 30px;
+    clip-path: polygon(9% 0, 91% 0, 100% 5%, 100% 92%, 50% 100%, 0 92%, 0 5%); font-family: "Barlow Condensed", system-ui, sans-serif; }
+  .mc-in::before { content: ""; position: absolute; inset: -20%; pointer-events: none; opacity: var(--rays, .18);
+    background: repeating-conic-gradient(from 0deg at 70% 25%, rgba(255, 255, 255, .55) 0deg 4deg, transparent 4deg 12deg);
+    mask-image: radial-gradient(circle at 70% 25%, #000, transparent 70%); -webkit-mask-image: radial-gradient(circle at 70% 25%, #000, transparent 70%); }
+  .mc-in::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 5; mix-blend-mode: overlay;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .8) 50%, transparent 65%); transform: translateX(-130%); }
+  .mc:hover .mc-in::after { transform: translateX(130%); transition: transform .8s ease; }
+  .mc .holo { opacity: .3; }
+  .mc-top { position: relative; z-index: 2; display: flex; align-items: flex-start; gap: 6px; height: 118px; }
+  .mc-ovr { display: flex; flex-direction: column; align-items: center; width: 64px; flex: none; padding-top: 4px; }
+  .mc-ovr b { font-size: 46px; font-weight: 800; line-height: .9; }
+  .mc-ovr span { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-align: center; line-height: 1.1; margin-top: 3px; }
+  .mc-art { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+  .mc-art img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .35)); }
+  .mc-nm { position: relative; z-index: 2; text-align: center; margin-top: 4px; }
+  .mc-nm b { display: block; font-size: 24px; font-weight: 800; line-height: 1; text-transform: uppercase; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-shadow: 1.5px 0 0 #111, -1.5px 0 0 #111, 0 1.5px 0 #111, 0 -1.5px 0 #111, 1px 1px 0 #111, -1px -1px 0 #111, 1px -1px 0 #111, -1px 1px 0 #111, 0 3px 0 rgba(0, 0, 0, .45); padding: 2px 4px; }
+  .mc-nm span { font-size: 13px; font-weight: 600; font-style: italic; opacity: .8; }
+  .mc-rt { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 10px; margin: 8px 4px 0; padding-top: 6px; border-top: 1.5px solid rgba(0, 0, 0, .2); }
+  .t-special .mc-rt, .t-special .mc-info { border-color: rgba(255, 255, 255, .25); }
+  .mc-rt div { display: flex; align-items: baseline; gap: 5px; font-size: 14px; font-weight: 600; }
+  .mc-rt b { font-size: 17px; font-weight: 800; min-width: 1.3em; font-variant-numeric: tabular-nums; }
+  .mc-rt span { letter-spacing: .05em; opacity: .85; }
+  .mc-info { position: relative; z-index: 2; margin: 8px 4px 0; padding-top: 6px; border-top: 1.5px solid rgba(0, 0, 0, .2); text-align: center; font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+  .mc-info small { display: block; font-size: 12px; font-weight: 600; opacity: .8; }
+  .mc-pill { display: inline-grid; place-items: center; min-width: 24px; height: 18px; padding: 0 5px; margin-left: 8px; border-radius: 5px; vertical-align: 1px;
+    font: 800 12px/1 "Barlow Condensed", system-ui, sans-serif; color: var(--ink); background: var(--metal); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15); }
+  small.unlock { display: block; font-size: 11px; color: var(--muted); font-weight: 400; margin-top: 1px; }
+  @media (prefers-reduced-motion: reduce) { .dd, .dd.closing { animation: none; } .mc:hover .mc-in::after { transition: none; } }
 </style>
 </head>
 <body>
@@ -892,11 +932,11 @@
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   }
 
-  function brawlerCell(r) {
+  function brawlerCell(r, extra) {
     var icon = r.id
       ? '<img src="https://cdn.brawlify.com/brawlers/borderless/' + r.id + '.png" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=ph>' + esc(r.display[0]) + '</span>\'">'
       : '<span class="ph">' + esc(r.display[0]) + "</span>";
-    return '<td><div class="b">' + icon + "<span>" + esc(r.display) + "</span></div></td>";
+    return '<td><div class="b">' + icon + "<span>" + esc(r.display) + (extra || "") + "</span></div></td>";
   }
   function pctCell(r) {
     var p = pct(r);
@@ -942,6 +982,8 @@
     this.rowHtml = rowHtml;
     this.detailHtml = opts.detailHtml;
     this.keyOf = opts.keyOf;
+    this.canExpand = opts.canExpand;
+    this.single = !!opts.single;
     this.expanded = {};
     this.el.querySelectorAll(":scope > thead th").forEach(function (th) {
       th.addEventListener("click", function () {
@@ -953,10 +995,28 @@
       var tbody = this.el.querySelector(":scope > tbody");
       var toggle = function (tr) {
         var key = tr.dataset.key;
+        var refocus = function () {
+          var again = tbody.querySelector('tr.expandable[data-key="' + CSS.escape(key) + '"]');
+          if (again) again.focus({ preventScroll: true });
+        };
+        if (opts.single) {
+          // One dropdown at a time; it slides shut before the table redraws.
+          var openRow = tbody.querySelector("tr.detail .dd");
+          var wasOpen = !!self.expanded[key];
+          var finish = function () {
+            self.expanded = {};
+            if (!wasOpen) self.expanded[key] = true;
+            self.render(); refocus();
+          };
+          if (openRow && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            openRow.classList.add("closing");
+            setTimeout(finish, 200);
+          } else finish();
+          return;
+        }
         if (self.expanded[key]) delete self.expanded[key]; else self.expanded[key] = true;
         self.render();
-        var again = tbody.querySelector('tr.expandable[data-key="' + CSS.escape(key) + '"]');
-        if (again) again.focus({ preventScroll: true });
+        refocus();
       };
       tbody.addEventListener("click", function (e) {
         if (opts.onDetailClick && opts.onDetailClick(e)) return;
@@ -977,23 +1037,36 @@
     this.el.querySelector(":scope > tbody").innerHTML = this.rows.length
       ? this.rows.map(function (r) {
           var few = r.games <= FEW ? "few" : "";
-          if (!self.detailHtml) return '<tr class="' + few + '">' + self.rowHtml(r) + "</tr>";
+          if (!self.detailHtml || (self.canExpand && !self.canExpand(r))) return '<tr class="' + few + '">' + self.rowHtml(r) + "</tr>";
           var key = self.keyOf(r), open = !!self.expanded[key];
           return '<tr class="expandable ' + few + '" tabindex="0" data-key="' + esc(key) + '" aria-expanded="' + open + '">' +
             self.rowHtml(r) + "</tr>" +
-            (open ? '<tr class="detail"><td colspan="' + cols + '">' + self.detailHtml(r) + "</td></tr>" : "");
+            (open ? '<tr class="detail"><td colspan="' + cols + '">' + (self.single ? '<div class="dd"><div>' + self.detailHtml(r) + "</div></div>" : self.detailHtml(r)) + "</td></tr>" : "");
         }).join("")
       : '<tr><td class="empty" colspan="' + cols + '">No games yet.</td></tr>';
   };
 
+  // Mini brawler cards (Cards tab ratings for one brawler). Rows with 10+ games open a dropdown.
+  function brKey(r) { return String(r.id || "name:" + String(r.name || "").toLowerCase().replace(/[\s.]/g, "")); }
+  function miniFor(who, r) {
+    var all = data && data.cards && data.cards.brawlers;
+    return all && all[who] ? all[who][brKey(r)] : null;
+  }
+  function unlockTag(who, r) {
+    var c = miniFor(who, r);
+    if (c) return '<span class="mc-pill t-' + tierOf(c.ovr) + '" title="Tap for the ' + esc(title(c.name)) + ' card">' + c.ovr + "</span>";
+    var need = (data && data.cards && data.cards.brawlerMin) || 10;
+    return r.games < need ? '<small class="unlock">' + r.games + "/" + need + " games to unlock card</small>" : "";
+  }
   var brawlers = new Table("t-brawlers", function (r) {
-    return brawlerCell(r) +
+    return brawlerCell(r, unlockTag(brawlers.who, r)) +
       "<td>" + r.wins + "</td><td>" + r.losses + "</td>" + gamesCell(r) +
       pctCell(r) +
       "<td" + (r.kdGames ? ' title="' + r.kills + " kills / " + r.deaths + " deaths in " + r.kdGames + ' games"' : "") + ">" +
       (kd(r) === null ? "–" : kd(r).toFixed(2)) + "</td>" + dpkCell(r) +
       '<td title="' + starTitle(r) + '">' + fmtPct(star(r)) + "</td>";
-  });
+  }, { single: true, keyOf: brKey, canExpand: function (r) { return !!miniFor(brawlers.who, r); },
+       detailHtml: function (r) { return miniCard(miniFor(brawlers.who, r), brawlers.who); } });
   var matchups = new Table("t-matchups", function (r) {
     return brawlerCell(r) + gamesCell(r) +
       "<td>" + r.wins + "</td><td>" + r.losses + "</td>" + pctCell(r);
@@ -1048,9 +1121,10 @@
       (kd(r) === null ? "–" : kd(r).toFixed(2)) + "</td>";
   }
   var thirds = new Table("t-thirds", function (r) {
-    return brawlerCell(r) + gamesCell(r) + "<td>" + r.wins + "</td><td>" + r.losses + "</td>" + pctCell(r) + kdCell(r) + dpkCell(r) +
+    return brawlerCell(r, unlockTag("randoms", r)) + gamesCell(r) + "<td>" + r.wins + "</td><td>" + r.losses + "</td>" + pctCell(r) + kdCell(r) + dpkCell(r) +
       '<td title="' + starTitle(r) + '">' + fmtPct(star(r)) + "</td>";
-  });
+  }, { single: true, keyOf: brKey, canExpand: function (r) { return !!miniFor("randoms", r); },
+       detailHtml: function (r) { return miniCard(miniFor("randoms", r), "randoms"); } });
 
   // Routing: #me, #partner, #duo, optionally with a sub-tab (#partner/maps, #duo/thirds).
   // Old links (#matchups, #maps) still open my tab.
@@ -1594,6 +1668,30 @@
     window.addEventListener("resize", close);
   }
 
+  function miniCard(c, who) {
+    if (!c) return "";
+    var rand = who === "randoms", R = c.ratings;
+    var pname = rand ? "Randoms" : ((data.players.filter(function (p) { return p.player === who; })[0] || {}).name || who);
+    var best = null;
+    CARD_STATS.forEach(function (s) { if (R[s[0]] && (!best || R[s[0]].rating > R[best].rating)) best = s[0]; });
+    var role = (rand ? ROLE_RANDOM : ROLE)[best] || "";
+    var art = c.id ? '<img src="https://cdn.brawlify.com/brawlers/model/' + c.id + '.png" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'https://cdn.brawlify.com/brawlers/borderless/' + c.id + '.png\'">' : "";
+    var rts = [["dmg", "DMG"], ["kil", "KIL"], ["sur", "SUR"], ["sup", "SUP"], ["obj", "OBJ"], ["clu", "CLU"]].map(function (s) {
+      var r = R[s[0]];
+      var tip = s[0] === "obj" && !r ? "Needs 3+ games in objective modes" : "";
+      return '<div' + (tip ? ' title="' + tip + '"' : "") + "><b>" + (r ? r.rating : "–") + "</b><span>" + s[1] + "</span></div>";
+    }).join("");
+    var wl = c.wins + c.losses, pct = wl ? Math.round(100 * c.wins / wl) + "%" : "–";
+    var bm = c.bestMap ? "<small>Best map: " + esc(c.bestMap.map) + " · " + c.bestMap.wins + "–" + c.bestMap.losses + " (" + Math.round(c.bestMap.rate * 100) + "%)</small>" : "";
+    var tier = tierOf(c.ovr);
+    return '<div class="mc-row"><div class="mc t-' + tier + '"><div class="mc-in">' + (tier === "special" ? '<div class="holo"></div>' : "") +
+      '<div class="mc-top"><div class="mc-ovr"><b>' + c.ovr + "</b><span>" + esc(role) + '</span></div><div class="mc-art">' + art + "</div></div>" +
+      '<div class="mc-nm"><b>' + esc(title(c.name || "")) + "</b><span>" + esc(pname) + "</span></div>" +
+      '<div class="mc-rt">' + rts + "</div>" +
+      '<div class="mc-info">' + c.games + " games · " + c.wins + "–" + c.losses + (c.draws ? "–" + c.draws : "") + " · " + pct + " · ★ " + c.stars + bm + "</div>" +
+      "</div></div></div>";
+  }
+
   // ---------- Player cards ----------
   // Ratings come from stats.json (scripts/poll.py, build_cards). Title, showcased brawler, art and
   // pins come from cards.json at the top of the project.
@@ -2038,6 +2136,8 @@
       if (s.possibleGaps) foot.push(s.possibleGaps + " possible gap" + (s.possibleGaps > 1 ? "s" : "") + " in tracking.");
       document.getElementById("foot").textContent = foot.join(" ");
 
+      if (brawlers.who !== s.player) brawlers.expanded = {};
+      brawlers.who = s.player;
       brawlers.rows = s.brawlers.map(function (r) { r.display = title(r.name); return r; });
       brawlers.render();
 
