@@ -2120,7 +2120,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-01T06:35:05Z",
+   "lastChecked": "2026-12-01T06:57:40Z",
    "lastError": null,
    "possibleGaps": 0
   },
@@ -3996,7 +3996,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-01T06:35:05Z",
+   "lastChecked": "2026-12-01T06:57:40Z",
    "lastError": null,
    "possibleGaps": 0
   }
@@ -6738,29 +6738,6 @@
     {
      "who": "#QUJL8CLUC",
      "name": null,
-     "time": "2026-11-30T01:40:12Z",
-     "map": "Open Business",
-     "mode": "hotZone",
-     "result": "defeat",
-     "duration": 122,
-     "brawler": {
-      "id": 16000041,
-      "name": "LOU"
-     },
-     "kills": 2,
-     "deaths": 4,
-     "damage": 59176,
-     "healing": 16626,
-     "modeStat": {
-      "type": "hotZoneTime",
-      "value": 29
-     },
-     "star": false,
-     "value": 29588.0
-    },
-    {
-     "who": "#QUJL8CLUC",
-     "name": null,
      "time": "2026-12-01T00:02:49Z",
      "map": "Undermine",
      "mode": "gemGrab",
@@ -6780,6 +6757,26 @@
      },
      "star": false,
      "value": 29057.0
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-11-29T00:32:49Z",
+     "map": "Flaring Phoenix",
+     "mode": "knockout",
+     "result": "defeat",
+     "duration": 114,
+     "brawler": {
+      "id": 16000023,
+      "name": "LEON"
+     },
+     "kills": 2,
+     "deaths": 2,
+     "damage": 49146,
+     "healing": 2936,
+     "modeStat": null,
+     "star": false,
+     "value": 24573.0
     }
    ],
    "new": true
