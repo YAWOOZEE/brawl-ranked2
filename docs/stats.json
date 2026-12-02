@@ -2256,7 +2256,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-02T03:38:17Z",
+   "lastChecked": "2026-12-02T03:51:56Z",
    "lastError": null,
    "possibleGaps": 1
   },
@@ -4276,7 +4276,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-02T03:38:17Z",
+   "lastChecked": "2026-12-02T03:51:56Z",
    "lastError": null,
    "possibleGaps": 1
   }
@@ -6842,7 +6842,8 @@
     ],
     "name": null
    }
-  ]
+  ],
+  "games": 171
  },
  "records": {
   "zone": {
