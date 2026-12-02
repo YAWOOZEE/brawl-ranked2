@@ -928,7 +928,7 @@ def _record_sets(pcfgs, tags, stores, brawler_list):
         if isinstance(dur, int) and dur >= gcfg["shortGameSeconds"] and dur > 0:
             mode = (item.get("event") or {}).get("mode") or bt.get("mode")
             g = _game_grade(p, mode, dur / 60.0, gpool_by, gcfg)
-        e["grade"] = {"ovr": g["ovr"], "letter": g["letter"]} if g else None
+        e["grade"] = {"ovr": g["ovr"], "letter": g["letter"], "ratings": g["ratings"]} if g else None
         return e
 
     for tag in tags[:2]:

@@ -1630,7 +1630,7 @@
     var byId = {};
     RECORDS.forEach(function (r) { byId[r.id] = r; });
     function details(rec, e) {
-      var h = who(e), v = rec.fmt(e.value), rows = [], head;
+      var h = who(e), v = rec.fmt(e.value, e), rows = [], head;
       function row(k, val) { rows.push("<dt>" + esc(k) + "</dt><dd>" + val + "</dd>"); }
       if (e.players) {
         head = "Team · " + esc(v[0]) + " " + v[1];
@@ -1666,6 +1666,20 @@
         row("Star Players", e.starPlayers + " in " + e.starGames);
         return { head: esc(h.name) + " · " + esc(title(e.brawler.name)), body: '<dl class="stl">' + rows.join("") + "</dl>" };
       }
+      // Best/Worst Performance: the grade and what it's made of (same ratings as the Battle Log).
+      var perf = (rec.id === "perfBest" || rec.id === "perfWorst") && e.grade, gradeRows = "";
+      if (perf) {
+        var R = e.grade.ratings || {}, units = {
+          dmg: function (v) { return kText(v) + " dmg/min"; }, kil: function (v) { return v.toFixed(2) + " kills/min"; },
+          sur: function (v) { return v.toFixed(2) + " deaths/min"; }, sup: function (v) { return kText(v) + " heal/min"; },
+          obj: function (v) { var u = OBJ_UNIT[e.mode] || ["", 1]; return (u[1] === 0 ? kText(v) : v.toFixed(u[1])) + " " + u[0]; } };
+        row("Grade", "<strong>" + e.grade.ovr + " · " + esc(e.grade.letter) + "</strong>");
+        GRADE_STATS.forEach(function (s) {
+          if (R[s[0]]) row(s[1], "<strong>" + R[s[0]].rating + "</strong> <span style=\"color:var(--muted)\">(" + units[s[0]](R[s[0]].value) + ")</span>");
+        });
+        if (!R.obj) row("OBJ", '<span style="color:var(--muted)">No objective stat this mode</span>');
+        gradeRows = rows.join(""); rows = [];
+      }
       row("Result", e.result === "victory" ? "Win" : e.result === "defeat" ? "Loss" : "Draw");
       if (e.duration) row("Game length", secs(e.duration));
       row("Kills", e.kills); row("Deaths", e.deaths);
@@ -1678,7 +1692,9 @@
       return { head: esc(h.name) + h.tag, body: '<div class="last"><strong>' +
         new Date(e.time).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + "</strong>" +
         (e.map ? " on <strong>" + esc(e.map) + "</strong>" : "") + (e.mode ? " (" + esc(modeName(e.mode)) + ")" : "") +
-        '<div class="who">' + bIcon(e.brawler) + "<span>" + esc(title(e.brawler.name || "")) + "</span></div></div>" + '<dl class="stl">' + rows.join("") + "</dl>" };
+        '<div class="who">' + bIcon(e.brawler) + "<span>" + esc(title(e.brawler.name || "")) + "</span></div></div>" +
+        (gradeRows ? '<dl class="stl">' + gradeRows + '</dl><hr style="border:0;border-top:1px solid var(--line);margin:8px 0">' : "") +
+        '<dl class="stl">' + rows.join("") + "</dl>" };
     }
 
     var pop = document.getElementById("rpop"), pinned = null, current = null;
