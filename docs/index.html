@@ -1551,6 +1551,8 @@
     { id: "noDeathKills", shelf: "single", title: "Untouched Slayer", rule: "Most kills in one game without dying", fmt: function (v) { return [v, "kills"]; } },
     { id: "dpkHigh", shelf: "single", title: "Most Dmg per Kill", rule: "Most damage per kill in one game (at least 2 kills and a K/D of 1.0 or better)", fmt: function (v) { return [kText(v), "per kill"]; } },
     { id: "dpkLow", shelf: "single", title: "Least Dmg per Kill", rule: "Least damage per kill in one game (at least 3 kills and a K/D of 1.0 or better)", fmt: function (v) { return [kText(v), "per kill"]; } },
+    { id: "perfBest", shelf: "single", title: "Best Performance", rule: "Highest Battle Log grade score in one game (games of 40 seconds or longer)", fmt: function (v, e) { return [v, ((e.grade || {}).letter || "") + " grade"]; } },
+    { id: "perfWorst", shelf: "single", title: "Worst Performance", rule: "Lowest Battle Log grade score in one game (games of 40 seconds or longer)", fmt: function (v, e) { return [v, ((e.grade || {}).letter || "") + " grade"]; } },
     { id: "healing", shelf: "single", title: "Most Healing", rule: "Most healing in one game", fmt: function (v) { return [kText(v), "healed"]; } },
     { id: "safe", shelf: "single", title: "Safe Cracker", rule: "Most safe damage in one game (Heist)", fmt: function (v) { return [kText(v), "safe dmg"]; } },
     { id: "killsLoss", shelf: "single", title: "Kills in a Loss", rule: "Most kills in a game we lost", fmt: function (v) { return [v, "kills"]; } },
@@ -1600,7 +1602,7 @@
     function plate(rec, e, i) {
       var cls = "plate p" + (i + 1);
       if (!e) return '<div class="' + cls + ' blank">' + (i ? "Unclaimed" : "Unclaimed: no one has set this yet") + "</div>";
-      var h = who(e), v = rec.fmt(e.value);
+      var h = who(e), v = rec.fmt(e.value, e);
       return '<button type="button" class="' + cls + '" data-r="' + rec.id + '" data-i="' + i + '"><span class="rk">' + (i + 1) + "</span>" +
         '<span class="av">' + av(rec, e) + '</span><span class="hl"><span class="hn"><span>' + esc(h.name) + "</span>" + h.tag + "</span>" +
         '<span class="hs">' + esc(sub(rec, e)) + '</span></span><span class="val">' + esc(String(v[0])) + "<small>" + v[1] + "</small></span></button>";

@@ -866,6 +866,9 @@ SINGLE_RECORDS = (
     ("dpkLow", lambda e: round(e["damage"] / e["kills"], 1) if _num(e["kills"], e["deaths"], e["damage"]) and e["kills"] >= 3
      and _kd(e["kills"], e["deaths"]) >= 1 else None, False),
     ("healing", lambda e: e["healing"], True),
+    # Battle Log grade score (40-99). Short games have no grade, so they never count.
+    ("perfBest", lambda e: (e.get("grade") or {}).get("ovr"), True),
+    ("perfWorst", lambda e: (e.get("grade") or {}).get("ovr"), False),
     ("safe", lambda e: _ms(e, "safeDamage") if e["mode"] == "heist" else None, True),
     ("killsLoss", lambda e: e["kills"] if e["result"] == "defeat" else None, True),
     ("deathsWin", lambda e: e["deaths"] if e["result"] == "victory" else None, True),
@@ -914,6 +917,20 @@ def _record_sets(pcfgs, tags, stores, brawler_list):
     a, b = (tags[0], tags[1]) if duo else (tags[0], None)
     singles, team_games, solo_games = [], [], {t: [] for t in tags[:2]}
     ok = lambda it: (it.get("battle") or {}).get("result") in RESULTS and it.get("battleTime")
+    # Grades for Best/Worst Performance: same pool and cutoffs as the Battle Log.
+    gcfg = grade_config()
+    gpool_by = _pool_by(_card_rows(tags, stores)[0])
+
+    def graded(e, item, p):
+        bt = item.get("battle") or {}
+        dur = bt.get("duration")
+        g = None
+        if isinstance(dur, int) and dur >= gcfg["shortGameSeconds"] and dur > 0:
+            mode = (item.get("event") or {}).get("mode") or bt.get("mode")
+            g = _game_grade(p, mode, dur / 60.0, gpool_by, gcfg)
+        e["grade"] = {"ovr": g["ovr"], "letter": g["letter"]} if g else None
+        return e
+
     for tag in tags[:2]:
         seen = set()
         for item in stores.get(tag, []):
@@ -924,7 +941,7 @@ def _record_sets(pcfgs, tags, stores, brawler_list):
             if not team:
                 continue
             me = next(q for q in team if norm_tag(q.get("tag", "")) == tag)
-            e = _game_entry(item, team, me, tag)
+            e = graded(_game_entry(item, team, me, tag), item, me)
             singles.append(e)
             solo_games[tag].append(e)
     if duo:
@@ -939,7 +956,7 @@ def _record_sets(pcfgs, tags, stores, brawler_list):
             players = [_game_entry(item, team, q, q.get("tag")) for q in team]
             for q in team:
                 if norm_tag(q.get("tag", "")) not in (a, b):
-                    singles.append(_game_entry(item, team, q, "randoms"))
+                    singles.append(graded(_game_entry(item, team, q, "randoms"), item, q))
             ev = item.get("event") or {}
             bt = item.get("battle") or {}
             kills = _team_sum(team, "kills")
