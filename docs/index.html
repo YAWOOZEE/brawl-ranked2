@@ -202,6 +202,7 @@
   .r-rare { --rc: #5b9dff; --glow: rgba(70, 140, 255, .45); }
   .r-epic { --rc: #b57bff; --glow: rgba(170, 100, 255, .55); }
   .r-legendary { --rc: #ffc93c; --glow: rgba(255, 190, 40, .7); }
+  .r-locked { --rc: var(--muted); --glow: rgba(0, 0, 0, 0); }
   .badge.r-legendary:not(.locked) {
     border-color: rgba(255, 201, 60, .45);
     background: radial-gradient(90% 70% at 50% 0%, rgba(255, 201, 60, .14), transparent 70%), var(--surface);
@@ -700,6 +701,8 @@
         <linearGradient id="g-epic-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5c2ff"/><stop offset="1" stop-color="#7a2fd6"/></linearGradient>
         <linearGradient id="g-epic-i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a2fc0"/><stop offset="1" stop-color="#2a1052"/></linearGradient>
         <linearGradient id="g-legendary-o" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffc93c"/><stop offset="1" stop-color="#b86e00"/></linearGradient>
+        <linearGradient id="g-locked-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a909a"/><stop offset="1" stop-color="#3d424b"/></linearGradient>
+        <linearGradient id="g-locked-i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f48"/><stop offset="1" stop-color="#22262d"/></linearGradient>
         <linearGradient id="g-legendary-i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a86a08"/><stop offset="1" stop-color="#4a2c02"/></linearGradient>
         <symbol id="ic-skull" viewBox="0 0 24 24">
           <path d="M4 11a8 8 0 0 1 16 0v4l-2 1v4H6v-4l-2-1z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
@@ -1291,93 +1294,110 @@
   var SKULL = function (x, y, s) { return '<use href="#ic-skull" x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '"/>'; };
   var F = 'fill="rgba(255,255,255,.18)"';
   var BADGES = [
-    { id: "flawless", team: 1, rarity: "legendary", name: "FLAWLESS VICTORY", quip: "Not a scratch.",
+    { id: "flawless", team: 1, name: "FLAWLESS VICTORY", quip: "Not a scratch.",
       rule: "Win a game where nobody on our team dies.",
       icon: '<path d="M12 24 21 11h22l9 13-20 30z" ' + F + '/><path d="M12 24h40M21 11l6 13 5 30 5-30 6-13" stroke-width="3"/>' +
             '<path d="M54 4v10M49 9h10M9 44v8M5 48h8" stroke-width="3"/>' },
-    { id: "graveyard", team: 1, rarity: "common", name: "Graveyard", quip: "Rest in peace, our K/D.",
+    { id: "graveyard", team: 1, name: "Graveyard", quip: "Rest in peace, our K/D.",
       rule: "Nobody on our team gets a single kill.",
       icon: '<path d="M16 54V26a16 16 0 0 1 32 0v28z" ' + F + '/><path d="M32 19v20M25 26h14M7 54h50"/><path d="M11 54l2-6 2 6M48 54l2-6 2 6" stroke-width="2.5"/>' },
-    { id: "speedrun", team: 1, rarity: "epic", name: "Speedrun", quip: "GG, go next.",
+    { id: "speedrun", team: 1, name: "Speedrun", quip: "GG, go next.",
       rule: "Win a game in under 60 seconds.",
       icon: '<circle cx="30" cy="37" r="20" ' + F + '/><path d="M30 11v6M24 9h12M46 21l5-5"/><path d="M34 22 23 40h8l-4 12 12-18h-8z" fill="#fff" stroke-width="2"/>' },
-    { id: "weass", team: 1, rarity: "common", name: "“We Ass”", quip: "...yeah.",
+    { id: "weass", team: 1, name: "“We Ass”", quip: "...yeah.",
       rule: "Lose a game in under 60 seconds.",
       icon: '<path d="M22 25 16 4l12 15M42 25l6-21-12 15"/><path d="M20 28c0-11 24-11 24 0l2 17c0 11-28 11-28 0z" ' + F + '/>' +
             '<ellipse cx="32" cy="47" rx="12" ry="8"/><circle cx="27" cy="47" r="1.9" fill="#fff" stroke="none"/><circle cx="37" cy="47" r="1.9" fill="#fff" stroke="none"/>' +
             '<circle cx="25" cy="33" r="2.3" fill="#fff" stroke="none"/><circle cx="39" cy="33" r="2.3" fill="#fff" stroke="none"/><path d="M21 28l7 2M43 28l-7 2" stroke-width="2.5"/>' },
-    { id: "deathrow", team: 1, rarity: "epic", name: "Death Row", quip: "Someone call a lawyer.",
+    { id: "deathrow", team: 1, name: "Death Row", quip: "Someone call a lawyer.",
       rule: "Our team gets more than 20 kills combined.",
       icon: SKULL(1, 24, 22) + SKULL(41, 24, 22) + SKULL(18, 10, 28) + '<path d="M5 56h54"/>' },
-    { id: "superteam", team: 1, rarity: "legendary", name: "Super Team", quip: "Everyone popped off.",
+    { id: "superteam", team: 1, name: "Super Team", quip: "Everyone popped off.",
       rule: "All three of us get an S grade in the same game (Battle Log grades).",
       icon: '<path d="M32 5l22 8v18c0 15-10 24-22 29C20 55 10 46 10 31V13z" ' + F + '/>' +
             '<path d="M20 16.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5zM32 11.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5zM44 16.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#fff" stroke="none"/>' +
             '<text x="32" y="48" text-anchor="middle" font-size="25" font-weight="900" fill="#fff" stroke="none" font-family="system-ui,sans-serif">S</text>' },
 
-    { id: "liability", rarity: "common", name: "Liability", quip: "Dead weight, literally.",
+    { id: "liability", name: "Liability", quip: "Dead weight, literally.",
       rule: "Have every one of your team's deaths (team has at least 3 deaths).",
       icon: '<circle cx="40" cy="42" r="15" ' + F + '/><path d="M32 37a9 9 0 0 1 6-5" stroke-width="3"/>' +
             '<ellipse cx="12" cy="12" rx="7" ry="4.5" transform="rotate(45 12 12)" stroke-width="3.5"/>' +
             '<ellipse cx="20" cy="20" rx="7" ry="4.5" transform="rotate(-45 20 20)" stroke-width="3.5"/>' +
             '<ellipse cx="28" cy="28" rx="7" ry="4.5" transform="rotate(45 28 28)" stroke-width="3.5"/>' },
-    { id: "onemanarmy", rarity: "rare", name: "One Man Army", quip: "Carried. Hard.",
+    { id: "onemanarmy", name: "One Man Army", quip: "Carried. Hard.",
       rule: "Get every one of your team's kills (team has at least 3 kills).",
       icon: '<path d="M14 40c0-22 36-22 36 0v15H40V43c0-5-4-7-8-7s-8 2-8 7v12H14z" ' + F + '/><path d="M15 21Q32-1 49 21" stroke-width="7"/><path d="M32 22v14" stroke-width="3"/>' },
-    { id: "dmgdealer", rarity: "legendary", name: "Damage Dealer", quip: "Six digits of pain.",
+    { id: "dmgdealer", name: "Damage Dealer", quip: "Six digits of pain.",
       rule: "Deal more than 100,000 damage in one game.",
       icon: '<path d="M32 3l6 14 14-8-6 15 15 6-15 6 8 14-15-6-7 14-7-14-15 6 8-14-15-6 15-6-6-15 14 8z" ' + F + ' stroke-width="3"/>' +
             '<text x="32" y="36.5" text-anchor="middle" font-size="11" font-weight="900" letter-spacing="-.4" fill="#fff" stroke="none" font-family="system-ui,sans-serif">100K</text>' },
-    { id: "grim", rarity: "epic", name: "Grim Reaper", quip: "Your time is up.",
+    { id: "grim", name: "Grim Reaper", quip: "Your time is up.",
       rule: "Get 10 or more kills with a K/D over 2.",
       icon: '<path d="M22 60 44 6"/><path d="M41 10c12-3 21 4 21 17-6-7-14-9-24-8z" fill="#fff" stroke-width="2.5"/><path d="M26 44l8 3" stroke-width="3"/>' + SKULL(2, 6, 22) },
-    { id: "charity", rarity: "rare", name: "Charity", quip: "Giving back to the community.",
+    { id: "charity", name: "Charity", quip: "Giving back to the community.",
       rule: "Die 8 or more times with a K/D under 0.5.",
       icon: '<rect x="10" y="29" width="44" height="27" rx="3" ' + F + '/><rect x="7" y="20" width="50" height="10" rx="2"/><path d="M32 20v36"/>' +
             '<path d="M32 20c-7-12-18-8-11 0M32 20c7-12 18-8 11 0"/><path d="M19 42c0-4 6-4 6 0 0-4 6-4 6 0 0 4-6 8-6 8s-6-4-6-8z" transform="translate(-3 -2)" fill="#fff" stroke="none"/>' },
-    { id: "alien", rarity: "rare", name: "Alien", quip: "Not from this planet.",
+    { id: "alien", name: "Alien", quip: "Not from this planet.",
       rule: "Win with the most damage, the most kills and the fewest deaths of all 6 players in the game (ties don't count).",
       icon: '<path d="M32 5C14 5 7 19 9 30c3 15 15 29 23 29s20-14 23-29C57 19 50 5 32 5z" ' + F + '/>' +
             '<path d="M14 29c3-6 11-4 15 5-4 6-12 4-15-5zM50 29c-3-6-11-4-15 5 4 6 12 4 15-5z" fill="#fff" stroke-width="2"/><path d="M29 48h6" stroke-width="3"/>' },
-    { id: "vulture", rarity: "rare", name: "Vulture", quip: "Swoops in for the last hit.",
+    { id: "vulture", name: "Vulture", quip: "Swoops in for the last hit.",
       rule: "Deal under 3,000 damage per kill (at least 3 kills and a 1.0 K/D).",
       icon: '<path d="M5 31c4-11 15-13 21-4l6 25 6-25c6-9 17-7 21 4l-8 25H13z" ' + F + '/><circle cx="32" cy="15" r="7"/>' +
             '<path d="M29 18l3 9 3-9z" fill="#fff" stroke-width="2"/><circle cx="29" cy="14" r="1.6" fill="#fff" stroke="none"/><circle cx="35" cy="14" r="1.6" fill="#fff" stroke="none"/>' +
             '<path d="M23 30q4.5 4 9 0 4.5 4 9 0" stroke-width="3"/>' },
-    { id: "bark", rarity: "epic", name: "All Bark No Bite", quip: "All noise, no kills.",
+    { id: "bark", name: "All Bark No Bite", quip: "All noise, no kills.",
       rule: "Deal over 35,000 damage per kill (at least 2 kills and a 1.0 K/D).",
       icon: '<path d="M18 21c0-11 28-11 28 0v15c0 13-28 13-28 0z" ' + F + '/><path d="M18 18c-8 0-10 12-6 21 4-2 6-7 6-12M46 18c8 0 10 12 6 21-4-2-6-7-6-12"/>' +
             '<circle cx="26" cy="27" r="2.2" fill="#fff" stroke="none"/><circle cx="38" cy="27" r="2.2" fill="#fff" stroke="none"/><ellipse cx="32" cy="34" rx="4" ry="3" fill="#fff" stroke="none"/>' +
             '<path d="M26 41q6 9 12 0z" fill="rgba(255,255,255,.55)" stroke-width="2.5"/><path d="M53 8l4-4M55 15h6M11 8 7 4M9 15H3" stroke-width="3"/>' },
-    { id: "sga", rarity: "common", name: "“SGA”", quip: "Did everything. Still lost.",
+    { id: "sga", name: "“SGA”", quip: "Did everything. Still lost.",
       rule: "Get Star Player in a game your team lost.",
       icon: '<path d="M32 5l7 16 17 1-13 11 4 17-15-9-15 9 4-17L8 22l17-1z" ' + F + '/><path d="M25 28l4 2M39 28l-4 2M27 39q5-4 10 0" stroke-width="3"/>' +
             '<path d="M21 43c-3 5-3 8 0 9 3-1 3-4 0-9z" fill="#fff" stroke-width="1.5"/>' },
-    { id: "healer", rarity: "epic", name: "Healer", quip: "The doctor is in.",
+    { id: "healer", name: "Healer", quip: "The doctor is in.",
       rule: "Heal more than 60,000 in one game.",
       icon: '<path d="M24 7h16v16h16v16H40v16H24V39H8V23h16z" ' + F + '/><path d="M5 33h13l4-8 6 16 5-12 3 4h23" stroke-width="3.5"/>' },
-    { id: "afk", rarity: "common", name: "AFK?", quip: "Hello? Anyone there?",
+    { id: "afk", name: "AFK?", quip: "Hello? Anyone there?",
       rule: "Deal under 5,000 damage in one game.",
       icon: '<path d="M38 16a21 21 0 1 0 19 27 17 17 0 1 1-19-27z" ' + F + '/><path d="M8 7h11L8 18h11" stroke-width="3"/><path d="M23 25h7l-7 7h7" stroke-width="2.5"/>' },
-    { id: "heistking", rarity: "legendary", name: "Heist King", quip: "Cracked it wide open.",
+    { id: "heistking", name: "Heist King", quip: "Cracked it wide open.",
       rule: "Deal more than 60,000 damage to the safe (Heist).",
       icon: '<rect x="10" y="22" width="44" height="33" rx="4" ' + F + '/><circle cx="32" cy="38.5" r="8"/><path d="M32 31v3.5M32 43v3.5M24.5 38.5H28M36 38.5h3.5M16 55v4M48 55v4" stroke-width="2.5"/>' +
             '<path d="M18 18l2-12 7 7 5-9 5 9 7-7 2 12z" fill="#fff" stroke-width="2.5"/>' },
-    { id: "squatter", rarity: "epic", name: "Squatter", quip: "Paying rent in the zone.",
+    { id: "squatter", name: "Squatter", quip: "Paying rent in the zone.",
       rule: "Spend 55 seconds or more in the zone (Hot Zone).",
       icon: '<circle cx="32" cy="33" r="27" stroke-dasharray="5 6" stroke-width="3"/><path d="M14 47 32 18l18 29z" ' + F + '/><path d="M32 18v29M26 47l6-12 6 12"/>' +
             '<path d="M32 18V8l8 3-8 3" fill="#fff" stroke-width="2.5"/>' },
-    { id: "smooth", rarity: "rare", name: "Smooth Criminal", quip: "In and out, stars intact.",
+    { id: "smooth", name: "Smooth Criminal", quip: "In and out, stars intact.",
       rule: "Win a Bounty game holding 15 or more stars.",
       icon: '<g transform="translate(0 10)"><path d="M6 26c0-8 16-8 26-2 10-6 26-6 26 2 0 12-12 16-20 10-3-2-9-2-12 0-8 6-20 2-20-10z" ' + F + '/>' +
             '<path d="M13 28q6-6 12 0-6 4-12 0zM39 28q6-6 12 0-6 4-12 0z" fill="rgba(0,0,0,.4)" stroke-width="2"/><path d="M6 28l-3 10M58 28l3 10" stroke-width="2.5"/></g>' +
             '<path d="M32 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#fff" stroke-width="1.5"/>' },
-    { id: "tourist", rarity: "rare", name: "Tourist", quip: "Just here for the photos.",
+    { id: "tourist", name: "Tourist", quip: "Just here for the photos.",
       rule: "Win a Hot Zone game with 5 seconds or less in the zone.",
       icon: '<rect x="7" y="21" width="50" height="32" rx="5" ' + F + '/><path d="M21 21l4-7h14l4 7"/><circle cx="32" cy="37" r="10"/><circle cx="32" cy="37" r="4" fill="#fff" stroke="none"/>' +
             '<rect x="45" y="26" width="6" height="4" rx="1" fill="#fff" stroke="none"/>' }
   ];
-  var RARITY = { common: "Common", rare: "Rare", epic: "Epic", legendary: "Legendary" };
+  var RARITY = { common: "Common", rare: "Rare", epic: "Epic", legendary: "Legendary", locked: "Locked" };
+  // Rarity comes from how often a badge is earned: times earned (everyone combined) ÷ total ranked games.
+  var RARITY_CUTS = [["common", 0.05], ["rare", 0.02], ["epic", 0.01]];   // anything rarer is legendary
+  function setRarities(bd) {
+    BADGES.forEach(function (b) {
+      var c = bd.counts[b.id] || {}, n = 0;
+      for (var k in c) n += c[k];
+      b.earned = n;
+      b.rate = bd.games ? n / bd.games : 0;
+      b.rarity = "locked";
+      if (n) {
+        b.rarity = "legendary";
+        for (var i = 0; i < RARITY_CUTS.length; i++) if (b.rate >= RARITY_CUTS[i][1]) { b.rarity = RARITY_CUTS[i][0]; break; }
+      }
+    });
+  }
+  function pctText(r) { var p = r * 100; return (p >= 10 ? p.toFixed(0) : p.toFixed(1)) + "%"; }
+  function rarLabel(b) { return RARITY[b.rarity] + (b.earned ? " · " + pctText(b.rate) : ""); }
   var LOCK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   var badgeData = null, badgeNames = {};
 
@@ -1408,7 +1428,7 @@
     var total = badgeTotal(b.id), locked = !total, c = badgeData.counts[b.id] || {};
     var html = '<button type="button" class="badge r-' + b.rarity + (locked ? " locked" : "") + '" data-b="' + b.id + '" style="--i:' + i + '">' +
       medal(b, b.team ? 76 : 68, locked ? '<span class="lock">' + LOCK_SVG + "</span>" : "") +
-      '<span class="nm">' + esc(b.name) + '</span><span class="qp">' + esc(b.quip) + '</span><span class="rar">' + RARITY[b.rarity] + "</span>";
+      '<span class="nm">' + esc(b.name) + '</span><span class="qp">' + esc(b.quip) + '</span><span class="rar">' + rarLabel(b) + "</span>";
     if (b.team) {
       html += locked ? '<span class="nyet">Not earned yet</span>' : '<span class="tc"><small>×</small>' + total + "</span>";
     } else {
@@ -1421,6 +1441,7 @@
   }
   function renderBadges(bd, players) {
     badgeData = bd;
+    setRarities(bd);
     players.forEach(function (p) { badgeNames[p.player] = p.name; });
     bd.groups = players.slice(0, 2).map(function (p) { return p.player; }).concat(players.length > 1 ? ["randoms"] : []);
     var team = BADGES.filter(function (b) { return b.team; }), solo = BADGES.filter(function (b) { return !b.team; });
@@ -1454,6 +1475,7 @@
       "Badges count every tracked ranked game, old and new. " +
       (players.length > 1 ? "Individual badges: " + badgeNames[players[0].player] + " and " + badgeNames[players[1].player] + " in all their ranked games; Randoms (whoever was our third) in our duo games. " +
       "Team badges: games where we were on the same team, each counted once. " : "") +
+      "Rarity is how often a badge is earned: times earned (everyone combined) ÷ all ranked games. Common 5%+, Rare 2–5%, Epic 1–2%, Legendary under 1%. " +
       "K/D treats 0 deaths as 1. Tap or hover a badge for its rule and the last time it was earned.";
 
     // Popover: hover on mouse devices, tap anywhere.
@@ -1470,8 +1492,9 @@
           (e.who === "team" ? "" : " · " + esc(title((e.brawlers[0] || {}).name || ""))) + "</span></div></div>"
         : '<div class="last">Not earned yet. Something to chase.</div>';
       pop.className = "bpop r-" + b.rarity;
-      pop.innerHTML = '<div class="hd">' + medal(b, 44) + "<div><b>" + esc(b.name) + '</b><span class="rar">' + RARITY[b.rarity] + "</span></div></div>" +
-        "<p>" + esc(b.rule) + '</p><p style="color:var(--muted)">' + counts + "</p>" + last;
+      pop.innerHTML = '<div class="hd">' + medal(b, 44) + "<div><b>" + esc(b.name) + '</b><span class="rar">' + rarLabel(b) + "</span></div></div>" +
+        "<p>" + esc(b.rule) + '</p><p style="color:var(--muted)">' + counts +
+        (bd.games ? "<br>" + (b.earned ? "Earned in " + pctText(b.rate) + " of games (" + b.earned + " in " + bd.games + ")" : "0 in " + bd.games + " games") : "") + "</p>" + last;
       pop.hidden = false;
       if (current) current.classList.remove("on");
       current = el; el.classList.add("on");

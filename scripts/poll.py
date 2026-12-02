@@ -759,6 +759,7 @@ def build_badges(tags, stores):
                        "name": name})
 
     ok = lambda it: (it.get("battle") or {}).get("result") in RESULTS and it.get("battleTime")
+    all_games = set()   # every ranked game on the site, each once (the base for badge rarity)
     # Individual badges: each tracked player in their own ranked games (their own records,
     # so "result" is from their side).
     for tag in tags[:2]:
@@ -770,6 +771,7 @@ def build_badges(tags, stores):
             team = team_with(item, tag)
             if not team:
                 continue
+            all_games.add(item["battleTime"])
             me = next(q for q in team if norm_tag(q.get("tag", "")) == tag)
             for bid in solo_badges(item, team, me):
                 earn(bid, tag, item, me)
@@ -806,7 +808,7 @@ def build_badges(tags, stores):
     last = {}
     for e in events:
         last.setdefault(e["badge"], e)
-    return {"counts": counts, "last": last, "recent": events[:RECENT_BADGES], "_events": events}
+    return {"counts": counts, "last": last, "recent": events[:RECENT_BADGES], "games": len(all_games), "_events": events}
 
 
 # ---------- records ----------
