@@ -2256,7 +2256,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-02T03:58:24Z",
+   "lastChecked": "2026-12-02T04:03:12Z",
    "lastError": null,
    "possibleGaps": 1
   },
@@ -4276,7 +4276,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-02T03:58:24Z",
+   "lastChecked": "2026-12-02T04:03:12Z",
    "lastError": null,
    "possibleGaps": 1
   }
@@ -6871,7 +6871,29 @@
      "star": false,
      "grade": {
       "ovr": 71,
-      "letter": "B"
+      "letter": "B",
+      "ratings": {
+       "dmg": {
+        "rating": 48,
+        "value": 7532.609
+       },
+       "kil": {
+        "rating": 45,
+        "value": 0.0
+       },
+       "sup": {
+        "rating": 93,
+        "value": 13004.348
+       },
+       "sur": {
+        "rating": 81,
+        "value": 0.652
+       },
+       "obj": {
+        "rating": 99,
+        "value": 37.826
+       }
+      }
      },
      "value": 58
     },
@@ -6898,7 +6920,29 @@
      "star": false,
      "grade": {
       "ovr": 69,
-      "letter": "B"
+      "letter": "B",
+      "ratings": {
+       "dmg": {
+        "rating": 42,
+        "value": 4163.158
+       },
+       "kil": {
+        "rating": 70,
+        "value": 1.053
+       },
+       "sup": {
+        "rating": 73,
+        "value": 6404.211
+       },
+       "sur": {
+        "rating": 70,
+        "value": 1.053
+       },
+       "obj": {
+        "rating": 97,
+        "value": 30.526
+       }
+      }
      },
      "value": 58
     },
@@ -6925,7 +6969,29 @@
      "star": true,
      "grade": {
       "ovr": 78,
-      "letter": "B"
+      "letter": "B",
+      "ratings": {
+       "dmg": {
+        "rating": 92,
+        "value": 27825.417
+       },
+       "kil": {
+        "rating": 82,
+        "value": 1.667
+       },
+       "sup": {
+        "rating": 64,
+        "value": 4440.0
+       },
+       "sur": {
+        "rating": 66,
+        "value": 1.25
+       },
+       "obj": {
+        "rating": 86,
+        "value": 21.667
+       }
+      }
      },
      "value": 52
     }
@@ -6957,7 +7023,29 @@
      "star": true,
      "grade": {
       "ovr": 88,
-      "letter": "S"
+      "letter": "S",
+      "ratings": {
+       "dmg": {
+        "rating": 66,
+        "value": 15064.667
+       },
+       "kil": {
+        "rating": 98,
+        "value": 4.0
+       },
+       "sup": {
+        "rating": 84,
+        "value": 9011.333
+       },
+       "sur": {
+        "rating": 95,
+        "value": 0.0
+       },
+       "obj": {
+        "rating": 98,
+        "value": 16.0
+       }
+      }
      },
      "value": 16
     },
@@ -6984,7 +7072,29 @@
      "star": true,
      "grade": {
       "ovr": 80,
-      "letter": "A"
+      "letter": "A",
+      "ratings": {
+       "dmg": {
+        "rating": 92,
+        "value": 27795.63
+       },
+       "kil": {
+        "rating": 92,
+        "value": 2.521
+       },
+       "sup": {
+        "rating": 69,
+        "value": 5351.597
+       },
+       "sur": {
+        "rating": 52,
+        "value": 2.017
+       },
+       "obj": {
+        "rating": 98,
+        "value": 15.0
+       }
+      }
      },
      "value": 15
     },
@@ -7011,7 +7121,29 @@
      "star": true,
      "grade": {
       "ovr": 90,
-      "letter": "S"
+      "letter": "S",
+      "ratings": {
+       "dmg": {
+        "rating": 85,
+        "value": 22615.556
+       },
+       "kil": {
+        "rating": 98,
+        "value": 3.889
+       },
+       "sup": {
+        "rating": 74,
+        "value": 6486.111
+       },
+       "sur": {
+        "rating": 95,
+        "value": 0.0
+       },
+       "obj": {
+        "rating": 98,
+        "value": 15.0
+       }
+      }
      },
      "value": 15
     }
@@ -7043,7 +7175,29 @@
      "star": true,
      "grade": {
       "ovr": 80,
-      "letter": "A"
+      "letter": "A",
+      "ratings": {
+       "dmg": {
+        "rating": 96,
+        "value": 32500.442
+       },
+       "kil": {
+        "rating": 97,
+        "value": 3.646
+       },
+       "sup": {
+        "rating": 52,
+        "value": 2408.619
+       },
+       "sur": {
+        "rating": 64,
+        "value": 1.326
+       },
+       "obj": {
+        "rating": 83,
+        "value": 0.331
+       }
+      }
      },
      "value": 11
     },
@@ -7070,7 +7224,29 @@
      "star": false,
      "grade": {
       "ovr": 79,
-      "letter": "B"
+      "letter": "B",
+      "ratings": {
+       "dmg": {
+        "rating": 78,
+        "value": 19604.407
+       },
+       "kil": {
+        "rating": 97,
+        "value": 3.39
+       },
+       "sup": {
+        "rating": 86,
+        "value": 9437.288
+       },
+       "sur": {
+        "rating": 71,
+        "value": 1.017
+       },
+       "obj": {
+        "rating": 61,
+        "value": 0.0
+       }
+      }
      },
      "value": 10
     },
@@ -7097,7 +7273,29 @@
      "star": true,
      "grade": {
       "ovr": 76,
-      "letter": "B"
+      "letter": "B",
+      "ratings": {
+       "dmg": {
+        "rating": 94,
+        "value": 29727.188
+       },
+       "kil": {
+        "rating": 99,
+        "value": 4.688
+       },
+       "sup": {
+        "rating": 60,
+        "value": 3764.062
+       },
+       "sur": {
+        "rating": 54,
+        "value": 1.875
+       },
+       "obj": {
+        "rating": 69,
+        "value": 13222.5
+       }
+      }
      },
      "value": 10
     }
@@ -7129,7 +7327,29 @@
      "star": false,
      "grade": {
       "ovr": 62,
-      "letter": "C"
+      "letter": "C",
+      "ratings": {
+       "dmg": {
+        "rating": 70,
+        "value": 16769.674
+       },
+       "kil": {
+        "rating": 81,
+        "value": 1.63
+       },
+       "sup": {
+        "rating": 58,
+        "value": 3440.87
+       },
+       "sur": {
+        "rating": 43,
+        "value": 2.935
+       },
+       "obj": {
+        "rating": 56,
+        "value": 0.0
+       }
+      }
      },
      "value": 9
     },
@@ -7156,7 +7376,29 @@
      "star": false,
      "grade": {
       "ovr": 57,
-      "letter": "D"
+      "letter": "D",
+      "ratings": {
+       "dmg": {
+        "rating": 59,
+        "value": 12394.286
+       },
+       "kil": {
+        "rating": 70,
+        "value": 1.071
+       },
+       "sup": {
+        "rating": 50,
+        "value": 2117.143
+       },
+       "sur": {
+        "rating": 42,
+        "value": 3.214
+       },
+       "obj": {
+        "rating": 66,
+        "value": 10.357
+       }
+      }
      },
      "value": 9
     },
@@ -7183,7 +7425,29 @@
      "star": false,
      "grade": {
       "ovr": 65,
-      "letter": "C"
+      "letter": "C",
+      "ratings": {
+       "dmg": {
+        "rating": 73,
+        "value": 17778.0
+       },
+       "kil": {
+        "rating": 64,
+        "value": 0.8
+       },
+       "sup": {
+        "rating": 90,
+        "value": 10944.0
+       },
+       "sur": {
+        "rating": 43,
+        "value": 2.8
+       },
+       "obj": {
+        "rating": 61,
+        "value": 0.0
+       }
+      }
      },
      "value": 7
     }
@@ -7215,7 +7479,29 @@
      "star": true,
      "grade": {
       "ovr": 86,
-      "letter": "A"
+      "letter": "A",
+      "ratings": {
+       "dmg": {
+        "rating": 97,
+        "value": 34550.0
+       },
+       "kil": {
+        "rating": 82,
+        "value": 1.667
+       },
+       "sup": {
+        "rating": 88,
+        "value": 9821.333
+       },
+       "sur": {
+        "rating": 81,
+        "value": 0.667
+       },
+       "obj": {
+        "rating": 83,
+        "value": 3.0
+       }
+      }
      },
      "value": 103650
     },
@@ -7242,7 +7528,29 @@
      "star": true,
      "grade": {
       "ovr": 80,
-      "letter": "A"
+      "letter": "A",
+      "ratings": {
+       "dmg": {
+        "rating": 96,
+        "value": 32500.442
+       },
+       "kil": {
+        "rating": 97,
+        "value": 3.646
+       },
+       "sup": {
+        "rating": 52,
+        "value": 2408.619
+       },
+       "sur": {
+        "rating": 64,
+        "value": 1.326
+       },
+       "obj": {
+        "rating": 83,
+        "value": 0.331
+       }
+      }
      },
      "value": 98043
     },
@@ -7269,7 +7577,29 @@
      "star": false,
      "grade": {
       "ovr": 69,
-      "letter": "B"
+      "letter": "B",
+      "ratings": {
+       "dmg": {
+        "rating": 96,
+        "value": 32138.667
+       },
+       "kil": {
+        "rating": 75,
+        "value": 1.333
+       },
+       "sup": {
+        "rating": 45,
+        "value": 780.0
+       },
+       "sur": {
+        "rating": 64,
+        "value": 1.333
+       },
+       "obj": {
+        "rating": 56,
+        "value": 0.0
+       }
+      }
      },
      "value": 96416
     }
@@ -7301,7 +7631,29 @@
      "star": false,
      "grade": {
       "ovr": 58,
-      "letter": "C"
+      "letter": "C",
+      "ratings": {
+       "dmg": {
+        "rating": 40,
+        "value": 0.0
+       },
+       "kil": {
+        "rating": 45,
+        "value": 0.0
+       },
+       "sup": {
+        "rating": 64,
+        "value": 4517.647
+       },
+       "sur": {
+        "rating": 95,
+        "value": 0.0
+       },
+       "obj": {
+        "rating": 46,
+        "value": 0.0
+       }
+      }
      },
      "value": 0
     },
@@ -7328,7 +7680,29 @@
      "star": false,
      "grade": {
       "ovr": 45,
-      "letter": "D"
+      "letter": "D",
+      "ratings": {
+       "dmg": {
+        "rating": 40,
+        "value": 1136.842
+       },
+       "kil": {
+        "rating": 45,
+        "value": 0.0
+       },
+       "sup": {
+        "rating": 41,
+        "value": 0.0
+       },
+       "sur": {
+        "rating": 42,
+        "value": 3.158
+       },
+       "obj": {
+        "rating": 61,
+        "value": 0.0
+       }
+      }
      },
      "value": 1080
     },
@@ -7355,7 +7729,29 @@
      "star": false,
      "grade": {
       "ovr": 50,
-      "letter": "D"
+      "letter": "D",
+      "ratings": {
+       "dmg": {
+        "rating": 40,
+        "value": 935.888
+       },
+       "kil": {
+        "rating": 45,
+        "value": 0.0
+       },
+       "sup": {
+        "rating": 48,
+        "value": 1697.944
+       },
+       "sur": {
+        "rating": 68,
+        "value": 1.121
+       },
+       "obj": {
+        "rating": 46,
+        "value": 0.0
+       }
+      }
      },
      "value": 1669
     }
@@ -7387,7 +7783,29 @@
      "star": true,
      "grade": {
       "ovr": 87,
-      "letter": "A"
+      "letter": "A",
+      "ratings": {
+       "dmg": {
+        "rating": 83,
+        "value": 21998.077
+       },
+       "kil": {
+        "rating": 93,
+        "value": 2.692
+       },
+       "sup": {
+        "rating": 76,
+        "value": 6984.615
+       },
+       "sur": {
+        "rating": 95,
+        "value": 0.0
+       },
+       "obj": {
+        "rating": 86,
+        "value": 0.385
+       }
+      }
      },
      "value": 7
     },
@@ -7414,7 +7832,29 @@
      "star": true,
      "grade": {
       "ovr": 94,
-      "letter": "S"
+      "letter": "S",
+      "ratings": {
+       "dmg": {
+        "rating": 92,
+        "value": 27785.745
+       },
+       "kil": {
+        "rating": 99,
+        "value": 4.468
+       },
+       "sup": {
+        "rating": 98,
+        "value": 19787.872
+       },
+       "sur": {
+        "rating": 95,
+        "value": 0.0
+       },
+       "obj": {
+        "rating": 87,
+        "value": 5.0
+       }
+      }
      },
      "value": 7
     },
@@ -7441,7 +7881,29 @@
      "star": true,
      "grade": {
       "ovr": 93,
-      "letter": "S"
+      "letter": "S",
+      "ratings": {
+       "dmg": {
+        "rating": 95,
+        "value": 30675.126
+       },
+       "kil": {
+        "rating": 97,
+        "value": 3.529
+       },
+       "sup": {
+        "rating": 85,
+        "value": 9250.084
+       },
+       "sur": {
+        "rating": 95,
+        "value": 0.0
+       },
+       "obj": {
+        "rating": 91,
+        "value": 23.697
+       }
+      }
      },
      "value": 7
     }
@@ -7473,7 +7935,29 @@
      "star": false,
      "grade": {
       "ovr": 84,
-      "letter": "A"
+      "letter": "A",
+      "ratings": {
+       "dmg": {
+        "rating": 91,
+        "value": 26972.471
+       },
+       "kil": {
+        "rating": 61,
+        "value": 0.706
+       },
+       "sup": {
+        "rating": 89,
+        "value": 10231.765
+       },
+       "sur": {
+        "rating": 95,
+        "value": 0.0
+       },
+       "obj": {
+        "rating": 85,
+        "value": 0.353
+       }
+      }
      },
      "value": 38211.0
     },
@@ -7500,7 +7984,29 @@
      "star": false,
      "grade": {
       "ovr": 74,
-      "letter": "B"
+      "letter": "B",
+      "ratings": {
+       "dmg": {
+        "rating": 95,
+        "value": 31412.973
+       },
+       "kil": {
+        "rating": 71,
+        "value": 1.081
+       },
+       "sup": {
+        "rating": 75,
+        "value": 6851.351
+       },
+       "sur": {
+        "rating": 69,
+        "value": 1.081
+       },
+       "obj": {
+        "rating": 56,
+        "value": 0.0
+       }
+      }
      },
      "value": 29057.0
     },
@@ -7524,7 +8030,29 @@
      "star": false,
      "grade": {
       "ovr": 72,
-      "letter": "B"
+      "letter": "B",
+      "ratings": {
+       "dmg": {
+        "rating": 73,
+        "value": 17740.559
+       },
+       "kil": {
+        "rating": 60,
+        "value": 0.67
+       },
+       "sup": {
+        "rating": 52,
+        "value": 2453.631
+       },
+       "sur": {
+        "rating": 91,
+        "value": 0.335
+       },
+       "obj": {
+        "rating": 80,
+        "value": 0.335
+       }
+      }
      },
      "value": 26463.0
     }
@@ -7556,7 +8084,29 @@
      "star": false,
      "grade": {
       "ovr": 75,
-      "letter": "B"
+      "letter": "B",
+      "ratings": {
+       "dmg": {
+        "rating": 43,
+        "value": 4692.5
+       },
+       "kil": {
+        "rating": 78,
+        "value": 1.5
+       },
+       "sup": {
+        "rating": 90,
+        "value": 10800.5
+       },
+       "sur": {
+        "rating": 88,
+        "value": 0.5
+       },
+       "obj": {
+        "rating": 79,
+        "value": 6.0
+       }
+      }
      },
      "value": 3128.3
     },
@@ -7580,7 +8130,29 @@
      "star": true,
      "grade": {
       "ovr": 79,
-      "letter": "B"
+      "letter": "B",
+      "ratings": {
+       "dmg": {
+        "rating": 46,
+        "value": 6744.812
+       },
+       "kil": {
+        "rating": 84,
+        "value": 1.805
+       },
+       "sup": {
+        "rating": 76,
+        "value": 7071.429
+       },
+       "sur": {
+        "rating": 95,
+        "value": 0.0
+       },
+       "obj": {
+        "rating": 96,
+        "value": 1.805
+       }
+      }
      },
      "value": 3737.8
     },
@@ -7607,7 +8179,29 @@
      "star": true,
      "grade": {
       "ovr": 88,
-      "letter": "S"
+      "letter": "S",
+      "ratings": {
+       "dmg": {
+        "rating": 66,
+        "value": 15064.667
+       },
+       "kil": {
+        "rating": 98,
+        "value": 4.0
+       },
+       "sup": {
+        "rating": 84,
+        "value": 9011.333
+       },
+       "sur": {
+        "rating": 95,
+        "value": 0.0
+       },
+       "obj": {
+        "rating": 98,
+        "value": 16.0
+       }
+      }
      },
      "value": 3766.2
     }
@@ -7639,7 +8233,29 @@
      "star": false,
      "grade": {
       "ovr": 67,
-      "letter": "C"
+      "letter": "C",
+      "ratings": {
+       "dmg": {
+        "rating": 40,
+        "value": 2253.429
+       },
+       "kil": {
+        "rating": 50,
+        "value": 0.286
+       },
+       "sup": {
+        "rating": 99,
+        "value": 26372.0
+       },
+       "sur": {
+        "rating": 91,
+        "value": 0.286
+       },
+       "obj": {
+        "rating": 61,
+        "value": 0.0
+       }
+      }
      },
      "value": 92302
     },
@@ -7666,7 +8282,29 @@
      "star": false,
      "grade": {
       "ovr": 82,
-      "letter": "A"
+      "letter": "A",
+      "ratings": {
+       "dmg": {
+        "rating": 78,
+        "value": 19942.21
+       },
+       "kil": {
+        "rating": 90,
+        "value": 2.32
+       },
+       "sup": {
+        "rating": 98,
+        "value": 19423.425
+       },
+       "sur": {
+        "rating": 81,
+        "value": 0.663
+       },
+       "obj": {
+        "rating": 61,
+        "value": 0.0
+       }
+      }
      },
      "value": 58594
     },
@@ -7693,7 +8331,29 @@
      "star": false,
      "grade": {
       "ovr": 65,
-      "letter": "C"
+      "letter": "C",
+      "ratings": {
+       "dmg": {
+        "rating": 41,
+        "value": 2708.257
+       },
+       "kil": {
+        "rating": 45,
+        "value": 0.0
+       },
+       "sup": {
+        "rating": 99,
+        "value": 31300.183
+       },
+       "sur": {
+        "rating": 85,
+        "value": 0.55
+       },
+       "obj": {
+        "rating": 61,
+        "value": 0.0
+       }
+      }
      },
      "value": 56862
     }
@@ -7725,7 +8385,29 @@
      "star": false,
      "grade": {
       "ovr": 94,
-      "letter": "S"
+      "letter": "S",
+      "ratings": {
+       "dmg": {
+        "rating": 93,
+        "value": 28990.303
+       },
+       "kil": {
+        "rating": 95,
+        "value": 3.03
+       },
+       "sup": {
+        "rating": 93,
+        "value": 12583.636
+       },
+       "sur": {
+        "rating": 95,
+        "value": 0.0
+       },
+       "obj": {
+        "rating": 95,
+        "value": 12.0
+       }
+      }
      },
      "value": 94
     },
@@ -7752,7 +8434,29 @@
      "star": true,
      "grade": {
       "ovr": 94,
-      "letter": "S"
+      "letter": "S",
+      "ratings": {
+       "dmg": {
+        "rating": 92,
+        "value": 27785.745
+       },
+       "kil": {
+        "rating": 99,
+        "value": 4.468
+       },
+       "sup": {
+        "rating": 98,
+        "value": 19787.872
+       },
+       "sur": {
+        "rating": 95,
+        "value": 0.0
+       },
+       "obj": {
+        "rating": 87,
+        "value": 5.0
+       }
+      }
      },
      "value": 94
     },
@@ -7779,7 +8483,29 @@
      "star": false,
      "grade": {
       "ovr": 94,
-      "letter": "S"
+      "letter": "S",
+      "ratings": {
+       "dmg": {
+        "rating": 95,
+        "value": 30981.429
+       },
+       "kil": {
+        "rating": 97,
+        "value": 3.673
+       },
+       "sup": {
+        "rating": 90,
+        "value": 10597.959
+       },
+       "sur": {
+        "rating": 95,
+        "value": 0.0
+       },
+       "obj": {
+        "rating": 94,
+        "value": 10.0
+       }
+      }
      },
      "value": 94
     }
@@ -7811,7 +8537,29 @@
      "star": false,
      "grade": {
       "ovr": 45,
-      "letter": "D"
+      "letter": "D",
+      "ratings": {
+       "dmg": {
+        "rating": 40,
+        "value": 1136.842
+       },
+       "kil": {
+        "rating": 45,
+        "value": 0.0
+       },
+       "sup": {
+        "rating": 41,
+        "value": 0.0
+       },
+       "sur": {
+        "rating": 42,
+        "value": 3.158
+       },
+       "obj": {
+        "rating": 61,
+        "value": 0.0
+       }
+      }
      },
      "value": 45
     },
@@ -7838,7 +8586,29 @@
      "star": false,
      "grade": {
       "ovr": 45,
-      "letter": "D"
+      "letter": "D",
+      "ratings": {
+       "dmg": {
+        "rating": 51,
+        "value": 9102.439
+       },
+       "kil": {
+        "rating": 45,
+        "value": 0.0
+       },
+       "sup": {
+        "rating": 41,
+        "value": 0.0
+       },
+       "sur": {
+        "rating": 43,
+        "value": 2.927
+       },
+       "obj": {
+        "rating": 45,
+        "value": 2.195
+       }
+      }
      },
      "value": 45
     },
@@ -7865,7 +8635,29 @@
      "star": false,
      "grade": {
       "ovr": 46,
-      "letter": "D"
+      "letter": "D",
+      "ratings": {
+       "dmg": {
+        "rating": 46,
+        "value": 6550.0
+       },
+       "kil": {
+        "rating": 45,
+        "value": 0.0
+       },
+       "sup": {
+        "rating": 49,
+        "value": 1922.0
+       },
+       "sur": {
+        "rating": 46,
+        "value": 2.5
+       },
+       "obj": {
+        "rating": 46,
+        "value": 0.0
+       }
+      }
      },
      "value": 46
     }
@@ -7897,7 +8689,29 @@
      "star": false,
      "grade": {
       "ovr": 72,
-      "letter": "B"
+      "letter": "B",
+      "ratings": {
+       "dmg": {
+        "rating": 82,
+        "value": 21384.742
+       },
+       "kil": {
+        "rating": 74,
+        "value": 1.237
+       },
+       "sup": {
+        "rating": 68,
+        "value": 5171.134
+       },
+       "sur": {
+        "rating": 46,
+        "value": 2.474
+       },
+       "obj": {
+        "rating": 95,
+        "value": 36494.845
+       }
+      }
      },
      "value": 59000
     },
@@ -7924,7 +8738,29 @@
      "star": true,
      "grade": {
       "ovr": 76,
-      "letter": "B"
+      "letter": "B",
+      "ratings": {
+       "dmg": {
+        "rating": 92,
+        "value": 28005.789
+       },
+       "kil": {
+        "rating": 80,
+        "value": 1.579
+       },
+       "sup": {
+        "rating": 73,
+        "value": 6434.211
+       },
+       "sur": {
+        "rating": 47,
+        "value": 2.368
+       },
+       "obj": {
+        "rating": 93,
+        "value": 32210.526
+       }
+      }
      },
      "value": 40800
     },
@@ -7951,7 +8787,29 @@
      "star": false,
      "grade": {
       "ovr": 81,
-      "letter": "A"
+      "letter": "A",
+      "ratings": {
+       "dmg": {
+        "rating": 69,
+        "value": 16137.273
+       },
+       "kil": {
+        "rating": 94,
+        "value": 2.727
+       },
+       "sup": {
+        "rating": 95,
+        "value": 14480.455
+       },
+       "sur": {
+        "rating": 63,
+        "value": 1.364
+       },
+       "obj": {
+        "rating": 91,
+        "value": 27600.0
+       }
+      }
      },
      "value": 40480
     }
@@ -7983,7 +8841,29 @@
      "star": true,
      "grade": {
       "ovr": 80,
-      "letter": "A"
+      "letter": "A",
+      "ratings": {
+       "dmg": {
+        "rating": 96,
+        "value": 32500.442
+       },
+       "kil": {
+        "rating": 97,
+        "value": 3.646
+       },
+       "sup": {
+        "rating": 52,
+        "value": 2408.619
+       },
+       "sur": {
+        "rating": 64,
+        "value": 1.326
+       },
+       "obj": {
+        "rating": 83,
+        "value": 0.331
+       }
+      }
      },
      "value": 11
     },
@@ -8010,7 +8890,29 @@
      "star": false,
      "grade": {
       "ovr": 79,
-      "letter": "B"
+      "letter": "B",
+      "ratings": {
+       "dmg": {
+        "rating": 78,
+        "value": 19604.407
+       },
+       "kil": {
+        "rating": 97,
+        "value": 3.39
+       },
+       "sup": {
+        "rating": 86,
+        "value": 9437.288
+       },
+       "sur": {
+        "rating": 71,
+        "value": 1.017
+       },
+       "obj": {
+        "rating": 61,
+        "value": 0.0
+       }
+      }
      },
      "value": 10
     },
@@ -8037,7 +8939,29 @@
      "star": true,
      "grade": {
       "ovr": 76,
-      "letter": "B"
+      "letter": "B",
+      "ratings": {
+       "dmg": {
+        "rating": 94,
+        "value": 29727.188
+       },
+       "kil": {
+        "rating": 99,
+        "value": 4.688
+       },
+       "sup": {
+        "rating": 60,
+        "value": 3764.062
+       },
+       "sur": {
+        "rating": 54,
+        "value": 1.875
+       },
+       "obj": {
+        "rating": 69,
+        "value": 13222.5
+       }
+      }
      },
      "value": 10
     }
@@ -8069,7 +8993,29 @@
      "star": false,
      "grade": {
       "ovr": 67,
-      "letter": "C"
+      "letter": "C",
+      "ratings": {
+       "dmg": {
+        "rating": 62,
+        "value": 13256.516
+       },
+       "kil": {
+        "rating": 63,
+        "value": 0.774
+       },
+       "sup": {
+        "rating": 78,
+        "value": 7391.226
+       },
+       "sur": {
+        "rating": 48,
+        "value": 2.323
+       },
+       "obj": {
+        "rating": 96,
+        "value": 11.0
+       }
+      }
      },
      "value": 6
     },
@@ -8096,7 +9042,29 @@
      "star": false,
      "grade": {
       "ovr": 68,
-      "letter": "B"
+      "letter": "B",
+      "ratings": {
+       "dmg": {
+        "rating": 85,
+        "value": 22824.407
+       },
+       "kil": {
+        "rating": 56,
+        "value": 0.508
+       },
+       "sup": {
+        "rating": 94,
+        "value": 13450.169
+       },
+       "sur": {
+        "rating": 45,
+        "value": 2.542
+       },
+       "obj": {
+        "rating": 65,
+        "value": 3.0
+       }
+      }
      },
      "value": 5
     },
@@ -8123,7 +9091,29 @@
      "star": false,
      "grade": {
       "ovr": 76,
-      "letter": "B"
+      "letter": "B",
+      "ratings": {
+       "dmg": {
+        "rating": 90,
+        "value": 25730.0
+       },
+       "kil": {
+        "rating": 95,
+        "value": 3.077
+       },
+       "sup": {
+        "rating": 76,
+        "value": 6876.154
+       },
+       "sur": {
+        "rating": 53,
+        "value": 1.923
+       },
+       "obj": {
+        "rating": 61,
+        "value": 0.0
+       }
+      }
      },
      "value": 5
     }
