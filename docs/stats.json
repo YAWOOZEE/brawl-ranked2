@@ -2256,7 +2256,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-02T03:51:56Z",
+   "lastChecked": "2026-12-02T03:58:24Z",
    "lastError": null,
    "possibleGaps": 1
   },
@@ -4276,7 +4276,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-02T03:51:56Z",
+   "lastChecked": "2026-12-02T03:58:24Z",
    "lastError": null,
    "possibleGaps": 1
   }
@@ -6869,6 +6869,10 @@
       "value": 58
      },
      "star": false,
+     "grade": {
+      "ovr": 71,
+      "letter": "B"
+     },
      "value": 58
     },
     {
@@ -6892,6 +6896,10 @@
       "value": 58
      },
      "star": false,
+     "grade": {
+      "ovr": 69,
+      "letter": "B"
+     },
      "value": 58
     },
     {
@@ -6915,6 +6923,10 @@
       "value": 52
      },
      "star": true,
+     "grade": {
+      "ovr": 78,
+      "letter": "B"
+     },
      "value": 52
     }
    ],
@@ -6943,6 +6955,10 @@
       "value": 16
      },
      "star": true,
+     "grade": {
+      "ovr": 88,
+      "letter": "S"
+     },
      "value": 16
     },
     {
@@ -6966,6 +6982,10 @@
       "value": 15
      },
      "star": true,
+     "grade": {
+      "ovr": 80,
+      "letter": "A"
+     },
      "value": 15
     },
     {
@@ -6989,6 +7009,10 @@
       "value": 15
      },
      "star": true,
+     "grade": {
+      "ovr": 90,
+      "letter": "S"
+     },
      "value": 15
     }
    ],
@@ -7017,6 +7041,10 @@
       "value": 1
      },
      "star": true,
+     "grade": {
+      "ovr": 80,
+      "letter": "A"
+     },
      "value": 11
     },
     {
@@ -7040,6 +7068,10 @@
       "value": 0
      },
      "star": false,
+     "grade": {
+      "ovr": 79,
+      "letter": "B"
+     },
      "value": 10
     },
     {
@@ -7063,6 +7095,10 @@
       "value": 28208
      },
      "star": true,
+     "grade": {
+      "ovr": 76,
+      "letter": "B"
+     },
      "value": 10
     }
    ],
@@ -7091,6 +7127,10 @@
       "value": 0
      },
      "star": false,
+     "grade": {
+      "ovr": 62,
+      "letter": "C"
+     },
      "value": 9
     },
     {
@@ -7114,6 +7154,10 @@
       "value": 29
      },
      "star": false,
+     "grade": {
+      "ovr": 57,
+      "letter": "D"
+     },
      "value": 9
     },
     {
@@ -7137,6 +7181,10 @@
       "value": 0
      },
      "star": false,
+     "grade": {
+      "ovr": 65,
+      "letter": "C"
+     },
      "value": 7
     }
    ],
@@ -7165,6 +7213,10 @@
       "value": 3
      },
      "star": true,
+     "grade": {
+      "ovr": 86,
+      "letter": "A"
+     },
      "value": 103650
     },
     {
@@ -7188,6 +7240,10 @@
       "value": 1
      },
      "star": true,
+     "grade": {
+      "ovr": 80,
+      "letter": "A"
+     },
      "value": 98043
     },
     {
@@ -7211,6 +7267,10 @@
       "value": 0
      },
      "star": false,
+     "grade": {
+      "ovr": 69,
+      "letter": "B"
+     },
      "value": 96416
     }
    ],
@@ -7239,6 +7299,10 @@
       "value": 0
      },
      "star": false,
+     "grade": {
+      "ovr": 58,
+      "letter": "C"
+     },
      "value": 0
     },
     {
@@ -7262,6 +7326,10 @@
       "value": 0
      },
      "star": false,
+     "grade": {
+      "ovr": 45,
+      "letter": "D"
+     },
      "value": 1080
     },
     {
@@ -7285,6 +7353,10 @@
       "value": 0
      },
      "star": false,
+     "grade": {
+      "ovr": 50,
+      "letter": "D"
+     },
      "value": 1669
     }
    ],
@@ -7313,6 +7385,10 @@
       "value": 1
      },
      "star": true,
+     "grade": {
+      "ovr": 87,
+      "letter": "A"
+     },
      "value": 7
     },
     {
@@ -7336,6 +7412,10 @@
       "value": 5
      },
      "star": true,
+     "grade": {
+      "ovr": 94,
+      "letter": "S"
+     },
      "value": 7
     },
     {
@@ -7359,6 +7439,10 @@
       "value": 47
      },
      "star": true,
+     "grade": {
+      "ovr": 93,
+      "letter": "S"
+     },
      "value": 7
     }
    ],
@@ -7387,6 +7471,10 @@
       "value": 1
      },
      "star": false,
+     "grade": {
+      "ovr": 84,
+      "letter": "A"
+     },
      "value": 38211.0
     },
     {
@@ -7410,6 +7498,10 @@
       "value": 0
      },
      "star": false,
+     "grade": {
+      "ovr": 74,
+      "letter": "B"
+     },
      "value": 29057.0
     },
     {
@@ -7430,6 +7522,10 @@
      "healing": 7320,
      "modeStat": null,
      "star": false,
+     "grade": {
+      "ovr": 72,
+      "letter": "B"
+     },
      "value": 26463.0
     }
    ],
@@ -7458,6 +7554,10 @@
       "value": 6
      },
      "star": false,
+     "grade": {
+      "ovr": 75,
+      "letter": "B"
+     },
      "value": 3128.3
     },
     {
@@ -7478,6 +7578,10 @@
      "healing": 15675,
      "modeStat": null,
      "star": true,
+     "grade": {
+      "ovr": 79,
+      "letter": "B"
+     },
      "value": 3737.8
     },
     {
@@ -7501,6 +7605,10 @@
       "value": 16
      },
      "star": true,
+     "grade": {
+      "ovr": 88,
+      "letter": "S"
+     },
      "value": 3766.2
     }
    ],
@@ -7529,6 +7637,10 @@
       "value": 0
      },
      "star": false,
+     "grade": {
+      "ovr": 67,
+      "letter": "C"
+     },
      "value": 92302
     },
     {
@@ -7552,6 +7664,10 @@
       "value": 0
      },
      "star": false,
+     "grade": {
+      "ovr": 82,
+      "letter": "A"
+     },
      "value": 58594
     },
     {
@@ -7575,7 +7691,183 @@
       "value": 0
      },
      "star": false,
+     "grade": {
+      "ovr": 65,
+      "letter": "C"
+     },
      "value": 56862
+    }
+   ],
+   "new": true
+  },
+  "perfBest": {
+   "top": [
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-11-29T00:45:49Z",
+     "map": "Hideout",
+     "mode": "bounty",
+     "result": "victory",
+     "duration": 99,
+     "brawler": {
+      "id": 16000045,
+      "name": "STU"
+     },
+     "kills": 5,
+     "deaths": 0,
+     "damage": 47834,
+     "healing": 20763,
+     "modeStat": {
+      "type": "bountyStars",
+      "value": 12
+     },
+     "star": false,
+     "grade": {
+      "ovr": 94,
+      "letter": "S"
+     },
+     "value": 94
+    },
+    {
+     "who": "#2QL9URJRV",
+     "name": null,
+     "time": "2026-11-30T06:35:32Z",
+     "map": "Hard Rock Mine",
+     "mode": "gemGrab",
+     "result": "victory",
+     "duration": 94,
+     "brawler": {
+      "id": 16000069,
+      "name": "HANK"
+     },
+     "kills": 7,
+     "deaths": 0,
+     "damage": 43531,
+     "healing": 31001,
+     "modeStat": {
+      "type": "gemsHeld",
+      "value": 5
+     },
+     "star": true,
+     "grade": {
+      "ovr": 94,
+      "letter": "S"
+     },
+     "value": 94
+    },
+    {
+     "who": "#QUJL8CLUC",
+     "name": null,
+     "time": "2026-12-01T21:42:03Z",
+     "map": "Double Swoosh",
+     "mode": "gemGrab",
+     "result": "victory",
+     "duration": 98,
+     "brawler": {
+      "id": 16000050,
+      "name": "GRIFF"
+     },
+     "kills": 6,
+     "deaths": 0,
+     "damage": 50603,
+     "healing": 17310,
+     "modeStat": {
+      "type": "gemsHeld",
+      "value": 10
+     },
+     "star": false,
+     "grade": {
+      "ovr": 94,
+      "letter": "S"
+     },
+     "value": 94
+    }
+   ],
+   "new": true
+  },
+  "perfWorst": {
+   "top": [
+    {
+     "who": "randoms",
+     "name": "SYN_COREY",
+     "time": "2026-11-29T00:41:13Z",
+     "map": "Center Stage",
+     "mode": "brawlBall",
+     "result": "defeat",
+     "duration": 57,
+     "brawler": {
+      "id": 16000043,
+      "name": "EDGAR"
+     },
+     "kills": 0,
+     "deaths": 3,
+     "damage": 1080,
+     "healing": 0,
+     "modeStat": {
+      "type": "goals",
+      "value": 0
+     },
+     "star": false,
+     "grade": {
+      "ovr": 45,
+      "letter": "D"
+     },
+     "value": 45
+    },
+    {
+     "who": "randoms",
+     "name": "jim",
+     "time": "2026-11-30T05:22:27Z",
+     "map": "Parallel Plays",
+     "mode": "hotZone",
+     "result": "defeat",
+     "duration": 82,
+     "brawler": {
+      "id": 16000009,
+      "name": "DYNAMIKE"
+     },
+     "kills": 0,
+     "deaths": 4,
+     "damage": 12440,
+     "healing": 0,
+     "modeStat": {
+      "type": "hotZoneTime",
+      "value": 3
+     },
+     "star": false,
+     "grade": {
+      "ovr": 45,
+      "letter": "D"
+     },
+     "value": 45
+    },
+    {
+     "who": "randoms",
+     "name": "Tlahuilcoyotl",
+     "time": "2026-11-29T00:54:39Z",
+     "map": "Shooting Star",
+     "mode": "bounty",
+     "result": "defeat",
+     "duration": 120,
+     "brawler": {
+      "id": 16000079,
+      "name": "ANGELO"
+     },
+     "kills": 0,
+     "deaths": 5,
+     "damage": 13100,
+     "healing": 3844,
+     "modeStat": {
+      "type": "bountyStars",
+      "value": 0
+     },
+     "star": false,
+     "grade": {
+      "ovr": 46,
+      "letter": "D"
+     },
+     "value": 46
     }
    ],
    "new": true
@@ -7603,6 +7895,10 @@
       "value": 59000
      },
      "star": false,
+     "grade": {
+      "ovr": 72,
+      "letter": "B"
+     },
      "value": 59000
     },
     {
@@ -7626,6 +7922,10 @@
       "value": 40800
      },
      "star": true,
+     "grade": {
+      "ovr": 76,
+      "letter": "B"
+     },
      "value": 40800
     },
     {
@@ -7649,6 +7949,10 @@
       "value": 40480
      },
      "star": false,
+     "grade": {
+      "ovr": 81,
+      "letter": "A"
+     },
      "value": 40480
     }
    ],
@@ -7677,6 +7981,10 @@
       "value": 1
      },
      "star": true,
+     "grade": {
+      "ovr": 80,
+      "letter": "A"
+     },
      "value": 11
     },
     {
@@ -7700,6 +8008,10 @@
       "value": 0
      },
      "star": false,
+     "grade": {
+      "ovr": 79,
+      "letter": "B"
+     },
      "value": 10
     },
     {
@@ -7723,6 +8035,10 @@
       "value": 28208
      },
      "star": true,
+     "grade": {
+      "ovr": 76,
+      "letter": "B"
+     },
      "value": 10
     }
    ],
@@ -7751,6 +8067,10 @@
       "value": 11
      },
      "star": false,
+     "grade": {
+      "ovr": 67,
+      "letter": "C"
+     },
      "value": 6
     },
     {
@@ -7774,6 +8094,10 @@
       "value": 3
      },
      "star": false,
+     "grade": {
+      "ovr": 68,
+      "letter": "B"
+     },
      "value": 5
     },
     {
@@ -7797,6 +8121,10 @@
       "value": 0
      },
      "star": false,
+     "grade": {
+      "ovr": 76,
+      "letter": "B"
+     },
      "value": 5
     }
    ],
