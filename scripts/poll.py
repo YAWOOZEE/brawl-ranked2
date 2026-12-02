@@ -715,9 +715,9 @@ def solo_badges(item, team, p):
             None not in (_stat(q, "kills"), _stat(q, "deaths"), _stat(q, "damageDealt")) for q in others):
         if all(dmg > _stat(q, "damageDealt") and k > _stat(q, "kills") and d < _stat(q, "deaths") for q in others):
             out.append("alien")
-    if k is not None and dmg is not None and k >= 3 and dmg / k < 3000:
+    if k is not None and d is not None and dmg is not None and k >= 3 and k / max(d, 1) >= 1 and dmg / k < 3000:
         out.append("vulture")
-    if k is not None and dmg is not None and k >= 2 and dmg / k > 35000:
+    if k is not None and d is not None and dmg is not None and k >= 2 and k / max(d, 1) >= 1 and dmg / k > 35000:
         out.append("bark")
     star = ((b.get("starPlayer") or {}).get("tag"))
     if result == "defeat" and star and norm_tag(star) == norm_tag(p.get("tag", "")):
@@ -859,7 +859,8 @@ SINGLE_RECORDS = (
     ("noDeathKills", lambda e: e["kills"] if _num(e["kills"], e["deaths"]) and e["deaths"] == 0 and e["kills"] > 0 else None, True),
     ("dpkHigh", lambda e: round(e["damage"] / e["kills"], 1) if _num(e["kills"], e["deaths"], e["damage"]) and e["kills"] >= 2
      and _kd(e["kills"], e["deaths"]) >= 1 else None, True),
-    ("dpkLow", lambda e: round(e["damage"] / e["kills"], 1) if _num(e["kills"], e["damage"]) and e["kills"] >= 3 else None, False),
+    ("dpkLow", lambda e: round(e["damage"] / e["kills"], 1) if _num(e["kills"], e["deaths"], e["damage"]) and e["kills"] >= 3
+     and _kd(e["kills"], e["deaths"]) >= 1 else None, False),
     ("healing", lambda e: e["healing"], True),
     ("safe", lambda e: _ms(e, "safeDamage") if e["mode"] == "heist" else None, True),
     ("killsLoss", lambda e: e["kills"] if e["result"] == "defeat" else None, True),

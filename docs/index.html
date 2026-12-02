@@ -1340,12 +1340,12 @@
       icon: '<path d="M32 5C14 5 7 19 9 30c3 15 15 29 23 29s20-14 23-29C57 19 50 5 32 5z" ' + F + '/>' +
             '<path d="M14 29c3-6 11-4 15 5-4 6-12 4-15-5zM50 29c-3-6-11-4-15 5 4 6 12 4 15-5z" fill="#fff" stroke-width="2"/><path d="M29 48h6" stroke-width="3"/>' },
     { id: "vulture", rarity: "rare", name: "Vulture", quip: "Swoops in for the last hit.",
-      rule: "Deal under 3,000 damage per kill (at least 3 kills).",
+      rule: "Deal under 3,000 damage per kill (at least 3 kills and a 1.0 K/D).",
       icon: '<path d="M5 31c4-11 15-13 21-4l6 25 6-25c6-9 17-7 21 4l-8 25H13z" ' + F + '/><circle cx="32" cy="15" r="7"/>' +
             '<path d="M29 18l3 9 3-9z" fill="#fff" stroke-width="2"/><circle cx="29" cy="14" r="1.6" fill="#fff" stroke="none"/><circle cx="35" cy="14" r="1.6" fill="#fff" stroke="none"/>' +
             '<path d="M23 30q4.5 4 9 0 4.5 4 9 0" stroke-width="3"/>' },
     { id: "bark", rarity: "epic", name: "All Bark No Bite", quip: "All noise, no kills.",
-      rule: "Deal over 35,000 damage per kill (at least 2 kills).",
+      rule: "Deal over 35,000 damage per kill (at least 2 kills and a 1.0 K/D).",
       icon: '<path d="M18 21c0-11 28-11 28 0v15c0 13-28 13-28 0z" ' + F + '/><path d="M18 18c-8 0-10 12-6 21 4-2 6-7 6-12M46 18c8 0 10 12 6 21-4-2-6-7-6-12"/>' +
             '<circle cx="26" cy="27" r="2.2" fill="#fff" stroke="none"/><circle cx="38" cy="27" r="2.2" fill="#fff" stroke="none"/><ellipse cx="32" cy="34" rx="4" ry="3" fill="#fff" stroke="none"/>' +
             '<path d="M26 41q6 9 12 0z" fill="rgba(255,255,255,.55)" stroke-width="2.5"/><path d="M53 8l4-4M55 15h6M11 8 7 4M9 15H3" stroke-width="3"/>' },
@@ -1526,7 +1526,7 @@
     { id: "damage", shelf: "single", title: "Most Damage", rule: "Most damage in one game", fmt: function (v) { return [kText(v), "damage"]; } },
     { id: "noDeathKills", shelf: "single", title: "Untouched Slayer", rule: "Most kills in one game without dying", fmt: function (v) { return [v, "kills"]; } },
     { id: "dpkHigh", shelf: "single", title: "Most Dmg per Kill", rule: "Most damage per kill in one game (at least 2 kills and a K/D of 1.0 or better)", fmt: function (v) { return [kText(v), "per kill"]; } },
-    { id: "dpkLow", shelf: "single", title: "Least Dmg per Kill", rule: "Least damage per kill in one game (at least 3 kills)", fmt: function (v) { return [kText(v), "per kill"]; } },
+    { id: "dpkLow", shelf: "single", title: "Least Dmg per Kill", rule: "Least damage per kill in one game (at least 3 kills and a K/D of 1.0 or better)", fmt: function (v) { return [kText(v), "per kill"]; } },
     { id: "healing", shelf: "single", title: "Most Healing", rule: "Most healing in one game", fmt: function (v) { return [kText(v), "healed"]; } },
     { id: "safe", shelf: "single", title: "Safe Cracker", rule: "Most safe damage in one game (Heist)", fmt: function (v) { return [kText(v), "safe dmg"]; } },
     { id: "killsLoss", shelf: "single", title: "Kills in a Loss", rule: "Most kills in a game we lost", fmt: function (v) { return [v, "kills"]; } },
