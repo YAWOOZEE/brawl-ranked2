@@ -856,6 +856,8 @@ SINGLE_RECORDS = (
     ("kills", lambda e: e["kills"], True),
     ("deaths", lambda e: e["deaths"], True),
     ("damage", lambda e: e["damage"], True),
+    # Short games (under 40s, same cutoff as Battle Log grades) can't count, or they'd always win.
+    ("damageLow", lambda e: e["damage"] if _num(e["damage"]) and isinstance(e["duration"], int) and e["duration"] >= 40 else None, False),
     ("noDeathKills", lambda e: e["kills"] if _num(e["kills"], e["deaths"]) and e["deaths"] == 0 and e["kills"] > 0 else None, True),
     ("dpkHigh", lambda e: round(e["damage"] / e["kills"], 1) if _num(e["kills"], e["deaths"], e["damage"]) and e["kills"] >= 2
      and _kd(e["kills"], e["deaths"]) >= 1 else None, True),

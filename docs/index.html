@@ -1524,6 +1524,7 @@
     { id: "kills", shelf: "single", title: "Most Kills", rule: "Most kills in one game", fmt: function (v) { return [v, "kills"]; } },
     { id: "deaths", shelf: "single", title: "Most Deaths", rule: "Most deaths in one game", fmt: function (v) { return [v, "deaths"]; } },
     { id: "damage", shelf: "single", title: "Most Damage", rule: "Most damage in one game", fmt: function (v) { return [kText(v), "damage"]; } },
+    { id: "damageLow", shelf: "single", title: "Least Damage", rule: "Least damage in one game (games of 40 seconds or longer)", fmt: function (v) { return [kText(v), "damage"]; } },
     { id: "noDeathKills", shelf: "single", title: "Untouched Slayer", rule: "Most kills in one game without dying", fmt: function (v) { return [v, "kills"]; } },
     { id: "dpkHigh", shelf: "single", title: "Most Dmg per Kill", rule: "Most damage per kill in one game (at least 2 kills and a K/D of 1.0 or better)", fmt: function (v) { return [kText(v), "per kill"]; } },
     { id: "dpkLow", shelf: "single", title: "Least Dmg per Kill", rule: "Least damage per kill in one game (at least 3 kills and a K/D of 1.0 or better)", fmt: function (v) { return [kText(v), "per kill"]; } },
