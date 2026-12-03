@@ -23,7 +23,7 @@
 
   "_weightsHelp": "Mode first. Pick score = weighted average of edges for THIS map/mode only. ourMap: our record on this map (3+ games) else this mode. ourRating: our 40-99 game rating on the brawler in this mode vs our own average. metaMap: meta win rate on this map (30+ games) else mode. The objective part is added from 'objective' below with a weight per mode. Parts that can't apply yet (no enemy picks, partner hasn't picked) are dropped and the rest re-weighted; parts with no data count as 0 (neutral).",
   "weights": {
-    "quick": { "ourMap": 0.20, "ourRating": 0.15, "ourCard": 0.25, "ourForm": 0.05, "metaMap": 0.25 },
+    "quick": { "ourMap": 0.20, "ourRating": 0.15, "ourCard": 0.15, "ourForm": 0.05, "metaMap": 0.25 },
     "mythic": {
       "ourMap": 0.12, "ourRating": 0.10, "ourCard": 0.15, "ourForm": 0.03, "ourPair": 0.12, "ourMatchups": 0.06, "ourRandomFit": 0.02,
       "metaMap": 0.12, "metaCounters": 0.12, "metaSynergy": 0.04
