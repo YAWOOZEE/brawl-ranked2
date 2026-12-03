@@ -133,11 +133,12 @@
 
   // ---------- meta ----------
   function metaRow(d, id) { return d && d.b && d.b[id] ? d.b[id] : [0, 0, 0]; }
+  // Meta win rate on THIS MAP only (the mode is covered by the objective part). Few games on the
+  // map are pulled toward 50% by metaAdjustGames, so thin data stays near neutral.
+  function mapShare(n) { return n / (n + S.cfg.mapBlendGames); }   // objective map/mode blend
   function metaMap(b, ctx) {
-    var mm = S.meta.maps && S.meta.maps[ctx.map], r = metaRow(mm, b);
-    if (r[1] >= S.cfg.metaMapMinGames) return { r: r, where: "on " + ctx.map };
-    var md = S.meta.modes && S.meta.modes[ctx.mode];
-    return { r: metaRow(md, b), where: "in " + modeName(ctx.mode) };
+    var r = metaRow(S.meta.maps && S.meta.maps[ctx.map], b);
+    return { e: r[1] ? adj(r[0], r[1], KM()) - 0.5 : 0, r: r, where: "on " + ctx.map };
   }
   function metaVs(b, e) {
     var v = S.meta.vs && S.meta.vs[b + "|" + e];
@@ -190,7 +191,7 @@
     var sumOf = function (a) { return a.reduce(function (s, x) { return s + x; }, 0); };
     if (W.ourMap) parts.ourMap = { e: edgeOf(om.r, K()), w: W.ourMap };
     if (W.ourForm) parts.ourForm = { e: of ? edgeOf(of, K()) : 0, w: W.ourForm };
-    if (W.metaMap) parts.metaMap = { e: edgeOf(mm.r, KM()), w: W.metaMap };
+    if (W.metaMap) parts.metaMap = { e: mm.e, w: W.metaMap };
     // Our game rating (40-99) on this brawler in this mode, vs our own average.
     var rs = mg.map(function (g) { return g[pl + "G"]; }).filter(Boolean), rk = S.cfg.ratingAdjustGames;
     var rating = (sumOf(rs.map(function (x) { return x.ovr; })) + rk * avg) / (rs.length + rk);
@@ -206,16 +207,21 @@
       else if (ra <= avg - 7) warn.push("Rating " + Math.round(ra) + " in " + MN);
     }
     // Objective: the brawler's objective rating in this mode across the meta, blended with ours.
+    // Meta objective: this map's rating blended with the mode's (same map share as the win rate),
+    // then pulled toward 69.5 by metaAdjustGames (counted on the mode sample).
     var mo = (S.meta.obj && S.meta.obj[ctx.mode] && S.meta.obj[ctx.mode].b[b]) || [0, 0];
-    var metaObj = (mo[0] + OC.metaAdjustGames * 69.5) / (mo[1] + OC.metaAdjustGames);
+    var mop = (S.meta.objMap && S.meta.objMap[ctx.map] && S.meta.objMap[ctx.map].b[b]) || [0, 0];
+    var osh = mapShare(mop[1]), modeAvg = mo[1] ? mo[0] / mo[1] : 69.5, mapAvg = mop[1] ? mop[0] / mop[1] : modeAvg;
+    var objAvg = osh * mapAvg + (1 - osh) * modeAvg, objN = Math.max(mo[1], mop[1]);
+    var metaObj = (objAvg * objN + OC.metaAdjustGames * 69.5) / (objN + OC.metaAdjustGames);
     var ob = rs.map(function (x) { return x.obj; }).filter(function (x) { return x != null; });
     var ourObj = (sumOf(ob) + OC.adjustGames * 69.5) / (ob.length + OC.adjustGames);
     var objR = OC.metaShare * metaObj + (1 - OC.metaShare) * ourObj, ow = OC.weights[ctx.mode] != null ? OC.weights[ctx.mode] : OC.weights.other;
     if (ow) parts.objective = { e: (objR - 69.5) / 100, w: ow };
     if (mo[1] >= OC.chipGames) {
-      var mavg = mo[0] / mo[1];
-      if (mavg >= 75) why.push("OBJ " + Math.round(mavg) + " in " + MN + " (meta)");
-      else if (mavg <= 60) warn.push("Low OBJ in " + MN + " (" + Math.round(mavg) + ")");
+      var onMap = mop[1] >= OC.chipGames, mavg = onMap ? mapAvg : modeAvg, wh = onMap ? "on " + ctx.map : "in " + MN;
+      if (mavg >= 75) why.push("OBJ " + Math.round(mavg) + " " + wh + " (meta)");
+      else if (mavg <= 60) warn.push("Low OBJ " + wh + " (" + Math.round(mavg) + ")");
     }
     if (ob.length >= 3 && sumOf(ob) / ob.length >= 80) why.push("Your OBJ " + Math.round(sumOf(ob) / ob.length) + " in " + MN);
     // Off-meta: Diamond+ players rarely pick it in this mode.
@@ -233,7 +239,7 @@
       if (fr >= chip.hot) why.push("Hot: " + wl(of[0], of[1]) + " last " + of[1]);
       else if (fr <= chip.cold) warn.push("Cold: " + wl(of[0], of[1]) + " last " + of[1]);
     }
-    if (mm.r[1]) {
+    if (mm.r[1] >= S.cfg.mapChipGames) {
       var me = adj(mm.r[0], mm.r[1], KM()) - 0.5;
       if (me >= CE) why.push("Meta " + pct(mm.r[0] / mm.r[1]) + " " + mm.where);
       else if (me <= -CE) warn.push("Meta " + pct(mm.r[0] / mm.r[1]) + " " + mm.where);
@@ -372,9 +378,7 @@
     var sub = function (r, won) { return g && r[1] ? [r[0] - (won ? 1 : 0), r[1] - 1] : r; };
     var mmap = function (b, ourSide) {
       var won = g ? (ourSide === g.win) : false;
-      var mm = S.meta.maps && S.meta.maps[map], r = sub(metaRow(mm, b).slice(0, 2), won);
-      if (r[1] >= S.cfg.metaMapMinGames) return adj(r[0], r[1], KM());
-      r = sub(metaRow(S.meta.modes && S.meta.modes[mode], b).slice(0, 2), won);
+      var r = sub(metaRow(S.meta.maps && S.meta.maps[map], b).slice(0, 2), won);
       return adj(r[0], r[1], KM());
     };
     var avg = function (a) { return a.reduce(function (s, x) { return s + x; }, 0) / (a.length || 1); };

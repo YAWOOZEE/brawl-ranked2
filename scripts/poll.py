@@ -1575,22 +1575,26 @@ def build_meta(games, players_fetched, now):
             v = (st[0] - st[1]) if kind == "netKills" and None not in st[:2] else st[4] if kind != "netKills" else None
             if v is None:
                 continue
-            vals.setdefault(mode, []).append((bid, v / (dur / 60.0) if per_min else float(v)))
-    obj = {}
+            vals.setdefault(mode, []).append((bid, v / (dur / 60.0) if per_min else float(v), g["map"]))
+    # Ratings are always percentiles within the MODE (same scale everywhere); objMap keeps the
+    # same ratings split by map, so a brawler's Hot Potato number is comparable to its Heist number.
+    obj, obj_map = {}, {}
     for mode, rows in vals.items():
-        allv = sorted(v for _, v in rows)
+        allv = sorted(v for _, v, _ in rows)
         n = len(allv)
         out = obj.setdefault(mode, {"games": n, "b": {}})
-        for bid, v in rows:
+        for bid, v, mp in rows:
             lo, hi = bisect.bisect_left(allv, v), bisect.bisect_right(allv, v)
-            q = (lo + (hi - lo) / 2.0) / n
-            r = out["b"].setdefault(str(bid), [0, 0])
-            r[0] += 40 + 59 * q; r[1] += 1
-        for r in out["b"].values():
+            rating = 40 + 59 * (lo + (hi - lo) / 2.0) / n
+            for d in (out["b"], obj_map.setdefault(mp, {"mode": mode, "b": {}})["b"]):
+                r = d.setdefault(str(bid), [0, 0])
+                r[0] += rating; r[1] += 1
+    for d in list(obj.values()) + list(obj_map.values()):
+        for r in d["b"].values():
             r[0] = round(r[0], 1)
     keep = cfg["pairMinGames"]
     return {"updated": iso(now), "days": cfg["days"], "minTier": cfg["minTier"], "games": len(games),
-            "playersSampled": players_fetched, "all": allb, "modes": modes, "maps": maps, "obj": obj,
+            "playersSampled": players_fetched, "all": allb, "modes": modes, "maps": maps, "obj": obj, "objMap": obj_map,
             "vs": {k: v for k, v in vs.items() if v[1] >= keep}, "syn": {k: v for k, v in syn.items() if v[1] >= keep}}
 
 
