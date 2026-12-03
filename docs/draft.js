@@ -135,7 +135,6 @@
   function metaRow(d, id) { return d && d.b && d.b[id] ? d.b[id] : [0, 0, 0]; }
   // Meta win rate on THIS MAP only (the mode is covered by the objective part). Few games on the
   // map are pulled toward 50% by metaAdjustGames, so thin data stays near neutral.
-  function mapShare(n) { return n / (n + S.cfg.mapBlendGames); }   // objective map/mode blend
   function metaMap(b, ctx) {
     var r = metaRow(S.meta.maps && S.meta.maps[ctx.map], b);
     return { e: r[1] ? adj(r[0], r[1], KM()) - 0.5 : 0, r: r, where: "on " + ctx.map };
@@ -207,21 +206,18 @@
       else if (ra <= avg - 7) warn.push("Rating " + Math.round(ra) + " in " + MN);
     }
     // Objective: the brawler's objective rating in this mode across the meta, blended with ours.
-    // Meta objective: this map's rating blended with the mode's (same map share as the win rate),
-    // then pulled toward 69.5 by metaAdjustGames (counted on the mode sample).
+    // Meta objective for the whole MODE (the map is covered by the map-only meta win rate),
+    // pulled toward 69.5 by metaAdjustGames.
     var mo = (S.meta.obj && S.meta.obj[ctx.mode] && S.meta.obj[ctx.mode].b[b]) || [0, 0];
-    var mop = (S.meta.objMap && S.meta.objMap[ctx.map] && S.meta.objMap[ctx.map].b[b]) || [0, 0];
-    var osh = mapShare(mop[1]), modeAvg = mo[1] ? mo[0] / mo[1] : 69.5, mapAvg = mop[1] ? mop[0] / mop[1] : modeAvg;
-    var objAvg = osh * mapAvg + (1 - osh) * modeAvg, objN = Math.max(mo[1], mop[1]);
-    var metaObj = (objAvg * objN + OC.metaAdjustGames * 69.5) / (objN + OC.metaAdjustGames);
+    var metaObj = (mo[0] + OC.metaAdjustGames * 69.5) / (mo[1] + OC.metaAdjustGames);
     var ob = rs.map(function (x) { return x.obj; }).filter(function (x) { return x != null; });
     var ourObj = (sumOf(ob) + OC.adjustGames * 69.5) / (ob.length + OC.adjustGames);
     var objR = OC.metaShare * metaObj + (1 - OC.metaShare) * ourObj, ow = OC.weights[ctx.mode] != null ? OC.weights[ctx.mode] : OC.weights.other;
     if (ow) parts.objective = { e: (objR - 69.5) / 100, w: ow };
     if (mo[1] >= OC.chipGames) {
-      var onMap = mop[1] >= OC.chipGames, mavg = onMap ? mapAvg : modeAvg, wh = onMap ? "on " + ctx.map : "in " + MN;
-      if (mavg >= 75) why.push("OBJ " + Math.round(mavg) + " " + wh + " (meta)");
-      else if (mavg <= 60) warn.push("Low OBJ " + wh + " (" + Math.round(mavg) + ")");
+      var mavg = mo[0] / mo[1];
+      if (mavg >= 75) why.push("OBJ " + Math.round(mavg) + " in " + MN + " (meta)");
+      else if (mavg <= 60) warn.push("Low OBJ in " + MN + " (" + Math.round(mavg) + ")");
     }
     if (ob.length >= 3 && sumOf(ob) / ob.length >= 80) why.push("Your OBJ " + Math.round(sumOf(ob) / ob.length) + " in " + MN);
     // Off-meta: Diamond+ players rarely pick it in this mode.
