@@ -205,3 +205,15 @@
 .dwr b { text-align: right; font-variant-numeric: tabular-nums; }
 .dwr b.ok { color: var(--d-ok); } .dwr b.bad { color: var(--d-bad); }
 .dwin-note { font-size: 11.5px; color: var(--d-muted); margin: 10px 0 0; line-height: 1.4; }
+
+/* Quick Mode: our picks for the blind win chance */
+.dqs-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.dqs { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border-radius: 12px; min-height: 96px; min-width: 0;
+  border: 1px dashed rgba(61, 155, 255, .5); background: rgba(61, 155, 255, .08); }
+.dqs.f { border-style: solid; background: rgba(61, 155, 255, .16); }
+.dqs .di { width: 44px; height: 44px; background: none; }
+.dqs-plus { width: 44px; height: 44px; display: grid; place-items: center; font-size: 26px; color: var(--d-muted); }
+.dqs small { font-size: 10.5px; color: var(--d-muted); font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dqs b { font: 800 15px/1.1 "Barlow Condensed", system-ui, sans-serif; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dq .dwin { margin-top: 10px; }
+.dq [data-act="qclear"] { margin-top: 8px; }

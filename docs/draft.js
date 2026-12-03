@@ -11,7 +11,7 @@
   var stats = null;       // stats.json (names, roster)
   var loading = false;
   var ui = { mode: lsGet(LS_MODE) || "quick", user: lsGet(LS_USER) || "me", untested: lsGet(LS_UNTESTED) === "1",
-             map: null, quickBans: [], sheet: null, sheetQuery: "", draft: null, history: [], logId: null };
+             map: null, quickBans: [], qpicks: { me: null, co: null, rnd: null }, sheet: null, sheetQuery: "", draft: null, history: [], logId: null };
 
   // ---------- small helpers ----------
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -369,8 +369,11 @@
   // ---------- win chance ----------
   // Features of a finished draft, from our side. `g` (a past game) is left out of every count it is
   // part of, so the backtest never sees its own result.
+  // `them`: the enemy picks, or for blind picks (Diamond) a weighted list [{id, w}] of likely enemies.
   function winParts(map, mode, us, them, me, co, g) {
     var ctx = { map: map, mode: mode };
+    var blind = them.length && typeof them[0] === "object";
+    var en = blind ? them : them.map(function (id) { return { id: id, w: 1 / them.length }; });
     var sub = function (r, won) { return g && r[1] ? [r[0] - (won ? 1 : 0), r[1] - 1] : r; };
     var mmap = function (b, ourSide) {
       var won = g ? (ourSide === g.win) : false;
@@ -378,18 +381,21 @@
       return adj(r[0], r[1], KM());
     };
     var avg = function (a) { return a.reduce(function (s, x) { return s + x; }, 0) / (a.length || 1); };
-    var f1 = avg(us.map(function (b) { return mmap(b, true); })) - avg(them.map(function (b) { return mmap(b, false); }));
+    var wavg = function (f) { return en.reduce(function (s, e) { return s + e.w * f(e.id); }, 0); };
+    var f1 = avg(us.map(function (b) { return mmap(b, true); })) - wavg(function (b) { return blind ? adj.apply(null, metaRow(S.meta.maps && S.meta.maps[map], b).slice(0, 2).concat([KM()])) : mmap(b, false); });
     var cs = [];
-    us.forEach(function (a) { them.forEach(function (e) {
-      var v = (S.meta.vs && S.meta.vs[a + "|" + e]) || [0, 0];
-      v = sub(v, g ? g.win : false); cs.push(adj(v[0], v[1], KM()) - 0.5);
-    }); });
+    us.forEach(function (a) {
+      cs.push(wavg(function (e) {
+        var v = (S.meta.vs && S.meta.vs[a + "|" + e]) || [0, 0];
+        v = blind ? v : sub(v, g ? g.win : false); return adj(v[0], v[1], KM()) - 0.5;
+      }));
+    });
     var syn = function (team, won) {
       var s = [];
       for (var i = 0; i < team.length; i++) for (var j = i + 1; j < team.length; j++) { var v = sub(metaSyn(team[i], team[j]), won); s.push(adj(v[0], v[1], KM())); }
       return avg(s);
     };
-    var f3 = syn(us, g ? g.win : false) - syn(them, g ? !g.win : false);
+    var f3 = syn(us, g ? g.win : false) - (blind ? 0.5 : syn(them, g ? !g.win : false));
     var ourEdge = function (pl, b) {
       if (!b) return 0;
       var list = (S.by[pl][b] || []).filter(function (x) { return x !== g; });
@@ -422,11 +428,30 @@
     return { b0: b0, k: k };
   }
   // Fitted once per page load on our past games; also a 5-fold backtest for the "how good is this" line.
-  function winModel() {
-    if (S.win) return S.win;
+  // Likely enemy brawlers for blind picks: how often Diamond+ players pick each brawler on this map
+  // (the mode when the map has few games), minus banned brawlers and our own picks.
+  function likelyEnemies(map, mode, exclude) {
+    var mm = S.meta.maps && S.meta.maps[map], md = S.meta.modes && S.meta.modes[mode];
+    var src = mm && mm.games >= S.cfg.winModel.blindMapGames ? mm : md;
+    if (!src) return [];
+    var out = [], tot = 0;
+    Object.keys(src.b).forEach(function (id) {
+      if (exclude.indexOf(+id) >= 0) return;
+      var n = src.b[id][1]; if (!n) return;
+      out.push({ id: +id, w: n }); tot += n;
+    });
+    out.forEach(function (e) { e.w /= tot; });
+    return out;
+  }
+  function winModel(kind) {
+    kind = kind || "full";
+    S.winM = S.winM || {};
+    if (S.winM[kind]) return S.winM[kind];
     var xs = [], ys = [];
     S.games.forEach(function (g) {
-      xs.push(winScore(winParts(g.map, g.mode, [g.me, g.co, g.rnd].filter(Boolean), g.en, g.me, g.co, g)));
+      var us = [g.me, g.co, g.rnd].filter(Boolean);
+      var them = kind === "blind" ? likelyEnemies(g.map, g.mode, us) : g.en;
+      xs.push(winScore(winParts(g.map, g.mode, us, them, g.me, g.co, g)));
       ys.push(g.win ? 1 : 0);
     });
     var lam = S.cfg.winModel.lambda, n = xs.length, right = 0, base = 0, brier = 0, baseBrier = 0;
@@ -442,12 +467,12 @@
       }
     }
     var full = fitLogistic(xs, ys, lam);
-    S.win = { b0: full.b0, k: full.k, n: n, base: ys.reduce(function (a, b) { return a + b; }, 0) / (n || 1),
+    S.winM[kind] = { b0: full.b0, k: full.k, n: n, base: ys.reduce(function (a, b) { return a + b; }, 0) / (n || 1),
               acc: right / (n || 1), baseAcc: base / (n || 1), brier: brier / (n || 1), baseBrier: baseBrier / (n || 1) };
-    return S.win;
+    return S.winM[kind];
   }
-  function winChance(map, mode, us, them, me, co) {
-    var m = winModel(), parts = winParts(map, mode, us, them, me, co, null), c = S.cfg.winModel.clamp;
+  function winChance(map, mode, us, them, me, co, kind) {
+    var m = winModel(kind), parts = winParts(map, mode, us, them, me, co, null), c = S.cfg.winModel.clamp;
     var clampP = function (p) { return Math.min(c[1], Math.max(c[0], p)); };
     var s = winScore(parts), p = clampP(logit(m.b0, m.k, s));
     // Each part's effect: the chance with that part vs with it set to neutral.
@@ -461,10 +486,13 @@
   function winHtml(d) {
     var us = d.slots.filter(function (s) { return s.us; }), them = d.slots.filter(function (s) { return !s.us; });
     var who = function (pl) { return (us.filter(function (s) { return s.who === pl; })[0] || {}).b || null; };
-    var w = winChance(ui.map, S.mapInfo[ui.map].mode, us.map(function (s) { return s.b; }), them.map(function (s) { return s.b; }), who("me"), who("co"));
+    return winRing(winChance(ui.map, S.mapInfo[ui.map].mode, us.map(function (s) { return s.b; }), them.map(function (s) { return s.b; }), who("me"), who("co"), "full"), false);
+  }
+  function winRing(w, blind) {
     var P = Math.round(w.p * 100), diff = P - Math.round(w.base * 100);
     var col = P >= 55 ? "var(--d-ok)" : P <= 40 ? "var(--d-bad)" : "var(--d-gold)";
-    var lab = { metaMap: "Picks on this map (meta)", counters: "Matchups (meta counters)", synergy: "Team synergy (meta)", ours: "Our record on these picks" };
+    var lab = { metaMap: blind ? "Our picks vs likely picks (meta, map)" : "Picks on this map (meta)", counters: blind ? "Matchups vs likely enemies" : "Matchups (meta counters)",
+                synergy: "Team synergy (meta)", ours: "Our record on these picks" };
     var rows = Object.keys(lab).map(function (k) {
       var e = Math.round(w.effects[k] * 100), wdt = Math.min(50, Math.abs(e) * 2.5);
       return '<div class="dwr"><span>' + lab[k] + '</span><span class="dwb"><i class="' + (e >= 0 ? "up" : "dn") + '" style="width:' + wdt + '%"></i></span><b class="' + (e > 0 ? "ok" : e < 0 ? "bad" : "") + '">' + (e > 0 ? "+" : "") + e + "</b></div>";
@@ -472,7 +500,8 @@
     var m = w.model;
     return '<div class="dwin"><div class="dwin-ring" style="--p:' + P + ";--c:" + col + '"><div><b>' + P + "%</b><small>WIN CHANCE</small></div></div>" +
       '<p class="dwin-vs">' + (diff >= 0 ? "+" : "") + diff + " vs our usual " + Math.round(w.base * 100) + "%</p>" + rows +
-      '<p class="dwin-note">Estimate from the draft only (not skill on the day). Tested on our ' + m.n + " past games: right " + Math.round(m.acc * 100) +
+      '<p class="dwin-note">' + (blind ? "Blind estimate: enemy picks aren't known, so our picks are compared with the brawlers Diamond+ players usually pick here (minus bans). Less accurate than Mythic. " :
+      "Estimate from the draft only (not skill on the day). ") + "Tested on our " + m.n + " past games: right " + Math.round(m.acc * 100) +
       "% of the time vs " + Math.round(m.baseAcc * 100) + "% for always guessing our usual result.</p></div>";
   }
 
@@ -546,10 +575,26 @@
             "<small>" + esc(s.line.replace(nm(s.id) + " · ", "")) + "</small>" + bar(s.score) + "</span></div>";
         }).join("") + "</div>";
     }).join("") + "</div></div>";
-    h += '<div class="dsec"><h4>Best pair</h4>' + pairs.map(function (p, i) {
+    var pairsHtml = '<div class="dsec"><h4>Best pair</h4>' + pairs.map(function (p, i) {
       return '<div class="dpair' + (i === 0 ? " top" : "") + '">' + icon(p.a) + icon(p.b) + "<span><b>" + esc(nm(p.a)) + " + " + esc(nm(p.b)) + dot(p.conf) + "</b><small>" +
         esc(p.line + (p.meta ? " · " + p.meta : "")) + "</small></span>" + bar(p.score) + "</div>";
     }).join("") + "</div>";
+    h += pairsHtml;
+    // Blind win chance: our 3 picks + the game's bans.
+    var qp = ui.qpicks, slot = function (pl) {
+      var id = qp[pl];
+      return '<button class="dqs' + (id ? " f" : "") + '" data-act="qpick" data-v="' + pl + '">' + (id ? icon(id) : '<span class="dqs-plus">+</span>') +
+        "<small>" + esc(playerName(pl)) + "</small><b>" + (id ? esc(nm(id)) : "Tap") + "</b></button>";
+    };
+    h += '<div class="dsec"><h4>Win chance</h4><p class="dhint">Once picks lock in: tap our 3 brawlers' + (ui.quickBans.length ? "" : ", and mark the bans above") + ".</p>" +
+      '<div class="dqs-row">' + ["me", "co", "rnd"].map(slot).join("") + "</div>";
+    if (qp.me && qp.co && qp.rnd) {
+      var us = [qp.me, qp.co, qp.rnd];
+      var them = likelyEnemies(ui.map, ctx.mode, us.concat(ui.quickBans));
+      h += winRing(winChance(ui.map, ctx.mode, us, them, qp.me, qp.co, "blind"), true) +
+        '<button class="dbtn sm" data-act="qclear">Clear picks</button>';
+    }
+    h += "</div>";
     return h + "</div>";
   }
 
@@ -684,10 +729,12 @@
             (metaG(m) ? " · meta " + metaG(m) + " games" : "") + "</small></span></button>";
         }).join("") + "</div></div></div>";
     }
-    // ban sheet (quick bans / mythic bans)
+    // ban sheet (quick bans / mythic bans) or one of our Quick Mode picks
     var ctx = ctxFor(ui.map), taken = ui.mode === "quick" ? ui.quickBans : draftTaken(ui.draft);
-    return '<div class="dsheet"><div class="dsheet-in"><div class="dsheet-hd"><b class="dsheet-t">' + (ui.sheet === "ban-them" ? "Their ban" : ui.sheet === "ban-us" ? "Our ban" : "Banned brawler") +
-      '</b><button class="dx" data-act="close">✕</button></div>' + grid("ban", ctx, taken) + "</div></div>";
+    var qpl = ui.sheet.indexOf("qpick-") === 0 ? ui.sheet.slice(6) : null;
+    var t = qpl ? playerName(qpl) + "'s pick" : ui.sheet === "ban-them" ? "Their ban" : ui.sheet === "ban-us" ? "Our ban" : "Banned brawler";
+    return '<div class="dsheet"><div class="dsheet-in"><div class="dsheet-hd"><b class="dsheet-t">' + esc(t) +
+      '</b><button class="dx" data-act="close">✕</button></div>' + grid(qpl ? "ours" : "ban", ctx, taken, qpl) + "</div></div>";
   }
 
   function render() {
@@ -725,8 +772,10 @@
       case "pickmap": ui.sheet = "map"; render(); break;
       case "close": ui.sheet = null; render(); break;
       case "setmap":
-        ui.map = el.dataset.v; ui.sheet = null; ui.quickBans = []; ui.draft = null; ui.history = []; ui.logId = null; render(); window.scrollTo(0, root.offsetTop - 8); break;
+        ui.map = el.dataset.v; ui.sheet = null; ui.quickBans = []; ui.qpicks = { me: null, co: null, rnd: null }; ui.draft = null; ui.history = []; ui.logId = null; render(); window.scrollTo(0, root.offsetTop - 8); break;
       case "addban": ui.sheet = "ban"; render(); break;
+      case "qpick": ui.sheet = "qpick-" + el.dataset.v; render(); break;
+      case "qclear": ui.qpicks = { me: null, co: null, rnd: null }; render(); break;
       case "unban": ui.quickBans = ui.quickBans.filter(function (x) { return x !== +el.dataset.id; }); render(); break;
       case "untested": ui.untested = el.checked; lsSet(LS_UNTESTED, ui.untested ? "1" : "0"); render(); break;
       case "first": ui.draft = newDraft(el.dataset.v === "1"); ui.history = []; ui.logId = "m" + Date.now(); render(); break;
@@ -738,7 +787,11 @@
       case "lockpick": lockPick(+el.dataset.id); break;
       case "gpick":
         var id = +el.dataset.id;
-        if (ui.sheet === "ban") { ui.quickBans.push(id); ui.sheet = null; render(); }
+        if (ui.sheet === "ban") { if (ui.quickBans.length < 6) ui.quickBans.push(id); ui.sheet = null; render(); }
+        else if (ui.sheet && ui.sheet.indexOf("qpick-") === 0) {
+          var pl = ui.sheet.slice(6); ["me", "co", "rnd"].forEach(function (k) { if (ui.qpicks[k] === id) ui.qpicks[k] = null; });
+          ui.qpicks[pl] = id; ui.sheet = null; render();
+        }
         else if (ui.sheet === "ban-us" || ui.sheet === "ban-them") { var side = ui.sheet === "ban-us" ? "us" : "them"; ui.sheet = null; addBan(side, id); }
         else lockPick(id);
         break;
