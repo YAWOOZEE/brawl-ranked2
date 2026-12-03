@@ -176,3 +176,22 @@
   .dpair .dbar { width: 40px; }
   .dsec { margin-top: 10px; }
 }
+
+/* win chance */
+.dwin { background: radial-gradient(90% 80% at 50% 0%, rgba(90, 108, 255, .25), transparent 70%), var(--d-panel); border: 1px solid var(--d-line); border-radius: 16px; padding: 16px 14px 12px; margin-bottom: 10px; }
+.dwin-ring { --p: 50; --c: var(--d-gold); width: 150px; height: 150px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), rgba(255, 255, 255, .08) 0); box-shadow: 0 0 30px rgba(90, 108, 255, .25); }
+.dwin-ring > div { width: 122px; height: 122px; border-radius: 50%; background: #10132a; display: grid; place-content: center; text-align: center; }
+.dwin-ring b { font: 800 46px/1 "Barlow Condensed", system-ui, sans-serif; color: var(--c); }
+.dwin-ring small { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--d-muted); margin-top: 2px; }
+.dwin-vs { text-align: center; font-weight: 700; margin: 10px 0 12px; color: var(--d-text); }
+.dwr { display: grid; grid-template-columns: 1fr 90px 34px; gap: 8px; align-items: center; font-size: 13px; padding: 4px 0; }
+.dwr span:first-child { color: var(--d-muted); }
+.dwb { position: relative; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .07); }
+.dwb::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: rgba(255, 255, 255, .3); }
+.dwb i { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+.dwb i.up { left: 50%; background: var(--d-ok); }
+.dwb i.dn { right: 50%; background: var(--d-bad); }
+.dwr b { text-align: right; font-variant-numeric: tabular-nums; }
+.dwr b.ok { color: var(--d-ok); } .dwr b.bad { color: var(--d-bad); }
+.dwin-note { font-size: 11.5px; color: var(--d-muted); margin: 10px 0 0; line-height: 1.4; }

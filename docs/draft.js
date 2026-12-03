@@ -311,6 +311,118 @@
     return out.slice(0, n);
   }
 
+  // ---------- win chance ----------
+  // Features of a finished draft, from our side. `g` (a past game) is left out of every count it is
+  // part of, so the backtest never sees its own result.
+  function winParts(map, mode, us, them, me, co, g) {
+    var ctx = { map: map, mode: mode };
+    var sub = function (r, won) { return g && r[1] ? [r[0] - (won ? 1 : 0), r[1] - 1] : r; };
+    var mmap = function (b, ourSide) {
+      var won = g ? (ourSide === g.win) : false;
+      var mm = S.meta.maps && S.meta.maps[map], r = sub(metaRow(mm, b).slice(0, 2), won);
+      if (r[1] >= S.cfg.metaMapMinGames) return adj(r[0], r[1], KM());
+      r = sub(metaRow(S.meta.modes && S.meta.modes[mode], b).slice(0, 2), won);
+      return adj(r[0], r[1], KM());
+    };
+    var avg = function (a) { return a.reduce(function (s, x) { return s + x; }, 0) / (a.length || 1); };
+    var f1 = avg(us.map(function (b) { return mmap(b, true); })) - avg(them.map(function (b) { return mmap(b, false); }));
+    var cs = [];
+    us.forEach(function (a) { them.forEach(function (e) {
+      var v = (S.meta.vs && S.meta.vs[a + "|" + e]) || [0, 0];
+      v = sub(v, g ? g.win : false); cs.push(adj(v[0], v[1], KM()) - 0.5);
+    }); });
+    var syn = function (team, won) {
+      var s = [];
+      for (var i = 0; i < team.length; i++) for (var j = i + 1; j < team.length; j++) { var v = sub(metaSyn(team[i], team[j]), won); s.push(adj(v[0], v[1], KM())); }
+      return avg(s);
+    };
+    var f3 = syn(us, g ? g.win : false) - syn(them, g ? !g.win : false);
+    var ourEdge = function (pl, b) {
+      if (!b) return 0;
+      var list = (S.by[pl][b] || []).filter(function (x) { return x !== g; });
+      var r = rec(list, function (x) { return x.map === map; });
+      if (r[1] < S.cfg.mapMinGames) r = rec(list, function (x) { return x.mode === mode; });
+      return edgeOf(r, K());
+    };
+    var f4 = (ourEdge("me", me) + ourEdge("co", co)) / 2;
+    return { metaMap: f1, counters: avg(cs), synergy: f3, ours: f4 };
+  }
+  function winScore(parts) {
+    var w = S.cfg.winModel.weights, s = 0;
+    Object.keys(w).forEach(function (k) { s += w[k] * (parts[k] || 0); });
+    return s;
+  }
+  function logit(b0, k, s) { return 1 / (1 + Math.exp(-(b0 + k * s))); }
+  function fitLogistic(xs, ys, lam) {
+    var b0 = 0, k = 0;
+    for (var it = 0; it < 50; it++) {
+      var g0 = 0, gk = 0, h00 = 0, h0k = 0, hkk = 0;
+      for (var i = 0; i < xs.length; i++) {
+        var p = logit(b0, k, xs[i]), d = p - ys[i], w = p * (1 - p);
+        g0 += d; gk += d * xs[i]; h00 += w; h0k += w * xs[i]; hkk += w * xs[i] * xs[i];
+      }
+      gk += lam * k; hkk += lam;
+      var det = h00 * hkk - h0k * h0k;
+      if (!det) break;
+      b0 -= (hkk * g0 - h0k * gk) / det; k -= (h00 * gk - h0k * g0) / det;
+    }
+    return { b0: b0, k: k };
+  }
+  // Fitted once per page load on our past games; also a 5-fold backtest for the "how good is this" line.
+  function winModel() {
+    if (S.win) return S.win;
+    var xs = [], ys = [];
+    S.games.forEach(function (g) {
+      xs.push(winScore(winParts(g.map, g.mode, [g.me, g.co, g.rnd].filter(Boolean), g.en, g.me, g.co, g)));
+      ys.push(g.win ? 1 : 0);
+    });
+    var lam = S.cfg.winModel.lambda, n = xs.length, right = 0, base = 0, brier = 0, baseBrier = 0;
+    for (var f = 0; f < 5; f++) {
+      var tx = [], ty = [], wins = 0;
+      for (var i = 0; i < n; i++) if (i % 5 !== f) { tx.push(xs[i]); ty.push(ys[i]); wins += ys[i]; }
+      var m = fitLogistic(tx, ty, lam), rate = wins / (ty.length || 1);
+      for (var j = f; j < n; j += 5) {
+        var p = logit(m.b0, m.k, xs[j]);
+        right += (p >= 0.5) === (ys[j] === 1) ? 1 : 0;
+        base += (rate >= 0.5) === (ys[j] === 1) ? 1 : 0;
+        brier += (p - ys[j]) * (p - ys[j]); baseBrier += (rate - ys[j]) * (rate - ys[j]);
+      }
+    }
+    var full = fitLogistic(xs, ys, lam);
+    S.win = { b0: full.b0, k: full.k, n: n, base: ys.reduce(function (a, b) { return a + b; }, 0) / (n || 1),
+              acc: right / (n || 1), baseAcc: base / (n || 1), brier: brier / (n || 1), baseBrier: baseBrier / (n || 1) };
+    return S.win;
+  }
+  function winChance(map, mode, us, them, me, co) {
+    var m = winModel(), parts = winParts(map, mode, us, them, me, co, null), c = S.cfg.winModel.clamp;
+    var clampP = function (p) { return Math.min(c[1], Math.max(c[0], p)); };
+    var s = winScore(parts), p = clampP(logit(m.b0, m.k, s));
+    // Each part's effect: the chance with that part vs with it set to neutral.
+    var effects = {};
+    Object.keys(S.cfg.winModel.weights).forEach(function (key) {
+      var q = {}; Object.keys(parts).forEach(function (x) { q[x] = parts[x]; }); q[key] = 0;
+      effects[key] = p - clampP(logit(m.b0, m.k, winScore(q)));
+    });
+    return { p: p, base: m.base, effects: effects, model: m };
+  }
+  function winHtml(d) {
+    var us = d.slots.filter(function (s) { return s.us; }), them = d.slots.filter(function (s) { return !s.us; });
+    var who = function (pl) { return (us.filter(function (s) { return s.who === pl; })[0] || {}).b || null; };
+    var w = winChance(ui.map, S.mapInfo[ui.map].mode, us.map(function (s) { return s.b; }), them.map(function (s) { return s.b; }), who("me"), who("co"));
+    var P = Math.round(w.p * 100), diff = P - Math.round(w.base * 100);
+    var col = P >= 55 ? "var(--d-ok)" : P <= 40 ? "var(--d-bad)" : "var(--d-gold)";
+    var lab = { metaMap: "Picks on this map (meta)", counters: "Matchups (meta counters)", synergy: "Team synergy (meta)", ours: "Our record on these picks" };
+    var rows = Object.keys(lab).map(function (k) {
+      var e = Math.round(w.effects[k] * 100), wdt = Math.min(50, Math.abs(e) * 2.5);
+      return '<div class="dwr"><span>' + lab[k] + '</span><span class="dwb"><i class="' + (e >= 0 ? "up" : "dn") + '" style="width:' + wdt + '%"></i></span><b class="' + (e > 0 ? "ok" : e < 0 ? "bad" : "") + '">' + (e > 0 ? "+" : "") + e + "</b></div>";
+    }).join("");
+    var m = w.model;
+    return '<div class="dwin"><div class="dwin-ring" style="--p:' + P + ";--c:" + col + '"><div><b>' + P + "%</b><small>WIN CHANCE</small></div></div>" +
+      '<p class="dwin-vs">' + (diff >= 0 ? "+" : "") + diff + " vs our usual " + Math.round(w.base * 100) + "%</p>" + rows +
+      '<p class="dwin-note">Estimate from the draft only (not skill on the day). Tested on our ' + m.n + " past games: right " + Math.round(m.acc * 100) +
+      "% of the time vs " + Math.round(m.baseAcc * 100) + "% for always guessing our usual result.</p></div>";
+  }
+
   // ---------- tracker (this device) ----------
   function logGet() { try { return JSON.parse(lsGet(LS_LOG) || "[]"); } catch (e) { return []; } }
   function logSave(entry) {
@@ -446,7 +558,7 @@
     var i = curSlot(d);
     if (i < 0) {
       var ts = trackerStats();
-      return h + '<div class="dsec done"><h4>Draft complete</h4><p>Good luck. This draft is saved on this phone; once the game shows up in the Battle Log it counts toward the stat below.</p></div>';
+      return h + '<div class="dsec done"><h4>Draft complete</h4>' + winHtml(d) + '<p>Good luck. This draft is saved on this phone; once the game shows up in the Battle Log it counts toward the stat below.</p></div>';
     }
     var s = d.slots[i];
     if (!s.us) {

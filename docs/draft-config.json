@@ -48,6 +48,9 @@
   "_trackerHelp": "A saved draft matches a battle on the same map that ended within this many minutes after it.",
   "trackerMinutes": 25,
 
+  "_winHelp": "Win chance when the draft is complete. Draft score = weights x (metaMap: our 3 brawlers' meta win rate on this map minus theirs; counters: average meta win rate of our 9 brawler-vs-brawler matchups; synergy: our same-team pairs minus theirs; ours: YAWOOZEE's and cozzlo's own records on their picks here). Turned into a percentage by a logistic curve fitted on our past games each time the page loads (lambda = how much the fit is held back). Shown between clamp[0] and clamp[1].",
+  "winModel": { "weights": { "metaMap": 0.4, "counters": 0.3, "synergy": 0.1, "ours": 0.6 }, "lambda": 0.01, "clamp": [0.1, 0.9] },
+
   "meta": {
     "_help": "Meta collector (scripts/poll.py). Samples battle logs of players from recent lobbies each run. days: rolling window. minTier: lowest average rank tier counted (10 = Diamond I, 13 = Mythic I). pairMinGames: counters/synergy pairs kept in meta.json.",
     "days": 14,
