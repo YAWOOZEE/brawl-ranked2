@@ -1,5 +1,187 @@
 [
  {
+  "battleTime": "20261203T001856.000Z",
+  "event": {
+   "id": 15000005,
+   "mode": "bounty",
+   "modeId": 3,
+   "map": "Shooting Star"
+  },
+  "battle": {
+   "mode": "bounty",
+   "type": "soloRanked",
+   "result": "victory",
+   "duration": 100,
+   "starPlayer": {
+    "tag": "#9899LLV0R",
+    "name": "Soggy Flaps",
+    "brawler": {
+     "id": 16000065,
+     "name": "MANDY",
+     "power": 11,
+     "trophies": 12
+    }
+   },
+   "teams": [
+    [
+     {
+      "tag": "#2QL9URJRV",
+      "name": "cozzlo",
+      "brawler": {
+       "id": 16000043,
+       "name": "EDGAR",
+       "power": 11,
+       "trophies": 12
+      },
+      "bannedBrawler": {
+       "id": 16000003,
+       "name": "BROCK"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 1,
+       "damageDealt": 9000,
+       "healing": 20758,
+       "damageTaken": 28158,
+       "modeStat": {
+        "type": "bountyStars",
+        "value": 0
+       }
+      }
+     },
+     {
+      "tag": "#QUJL8CLUC",
+      "name": "YAWOOZEE",
+      "brawler": {
+       "id": 16000031,
+       "name": "MR. P",
+       "power": 11,
+       "trophies": 12
+      },
+      "bannedBrawler": {
+       "id": 16000080,
+       "name": "DRACO"
+      },
+      "stats": {
+       "kills": 5,
+       "deaths": 1,
+       "damageDealt": 29711,
+       "healing": 10323,
+       "damageTaken": 22000,
+       "modeStat": {
+        "type": "bountyStars",
+        "value": 12
+       }
+      }
+     },
+     {
+      "tag": "#U2C9JCL0",
+      "name": "Electron",
+      "brawler": {
+       "id": 16000001,
+       "name": "COLT",
+       "power": 11,
+       "trophies": 12
+      },
+      "bannedBrawler": {
+       "id": 16000015,
+       "name": "PIPER"
+      },
+      "stats": {
+       "kills": 3,
+       "deaths": 5,
+       "damageDealt": 27808,
+       "healing": 0,
+       "damageTaken": 34420,
+       "modeStat": {
+        "type": "bountyStars",
+        "value": 8
+       }
+      }
+     }
+    ],
+    [
+     {
+      "tag": "#LVPGLRJ0Y",
+      "name": "bot.pp",
+      "brawler": {
+       "id": 16000076,
+       "name": "KIT",
+       "power": 11,
+       "trophies": 12
+      },
+      "bannedBrawler": {
+       "id": 16000022,
+       "name": "TICK"
+      },
+      "stats": {
+       "kills": 2,
+       "deaths": 5,
+       "damageDealt": 13176,
+       "healing": 3660,
+       "damageTaken": 34660,
+       "modeStat": {
+        "type": "bountyStars",
+        "value": 5
+       }
+      }
+     },
+     {
+      "tag": "#90L0ULUYQ",
+      "name": "Ms.pp",
+      "brawler": {
+       "id": 16000005,
+       "name": "SPIKE",
+       "power": 11,
+       "trophies": 12
+      },
+      "bannedBrawler": {
+       "id": 16000011,
+       "name": "MORTIS"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 2,
+       "damageDealt": 35460,
+       "healing": 7100,
+       "damageTaken": 20035,
+       "modeStat": {
+        "type": "bountyStars",
+        "value": 0
+       }
+      }
+     },
+     {
+      "tag": "#9899LLV0R",
+      "name": "Soggy Flaps",
+      "brawler": {
+       "id": 16000065,
+       "name": "MANDY",
+       "power": 11,
+       "trophies": 12
+      },
+      "bannedBrawler": {
+       "id": 16000107,
+       "name": "NORI"
+      },
+      "stats": {
+       "kills": 5,
+       "deaths": 1,
+       "damageDealt": 35942,
+       "healing": 2960,
+       "damageTaken": 11824,
+       "modeStat": {
+        "type": "bountyStars",
+        "value": 14
+       }
+      }
+     }
+    ]
+   ]
+  },
+  "player": "#2QL9URJRV"
+ },
+ {
   "battleTime": "20261203T001600.000Z",
   "event": {
    "id": 15000082,
