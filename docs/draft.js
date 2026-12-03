@@ -76,6 +76,9 @@
     S.games.forEach(function (g) {
       ["me", "co"].forEach(function (pl) { (S.by[pl][g[pl]] = S.by[pl][g[pl]] || []).push(g); });
     });
+    // Card overall (Cards tab mini cards: brawlers with 10+ games), per player.
+    var cb = (stats.cards && stats.cards.brawlers) || {};
+    S.card = { me: cb[me] || {}, co: cb[co] || {} };
     // Each player's average game rating (the baseline their brawler ratings are compared with).
     S.avg = {};
     ["me", "co"].forEach(function (pl) {
@@ -192,6 +195,11 @@
     var rs = mg.map(function (g) { return g[pl + "G"]; }).filter(Boolean), rk = S.cfg.ratingAdjustGames;
     var rating = (sumOf(rs.map(function (x) { return x.ovr; })) + rk * avg) / (rs.length + rk);
     if (W.ourRating) parts.ourRating = { e: (rating - avg) / 100, w: W.ourRating };
+    // Card overall (40-99, all modes) for brawlers with a card; no card counts as neutral.
+    var card = S.card[pl] && S.card[pl][b];
+    if (W.ourCard) parts.ourCard = { e: card && card.ovr ? (card.ovr - S.cfg.cardBaseline) / 100 : 0, w: W.ourCard };
+    if (card && card.ovr >= S.cfg.cardBaseline + 6) why.push("Card " + card.ovr + " OVR");
+    else if (card && card.ovr <= S.cfg.cardBaseline - 6) warn.push("Card " + card.ovr + " OVR");
     if (rs.length >= 3) {
       var ra = sumOf(rs.map(function (x) { return x.ovr; })) / rs.length;
       if (ra >= avg + 5) why.push("Rating " + Math.round(ra) + " in " + MN);
@@ -276,7 +284,7 @@
     }
     if (!ov[1]) warn.unshift("Untested");
     // Most useful chips first: objective, this map/mode, rating, pair, matchups, meta, form.
-    var prio = function (c) { return /^Off-meta/.test(c) ? -1 : /OBJ/.test(c) ? 0 : /^\d+–\d+ (on|in) /.test(c) ? 1 : /^Rating|^New in/.test(c) ? 2 : /^Pair|with random/.test(c) ? 3 : / vs |^Counter/.test(c) ? 4 : /^Meta/.test(c) ? 5 : 6; };
+    var prio = function (c) { return /^Off-meta/.test(c) ? -1 : /OBJ/.test(c) ? 0 : /^Card/.test(c) ? 0.5 : /^\d+–\d+ (on|in) /.test(c) ? 1 : /^Rating|^New in/.test(c) ? 2 : /^Pair|with random/.test(c) ? 3 : / vs |^Counter/.test(c) ? 4 : /^Meta/.test(c) ? 5 : 6; };
     var byPrio = function (a, b) { return prio(a) - prio(b); };
     why.sort(byPrio); warn.sort(byPrio);
     var score = combine(parts);
@@ -284,7 +292,8 @@
     // (games in other modes give partial credit). Then the off-meta penalty.
     var EX = S.cfg.experience, eff = mg.length + EX.otherModeCredit * (allg.length - mg.length), fam = eff / (eff + EX.games);
     score = fam * score + (1 - fam) * EX.unfamiliar;
-    score -= penalty;
+    // Off-meta only matters for brawlers you haven't played much IN THIS MODE; your own games here outweigh it.
+    score -= penalty * (EX.games / (mg.length + EX.games));
     return { id: b, pl: pl, score: score, parts: parts, why: why.slice(0, 4), warn: warn.slice(0, 2),
              conf: confidence(om.n, Math.max(mm.r[1], mo[1])), line: om.r[1] ? nm(b) + " · " + wl(om.r[0], om.r[1]) + " " + om.where
              : ov[1] ? nm(b) + " · new in " + MN + " (" + ov[1] + " games elsewhere)" : nm(b) + " · untested" };
