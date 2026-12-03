@@ -59,8 +59,8 @@
   "_chipHelp": "Why chips show when an edge is at least chipEdge; warnings when at most -chipEdge. hot/cold: recent form win rate.",
   "chips": { "chipEdge": 0.04, "hot": 0.65, "cold": 0.35 },
 
-  "quickTop": 5,
-  "mythicTop": 5,
+  "quickTop": 7,
+  "mythicTop": 7,
 
   "_trackerHelp": "A saved draft matches a battle on the same map that ended within this many minutes after it.",
   "trackerMinutes": 25,
