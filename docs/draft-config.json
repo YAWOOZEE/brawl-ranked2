@@ -1,0 +1,60 @@
+{
+  "_help": "Draft Helper settings. Edit and push: the site and the meta collector both read this file.",
+
+  "draft": {
+    "_help": "Ranked draft rules (Mythic and up). A = the team with first pick. Each team's last pick is its captain (highest Elo). Diamond: same bans, but everyone picks at once (blind).",
+    "pickOrder": ["A", "B", "B", "A", "A", "B"],
+    "bansPerPlayer": 1,
+    "teamSize": 3
+  },
+
+  "_poolHelp": "Each player's choices: brawlers they have played at least minGames times in tracked ranked games. New brawlers join the pool the first time they're played.",
+  "minGames": 1,
+
+  "_adjustHelp": "Adjusted win rate = (wins + k x 0.5) / (games + k). Pulls small samples toward 50%. Ours use adjustGames, meta uses metaAdjustGames (meta samples are bigger).",
+  "adjustGames": 5,
+  "metaAdjustGames": 20,
+
+  "_fallbackHelp": "Map stats need this many games on that exact map, otherwise the mode is used. formGames: recent form is the last N games on that brawler, counted only when it has more than N games.",
+  "mapMinGames": 3,
+  "metaMapMinGames": 30,
+  "metaPairMinGames": 8,
+  "formGames": 10,
+
+  "_weightsHelp": "Pick score = weighted sum of edges (adjusted win rate - 0.5). Parts that can't apply yet (no enemy picks, partner hasn't picked) are dropped and the rest re-weighted. Parts with no data count as 0 (neutral).",
+  "weights": {
+    "quick": { "ourMap": 0.30, "ourOverall": 0.10, "ourForm": 0.05, "metaMap": 0.35, "metaOverall": 0.20 },
+    "mythic": {
+      "ourMap": 0.20, "ourPair": 0.15, "ourMatchups": 0.10, "ourRandomFit": 0.05, "ourOverall": 0.05, "ourForm": 0.05,
+      "metaMap": 0.20, "metaCounters": 0.15, "metaSynergy": 0.05
+    }
+  },
+
+  "_banHelp": "Ban score for an enemy brawler: ours = (0.5 - our adjusted win rate vs it) x how often we face it, times (1 + modeBoost x how much worse it is in this mode). metaThreat = (meta win rate on this map - 0.5) x its pick rate there, plus metaBanRate x its ban rate there. counters = how well it beats our top picks (meta) x its pick rate. Our own top picks for the map are never suggested as bans.",
+  "ban": { "ours": 0.45, "metaThreat": 0.35, "counters": 0.20, "modeBoost": 2, "metaBanRate": 0.05 },
+
+  "_pairHelp": "Best pair score (Quick Mode): our pair record on this map (fallback mode, then overall), meta synergy, and each player's own pick score.",
+  "pairs": { "ourPair": 0.40, "metaSynergy": 0.20, "each": 0.20 },
+
+  "_confidenceHelp": "Dot on each suggestion. high: our games on this map/mode >= high, or >= med with meta games >= metaGames. med: >= med, or meta games >= metaGames. Otherwise low.",
+  "confidence": { "high": 10, "med": 4, "metaGames": 150 },
+
+  "_chipHelp": "Why chips show when an edge is at least chipEdge; warnings when at most -chipEdge. hot/cold: recent form win rate.",
+  "chips": { "chipEdge": 0.04, "hot": 0.65, "cold": 0.35 },
+
+  "quickTop": 3,
+  "mythicTop": 5,
+
+  "_trackerHelp": "A saved draft matches a battle on the same map that ended within this many minutes after it.",
+  "trackerMinutes": 25,
+
+  "meta": {
+    "_help": "Meta collector (scripts/poll.py). Samples battle logs of players from recent lobbies each run. days: rolling window. minTier: lowest average rank tier counted (10 = Diamond I, 13 = Mythic I). pairMinGames: counters/synergy pairs kept in meta.json.",
+    "days": 14,
+    "perRun": 40,
+    "secondsPerRun": 45,
+    "refetchHours": 24,
+    "minTier": 10,
+    "pairMinGames": 3
+  }
+}

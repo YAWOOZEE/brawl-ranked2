@@ -36,6 +36,10 @@ STATE = ROOT / "data" / "poll-state.json"
 STATS = ROOT / "docs" / "stats.json"
 CARDS = ROOT / "cards.json"
 BATTLES = ROOT / "docs" / "battles.json"
+META_DIR = ROOT / "data" / "meta"
+META_STATE = META_DIR / "state.json"
+META_OUT = ROOT / "docs" / "meta.json"
+DRAFT_CONFIG = ROOT / "docs" / "draft-config.json"
 
 API_BASE = os.environ.get("BS_API_BASE", "https://bsproxy.royaleapi.dev/v1").rstrip("/")
 RANKED_TYPE = "soloRanked"
@@ -1385,6 +1389,161 @@ def build_battles(tags, stores, badge_events, records):
 
 # ---------- main ----------
 
+# ---------- meta (Draft Helper) ----------
+# Ranked games from players in our lobbies (and theirs), sampled a few dozen battle logs per
+# run, kept for a rolling window. Aggregated into docs/meta.json: brawler win/pick/ban rates
+# per map and mode, brawler-vs-brawler (counters) and same-team pairs (synergy).
+# Settings live in docs/draft-config.json under "meta". Never fails the run.
+
+META_DEFAULTS = {"days": 14, "perRun": 40, "secondsPerRun": 45, "refetchHours": 24, "minTier": 10, "pairMinGames": 3}
+
+
+def meta_config():
+    m = (read_json(DRAFT_CONFIG, {}) or {}).get("meta") or {}
+    out = dict(META_DEFAULTS)
+    for k, v in m.items():
+        if k in out and isinstance(v, (int, float)):
+            out[k] = v
+    return out
+
+
+def _meta_game(item):
+    """Compact record of one ranked 3v3 game, or None. Team 'a' holds the player whose log it came from."""
+    b = item.get("battle") or {}
+    ev = item.get("event") or {}
+    teams = b.get("teams") or []
+    owner = norm_tag(item.get("player", "")) if item.get("player") else None
+    if b.get("type") != RANKED_TYPE or b.get("result") not in ("victory", "defeat") or len(teams) != 2 \
+            or any(len(t) != 3 for t in teams) or not ev.get("map") or not item.get("battleTime"):
+        return None
+    if owner is None:
+        return None
+    mine = [i for i, t in enumerate(teams) if any(norm_tag(p.get("tag", "")) == owner for p in t)]
+    if not mine:
+        return None
+    a, o = teams[mine[0]], teams[1 - mine[0]]
+    ids = lambda t: [(p.get("brawler") or {}).get("id") for p in t]
+    if None in ids(a) + ids(o):
+        return None
+    tiers = [(p.get("brawler") or {}).get("trophies") for t in teams for p in t]
+    tiers = [x for x in tiers if isinstance(x, int)]
+    tags = sorted(norm_tag(p.get("tag", "")) for t in teams for p in t)
+    return {"k": item["battleTime"] + "|" + ",".join(tags), "t": item["battleTime"],
+            "map": ev.get("map"), "mode": ev.get("mode") or b.get("mode"), "mid": ev.get("modeId"),
+            "a": ids(a), "b": ids(o), "w": 1 if b.get("result") == "victory" else 0,
+            "ban": [(p.get("bannedBrawler") or {}).get("id") for t in teams for p in t if p.get("bannedBrawler")],
+            "tier": round(sum(tiers) / len(tiers), 1) if tiers else None,
+            "p": [norm_tag(p.get("tag", "")) for t in (a, o) for p in t]}
+
+
+def _meta_files():
+    return sorted(META_DIR.glob("games-*.json")) if META_DIR.exists() else []
+
+
+def crawl_meta(key, tags, stores, now):
+    """Fetch a few battle logs of players we've met; store new ranked games. Returns all kept games."""
+    cfg = meta_config()
+    cutoff = now - timedelta(days=cfg["days"])
+    games, keys = [], set()
+    for f in _meta_files():
+        day = f.stem[len("games-"):]
+        if day < cutoff.strftime("%Y%m%d"):
+            f.unlink()
+            continue
+        for g in read_json(f, []):
+            if g["k"] not in keys:
+                keys.add(g["k"]); games.append(g)
+    added = []
+
+    def add(item, owner):
+        g = _meta_game(dict(item, player=owner))
+        if g and g["k"] not in keys and parse_battle_time(g["t"]) >= cutoff:
+            keys.add(g["k"]); games.append(g); added.append(g)
+
+    # Our own games are part of the meta too.
+    for t in tags:
+        for item in stores.get(t, []):
+            add(item, t)
+
+    state = read_json(META_STATE, {}) or {}
+    fetched = {t: v for t, v in (state.get("fetched") or {}).items() if parse_iso(v) >= cutoff}
+    if key and not os.environ.get("BATTLELOG_DIR"):
+        # Candidates: players seen in the last 3 days, most recent first; never-fetched before stale.
+        seen = {}
+        recent = now - timedelta(days=3)
+        for g in games:
+            if parse_battle_time(g["t"]) >= recent:
+                for p in g.get("p") or []:
+                    if p not in tags and g["t"] > seen.get(p, ""):
+                        seen[p] = g["t"]
+        fresh = now - timedelta(hours=cfg["refetchHours"])
+        cands = [p for p in seen if p not in fetched or parse_iso(fetched[p]) < fresh]
+        cands.sort(key=lambda p: seen[p], reverse=True)                  # most recently seen first,
+        cands.sort(key=lambda p: (p in fetched, fetched.get(p, "")))    # never-fetched, then stalest
+        start, n_ok, n_fail = time.time(), 0, 0
+        for p in cands[:int(cfg["perRun"])]:
+            if time.time() - start > cfg["secondsPerRun"]:
+                break
+            try:
+                data = api_get("/players/%s/battlelog" % urllib.parse.quote(p, safe=""), key, attempts=1)
+                for item in data.get("items") or []:
+                    add(item, p)
+                n_ok += 1
+            except FetchError as e:
+                n_fail += 1
+                if "invalidIp" in str(e) or "accessDenied" in str(e):
+                    log("warning", "meta: stopping, key refused: %s" % e)
+                    break
+            fetched[p] = iso(now)
+            time.sleep(0.15)
+        log("notice", "meta: fetched %d logs (%d failed), %d new games, %d kept" % (n_ok, n_fail, len(added), len(games)))
+    if added:
+        by_day = {}
+        for g in added:
+            by_day.setdefault(g["t"][:8], []).append(g)
+        for day, gs in by_day.items():
+            f = META_DIR / ("games-%s.json" % day)
+            old = read_json(f, [])
+            META_DIR.mkdir(parents=True, exist_ok=True)
+            write_if_changed(f, old + gs, compact=True)
+    write_if_changed(META_STATE, {"fetched": dict(sorted(fetched.items()))})
+    return games, len(fetched), bool(added)
+
+
+def build_meta(games, players_fetched, now):
+    cfg = meta_config()
+    games = [g for g in games if g.get("tier") is None or g["tier"] >= cfg["minTier"]]
+    def bump(d, k, w, ban=False):
+        r = d.setdefault(k, [0, 0, 0])
+        if ban:
+            r[2] += 1
+        else:
+            r[0] += w; r[1] += 1
+    maps, modes, allb, vs, syn = {}, {}, {"games": 0, "b": {}}, {}, {}
+    for g in games:
+        m = maps.setdefault(g["map"], {"mode": g["mode"], "modeId": g.get("mid"), "games": 0, "b": {}})
+        md = modes.setdefault(g["mode"], {"games": 0, "b": {}})
+        for d in (m, md, allb):
+            d["games"] += 1
+        for team, win, opp in ((g["a"], g["w"], g["b"]), (g["b"], 1 - g["w"], g["a"])):
+            for x in team:
+                for d in (m, md, allb):
+                    bump(d["b"], str(x), win)
+                for y in opp:
+                    r = vs.setdefault("%s|%s" % (x, y), [0, 0]); r[0] += win; r[1] += 1
+            for i, x in enumerate(team):
+                for y in team[i + 1:]:
+                    lo, hi = sorted((x, y))
+                    r = syn.setdefault("%s|%s" % (lo, hi), [0, 0]); r[0] += win; r[1] += 1
+        for x in set(g.get("ban") or []):
+            for d in (m, md, allb):
+                bump(d["b"], str(x), 0, ban=True)
+    keep = cfg["pairMinGames"]
+    return {"updated": iso(now), "days": cfg["days"], "minTier": cfg["minTier"], "games": len(games),
+            "playersSampled": players_fetched, "all": allb, "modes": modes, "maps": maps,
+            "vs": {k: v for k, v in vs.items() if v[1] >= keep}, "syn": {k: v for k, v in syn.items() if v[1] >= keep}}
+
+
 def player_configs(config):
     """New layout: config["players"] list. Old layout: top-level playerTag + starting totals."""
     if config.get("players"):
@@ -1481,6 +1640,13 @@ def main():
 
     brawler_list = refresh_brawlers(key).get("items", [])
     names, profiles = refresh_names(tags, key)
+    # Meta for the Draft Helper: its own try so a problem here never stops the stats.
+    try:
+        meta_games, n_sampled, meta_new = crawl_meta(key, tags, stores, started)
+        if meta_new or not META_OUT.exists():   # only rewrite when there are new games
+            write_if_changed(META_OUT, build_meta(meta_games, n_sampled, started), compact=True)
+    except Exception as e:  # noqa: BLE001
+        log("warning", "meta: skipped this run: %s: %s" % (type(e).__name__, e))
     players = []
     for pcfg, tag in zip(pcfgs, tags):
         st = state["players"][tag]
@@ -1490,7 +1656,7 @@ def main():
         ps["lastError"] = st.get("lastError")
         ps["possibleGaps"] = len(st.get("gaps", []))
         players.append(ps)
-    stats = {"players": players}
+    stats = {"players": players, "roster": [{"id": b["id"], "name": b["name"]} for b in brawler_list]}
     if len(tags) >= 2:
         stats["duo"] = build_duo(tags[0], tags[1], stores)
     stats["badges"] = build_badges(tags, stores)
