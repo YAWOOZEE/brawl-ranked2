@@ -69,6 +69,14 @@
   "winModel": { "weights": { "metaMap": 0.4, "counters": 0.3, "synergy": 0.1, "ours": 0.6 }, "lambda": 0.01, "clamp": [0.1, 0.9], "blindMapGames": 100 },
   "_blindHelp": "Diamond (blind) win chance: the enemy is replaced by the brawlers Diamond+ players pick on this map (the mode if the map has under blindMapGames meta games), weighted by how often, minus the game's bans and our picks. Fitted separately on our past games the same way.",
 
+  "_tiersHelp": "Meta tab tier lists (meta games only, nothing from ours). Score = 50 + win x (adjusted win rate - 0.5) + pop x log2((picks + bans + 2) / (average brawler's picks + bans + 2)), clipped to popClip, + obj x (objective rating - 69.5). Adjusted win rate on a map is pulled toward the brawler's mode win rate with winGames; the mode win rate is pulled toward 50% with modeGames; the objective toward 69.5 with objGames. cuts: lowest score for each tier (below D is F). fewGames: tiles with fewer games on the map are faded. pairMinGames: matchups and teammates shown in the brawler card need this many games.",
+  "tiers": {
+    "winGames": 20, "modeGames": 40, "objGames": 30,
+    "win": 300, "pop": 8, "popClip": [-2, 2], "obj": 0.5,
+    "cuts": { "S": 77, "A": 58, "B": 45, "C": 34, "D": 22 },
+    "fewGames": 5, "pairMinGames": 8
+  },
+
   "meta": {
     "_help": "Meta collector (scripts/poll.py). Samples battle logs of players from recent lobbies each run. days: rolling window. minTier: lowest average rank tier counted (10 = Diamond I, 13 = Mythic I). pairMinGames: counters/synergy pairs kept in meta.json.",
     "days": 14,

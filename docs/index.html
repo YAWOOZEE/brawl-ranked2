@@ -10,6 +10,7 @@
 <script>
   // Draft Helper files load fresh every time (like stats.json), so an update never mixes old and new.
   (function () { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "draft.css?t=" + Date.now(); document.head.appendChild(l); })();
+  (function () { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "tiers.css?t=" + Date.now(); document.head.appendChild(l); })();
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 <style>
@@ -696,6 +697,7 @@
       <button type="button" role="tab" data-view="cards" aria-selected="false" hidden>Cards</button>
       <button type="button" role="tab" data-view="battles" aria-selected="false" hidden>Battles</button>
       <button type="button" role="tab" data-view="draft" aria-selected="false" hidden>Draft</button>
+      <button type="button" role="tab" data-view="meta" aria-selected="false" hidden>Meta</button>
     </div>
   </header>
 
@@ -943,9 +945,11 @@
   </div>
 
   <div id="view-draft" hidden></div>
+  <div id="view-meta" hidden></div>
 </main>
 <script>
   (function () { var s = document.createElement("script"); s.src = "draft.js?t=" + Date.now(); document.body.appendChild(s); })();
+  (function () { var s = document.createElement("script"); s.src = "tiers.js?t=" + Date.now(); document.body.appendChild(s); })();
 </script>
 
 <script>
@@ -1223,13 +1227,13 @@
   function parseHash() {
     var h = location.hash.slice(1).split("/");
     if (SUBS.player.indexOf(h[0]) >= 0) return { view: "me", sub: h[0] };
-    if (["badges", "records", "cards", "battles", "draft"].indexOf(h[0]) >= 0) return { view: h[0], sub: null };
+    if (["badges", "records", "cards", "battles", "draft", "meta"].indexOf(h[0]) >= 0) return { view: h[0], sub: null };
     var view = ["me", "partner", "duo"].indexOf(h[0]) >= 0 ? h[0] : "me";
     var subs = view === "duo" ? SUBS.duo : SUBS.player;
     return { view: view, sub: subs.indexOf(h[1]) >= 0 ? h[1] : subs[0] };
   }
   function writeHash() {
-    if (["badges", "records", "cards", "battles", "draft"].indexOf(route.view) >= 0) { try { history.replaceState(null, "", "#" + route.view); } catch (e) {} return; }
+    if (["badges", "records", "cards", "battles", "draft", "meta"].indexOf(route.view) >= 0) { try { history.replaceState(null, "", "#" + route.view); } catch (e) {} return; }
     var first = route.view === "duo" ? "pairs" : "brawlers";
     var h = route.view === "me" && route.sub === "brawlers" ? "" : "#" + route.view + (route.sub === first ? "" : "/" + route.sub);
     try { history.replaceState(null, "", h || location.pathname + location.search); } catch (e) {}
@@ -1240,10 +1244,13 @@
     });
   }
   function show() {
-    var duo = route.view === "duo", badges = route.view === "badges", records = route.view === "records", cards = route.view === "cards", battles = route.view === "battles", draft = route.view === "draft";
+    var duo = route.view === "duo", badges = route.view === "badges", records = route.view === "records", cards = route.view === "cards", battles = route.view === "battles", draft = route.view === "draft", metaV = route.view === "meta";
     selectButtons("views", "view", route.view);
-    document.getElementById("view-player").hidden = duo || badges || records || cards || battles || draft;
+    document.getElementById("view-player").hidden = duo || badges || records || cards || battles || draft || metaV;
     document.getElementById("view-draft").hidden = !draft;
+    document.getElementById("view-meta").hidden = !metaV;
+    if (metaV && data && data.roster) { window.__draftStats = data; if (window.MetaTiers) window.MetaTiers.open(data); }
+    else if (window.MetaTiers) window.MetaTiers.close();
     if (draft && data && data.duo) { window.__draftStats = data; if (window.DraftHelper) window.DraftHelper.open(data); }
     document.getElementById("view-cards").hidden = !cards;
     document.getElementById("view-battles").hidden = !battles;
@@ -1253,7 +1260,7 @@
     document.getElementById("view-records").hidden = !records;
     if (!badges && renderBadges.close) renderBadges.close();
     if (!records && renderRecords.close) renderRecords.close();
-    if (badges || records || cards || battles || draft) return;
+    if (badges || records || cards || battles || draft || metaV) return;
     var subs = duo ? SUBS.duo : SUBS.player;
     selectButtons(duo ? "duotabs" : "subtabs", "tab", route.sub);
     subs.forEach(function (t) { document.getElementById("tab-" + t).hidden = t !== route.sub; });
@@ -1261,9 +1268,9 @@
   }
   document.querySelectorAll("#views button").forEach(function (b) {
     b.addEventListener("click", function () {
-      var v = b.dataset.view, kind = function (x) { return x === "duo" || x === "badges" || x === "records" || x === "cards" || x === "battles" || x === "draft" ? x : "player"; };
+      var v = b.dataset.view, kind = function (x) { return x === "duo" || x === "badges" || x === "records" || x === "cards" || x === "battles" || x === "draft" || x === "meta" ? x : "player"; };
       var keepSub = kind(v) === kind(route.view) && route.sub;
-      route = { view: v, sub: v === "badges" || v === "records" || v === "cards" || v === "battles" || v === "draft" ? null : keepSub ? route.sub : (v === "duo" ? "pairs" : "brawlers") };
+      route = { view: v, sub: v === "badges" || v === "records" || v === "cards" || v === "battles" || v === "draft" || v === "meta" ? null : keepSub ? route.sub : (v === "duo" ? "pairs" : "brawlers") };
       show(); writeHash();
     });
   });
@@ -2274,10 +2281,11 @@
       btns[5].hidden = !data.cards;
       btns[6].hidden = !data.battleLog;
       btns[7].hidden = !(data.duo && data.battleLog && data.roster);
+      btns[8].hidden = !data.roster;
       if ((route.view === "partner" && !data.players[1]) || (route.view === "duo" && !data.duo) ||
           (route.view === "badges" && !data.badges) || (route.view === "records" && !data.records) ||
           (route.view === "cards" && !data.cards) || (route.view === "battles" && !data.battleLog) ||
-          (route.view === "draft" && !(data.duo && data.battleLog && data.roster))) route = { view: "me", sub: "brawlers" };
+          (route.view === "draft" && !(data.duo && data.battleLog && data.roster)) || (route.view === "meta" && !data.roster)) route = { view: "me", sub: "brawlers" };
       if (data.duo) renderDuo(data.duo, data.players);
       if (data.badges) renderBadges(data.badges, data.players);
       if (data.records) renderRecords(data.records, data.players);
