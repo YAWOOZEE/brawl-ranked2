@@ -33,7 +33,7 @@
 
   "_objectiveHelp": "Objective part: the brawler's objective rating (40-99) in this mode. Meta: every player-game in the meta, rated by percentile within the mode (safe damage/min in Heist, zone time/min in Hot Zone, gems or stars held, goals/min, net kills/min in Knockout). Ours: our OBJ ratings on it in this mode. Blended metaShare : rest, each pulled toward 69.5 (average) with adjust games. weights: how much the objective counts in each mode.",
   "objective": {
-    "weights": { "heist": 0.30, "hotZone": 0.25, "gemGrab": 0.20, "brawlBall": 0.15, "bounty": 0.15, "knockout": 0.10, "other": 0.10 },
+    "weights": { "heist": 0.30, "hotZone": 0.20, "gemGrab": 0.05, "brawlBall": 0.10, "bounty": 0.10, "knockout": 0.10, "other": 0.10 },
     "metaShare": 0.7, "metaAdjustGames": 30, "adjustGames": 5, "chipGames": 15
   },
 
