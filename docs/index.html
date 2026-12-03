@@ -111,6 +111,7 @@
   .empty { padding: 16px 10px; color: var(--muted); font-size: 13px; text-align: left; }
   .mode { display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; }
   .mode img { width: 20px; height: 20px; object-fit: contain; flex: none; }
+  .mode.first { justify-content: flex-start; vertical-align: middle; }
   tr.expandable { cursor: pointer; }
   tr.expandable:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .chev { display: inline-block; width: 12px; color: var(--muted); font-size: 11px; transition: transform .15s; }
@@ -134,6 +135,8 @@
     .wrap > table > thead > tr > th:first-child,
     .wrap > table > tbody > tr > td:first-child { box-shadow: 1px 0 0 var(--line); }
     .wrap > table > tbody > tr.detail > td:first-child { box-shadow: none; }
+    /* Modes table: drop the map count so the win % fits without scrolling */
+    #t-modes > thead > tr > th:nth-child(2), #t-modes > tbody > tr:not(.detail) > td:nth-child(2) { display: none; }
   }
   /* ---------- Badges ---------- */
   .bg-hero {
@@ -770,6 +773,21 @@
 
   <section id="tab-maps" role="tabpanel" hidden>
   <div class="wrap">
+    <table id="t-modes">
+      <thead>
+        <tr>
+          <th data-k="name">Mode</th>
+          <th data-k="mapCount">Maps</th>
+          <th data-k="games">Games</th>
+          <th data-k="wins">W</th>
+          <th data-k="losses">L</th>
+          <th data-k="pct">Win %</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="wrap" style="margin-top:14px">
     <table id="t-maps">
       <thead>
         <tr>
@@ -1110,29 +1128,59 @@
     return r.modeId === null || r.modeId === undefined ? ""
       : '<img src="https://cdn.brawlify.com/game-modes/regular/' + (48000000 + r.modeId) + '.png" alt="" loading="lazy" onerror="this.remove()">';
   }
+  function brawlerSub(list) {
+    sortRows(list, subSort.k, subSort.dir);
+    return '<table class="sub"><thead><tr>' + SUB_COLS.map(function (c) {
+        var s = c[0] === subSort.k ? ' aria-sort="' + (subSort.dir < 0 ? "descending" : "ascending") + '"' : "";
+        return '<th data-sk="' + c[0] + '"' + s + ">" + c[1] + "</th>";
+      }).join("") + "</tr></thead><tbody>" +
+      list.map(function (b) {
+        return '<tr class="' + (b.games <= FEW ? "few" : "") + '">' + brawlerCell(b) + gamesCell(b) +
+          "<td>" + b.wins + "</td><td>" + b.losses + "</td>" + pctCell(b) + "</tr>";
+      }).join("") + "</tbody></table>";
+  }
+  function subClick(e) {
+    if (!e.target.closest("tr.detail")) return false;  // a main row: let it toggle
+    var th = e.target.closest("th[data-sk]");
+    if (th) { subSort = nextSort(subSort, th.dataset.sk); modes.render(); maps.render(); }
+    return true;  // clicks inside an open panel never collapse it
+  }
+  // Modes: the map rows added up per mode; each expands into my brawlers in that mode.
+  var modes = new Table("t-modes", function (r) {
+    return '<td><span class="chev" aria-hidden="true">▸</span> <span class="mode first">' + modeIcon(r) + "<span>" + esc(r.display) + "</span></span></td>" +
+      "<td>" + r.mapCount + "</td>" + gamesCell(r) + "<td>" + r.wins + "</td><td>" + r.losses + "</td>" + pctCell(r);
+  }, {
+    keyOf: function (r) { return r.mode; },
+    detailHtml: function (r) { return brawlerSub(r.brawlers); },
+    onDetailClick: subClick
+  });
+  function modeRows(mapRows) {
+    var by = {};
+    mapRows.forEach(function (m) {
+      var r = by[m.mode] || (by[m.mode] = { mode: m.mode, modeId: m.modeId, display: m.modeDisplay, name: m.modeDisplay,
+                                             mapCount: 0, wins: 0, losses: 0, draws: 0, games: 0, _br: {} });
+      if (r.modeId == null) r.modeId = m.modeId;
+      r.mapCount++; r.wins += m.wins; r.losses += m.losses; r.draws += m.draws || 0; r.games += m.games;
+      m.brawlers.forEach(function (b) {
+        var k = b.id || b.name, x = r._br[k] || (r._br[k] = { id: b.id, name: b.name, display: b.display, wins: 0, losses: 0, draws: 0, games: 0 });
+        x.wins += b.wins; x.losses += b.losses; x.draws += b.draws || 0; x.games += b.games;
+      });
+    });
+    return Object.keys(by).map(function (k) {
+      var r = by[k];
+      r.brawlers = Object.keys(r._br).map(function (b) { return r._br[b]; });
+      delete r._br;
+      return r;
+    });
+  }
   var maps = new Table("t-maps", function (r) {
     return '<td><span class="chev" aria-hidden="true">▸</span> ' + esc(r.display) + "</td>" +
       '<td title="' + esc(r.modeDisplay) + '"><span class="mode">' + modeIcon(r) + '<span class="lg">' + esc(r.modeDisplay) + "</span></span></td>" +
       gamesCell(r) + "<td>" + r.wins + "</td><td>" + r.losses + "</td>" + pctCell(r);
   }, {
     keyOf: function (r) { return String(r.id || r.map + "|" + r.mode); },
-    detailHtml: function (r) {
-      sortRows(r.brawlers, subSort.k, subSort.dir);
-      return '<table class="sub"><thead><tr>' + SUB_COLS.map(function (c) {
-          var s = c[0] === subSort.k ? ' aria-sort="' + (subSort.dir < 0 ? "descending" : "ascending") + '"' : "";
-          return '<th data-sk="' + c[0] + '"' + s + ">" + c[1] + "</th>";
-        }).join("") + "</tr></thead><tbody>" +
-        r.brawlers.map(function (b) {
-          return '<tr class="' + (b.games <= FEW ? "few" : "") + '">' + brawlerCell(b) + gamesCell(b) +
-            "<td>" + b.wins + "</td><td>" + b.losses + "</td>" + pctCell(b) + "</tr>";
-        }).join("") + "</tbody></table>";
-    },
-    onDetailClick: function (e) {
-      if (!e.target.closest("tr.detail")) return false;  // a map row: let it toggle
-      var th = e.target.closest("th[data-sk]");
-      if (th) { subSort = nextSort(subSort, th.dataset.sk); maps.render(); }
-      return true;  // clicks inside an open panel never collapse it
-    }
+    detailHtml: function (r) { return brawlerSub(r.brawlers); },
+    onDetailClick: subClick
   });
 
   // Duo tables.
@@ -1610,8 +1658,7 @@
     function plaque(rec, i) {
       var r = rd[rec.id], locked = !r;
       var top = r ? r.top : [];
-      return '<div class="plq' + (locked ? " locked" : "") + (r && r.new ? " has-new" : "") + '" style="--i:' + i + '">' +
-        (r && r.new ? '<span class="newtag" title="Broken in the last 7 days">NEW</span>' : "") +
+      return '<div class="plq' + (locked ? " locked" : "") + '" style="--i:' + i + '">' +
         "<h3>" + esc(rec.title) + '</h3><p class="rule">' + esc(locked ? "Locked: no data yet" : rec.rule) + "</p>" +
         [0, 1, 2].map(function (k) { return locked ? '<div class="plate p' + (k + 1) + ' blank">' + (k ? "" : "Locked: no data yet") + "</div>" : plate(rec, top[k], k); }).join("") +
         "</div>";
@@ -1625,7 +1672,7 @@
     document.getElementById("foot-records").textContent =
       "Records use every tracked ranked game, old and new. Single-game records: " + (duo ? names[players[0].player] + " and " + names[players[1].player] +
       " in all their ranked games, plus our random third in duo games. Team records: duo games, each counted once. " : "all ranked games. ") +
-      "Streak, career and brawler records are ours only. Ties go to whoever set it first. K/D counts 0 deaths as 1. NEW: #1 changed in the last 7 days.";
+      "Streak, career and brawler records are ours only. Ties go to whoever set it first. K/D counts 0 deaths as 1.";
 
     var byId = {};
     RECORDS.forEach(function (r) { byId[r.id] = r; });
@@ -2275,7 +2322,7 @@
 
       var mp = s.maps || [];
       var pFoot = ["Win % on each map from tracked games only (" + (s.trackedGames || 0) + " games)." +
-                   " Tap a map to see the brawlers played on it."];
+                   " Tap a mode or map to see the brawlers played on it. Modes add up the maps below."];
       if (mp.some(function (r) { return r.draws; })) pFoot.push("Draws count as games but not toward win %.");
       pFoot.push("Faded: " + FEW + " or fewer games.");
       if (s.mapsSkipped) pFoot.push(s.mapsSkipped + " game" + (s.mapsSkipped > 1 ? "s" : "") + " had no map name and " + (s.mapsSkipped > 1 ? "are" : "is") + " not shown here.");
@@ -2287,6 +2334,8 @@
         return r;
       });
       maps.render();
+      modes.rows = modeRows(maps.rows);
+      modes.render();
   }
 })();
 </script>
