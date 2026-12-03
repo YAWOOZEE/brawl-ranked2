@@ -61,9 +61,17 @@
   function list(key) {
     if (M.lists[key]) return M.lists[key];
     var kind = key.split(":")[0], name = key.slice(kind.length + 1), meta = M.meta;
-    var d = kind === "map" ? meta.maps[name] : meta.modes[name];
-    if (!d) return null;
-    var mode = kind === "map" ? d.mode : name, md = meta.modes[mode] || { b: {} }, ob = (meta.obj && meta.obj[mode] && meta.obj[mode].b) || {};
+    var all = kind === "all";
+    var d = all ? meta.all : kind === "map" ? meta.maps[name] : meta.modes[name];
+    if (!d || !d.b) return null;
+    // Overall: no single mode, so the win rate is pulled toward 50% and the objective is the brawler's
+    // rating across every mode (each rating is already a percentile within its own mode).
+    var mode = all ? null : kind === "map" ? d.mode : name, md = all ? d : meta.modes[mode] || { b: {} }, ob = {};
+    if (all) Object.keys(meta.obj || {}).forEach(function (m) {
+      var b = meta.obj[m].b || {};
+      Object.keys(b).forEach(function (i) { var o = ob[i] = ob[i] || [0, 0]; o[0] += b[i][0]; o[1] += b[i][1]; });
+    });
+    else ob = (meta.obj && meta.obj[mode] && meta.obj[mode].b) || {};
     var G = d.games || 0, tot = 0;
     M.ids.forEach(function (i) { var r = d.b[i]; if (r) tot += r[1] + r[2]; });
     var avg = tot / M.ids.length;
@@ -83,7 +91,7 @@
     });
     rows.sort(function (a, b) { return b.score - a.score; });
     rows.forEach(function (r, k) { r.rank = k + 1; });
-    var L = { key: key, kind: kind, name: name, mode: mode, modeId: kind === "map" ? d.modeId : M.modeIds[name], games: G, rows: rows, by: {} };
+    var L = { key: key, kind: kind, name: name, mode: mode, modeId: all ? null : kind === "map" ? d.modeId : M.modeIds[name], games: G, rows: rows, by: {} };
     rows.forEach(function (r) { L.by[r.id] = r; });
     M.lists[key] = L;
     return L;
@@ -124,6 +132,7 @@
     var h = head(meta.games.toLocaleString() + " Diamond+ ranked games · last " + meta.days + " days");
     h += '<input class="dsearch tsearch" type="search" placeholder="Search maps" data-act="msearch" autocomplete="off" value="' + esc(ui.q) + '">';
     if (!modes.length) return h + '<div class="dh-empty">No meta games collected yet.</div>';
+    if (meta.all && meta.all.games) h += '<section class="tmode"><h4><span class="tmh tall">★</span>Overall</h4>' + tile("all:", "All ranked maps", meta.all.games, true) + "</section>";
     modes.forEach(function (mode) {
       var maps = byMode[mode].sort();
       h += '<section class="tmode"><h4>' + modeIcon(M.modeIds[mode], "tmh") + esc(modeName(mode)) + "</h4>";
@@ -143,9 +152,9 @@
   }
 
   function tierView(L) {
-    var sub = (L.kind === "map" ? modeName(L.mode) + " · " : "All maps · ") + L.games + " games";
+    var sub = (L.kind === "map" ? modeName(L.mode) + " · " : L.kind === "all" ? "Every mode · " : "All maps · ") + L.games + " games";
     var h = '<div class="dh-top"><button class="tback" data-act="back">‹ Maps</button><div class="tttl">' + modeIcon(L.modeId) +
-      "<span><b>" + esc(L.kind === "map" ? L.name : modeName(L.name)) + "</b><small>" + esc(sub) + "</small></span></div></div>";
+      "<span><b>" + esc(listName(L)) + "</b><small>" + esc(sub) + "</small></span></div></div>";
     h += '<div class="tcuts">' + TIERS.map(function (t, k) {
       return '<span class="tcut t-' + t + '"><b>' + t + "</b>" + (k < 5 ? "≥ " + CFG.cuts[t] : "< " + CFG.cuts.D) + "</span>";
     }).join("") + "</div>";
@@ -159,8 +168,8 @@
         }).join("") : '<span class="tnone">None</span>') + "</div></div>";
     });
     h += "</div>";
-    h += '<p class="tfoot"><b>How the grade works.</b> Score = 50 + win (win rate ' + (L.kind === "map" ? "on this map, pulled toward the brawler's mode win rate when it has few games here" : "in this mode, pulled toward 50% when games are few") +
-      ") + popularity (how often Diamond+ players pick or ban it here vs the average brawler) + objective (" + esc(OBJ_STAT[L.mode] || "objective rating") + ", as a 40–99 rating). " +
+    h += '<p class="tfoot"><b>How the grade works.</b> Score = 50 + win (win rate ' + (L.kind === "map" ? "on this map, pulled toward the brawler's mode win rate when it has few games here" : L.kind === "all" ? "across every ranked map, pulled toward 50% when games are few" : "in this mode, pulled toward 50% when games are few") +
+      ") + popularity (how often Diamond+ players pick or ban it here vs the average brawler) + objective (" + (L.kind === "all" ? "its objective rating averaged over every mode" : esc(OBJ_STAT[L.mode] || "objective rating")) + ", as a 40–99 rating). " +
       "Each tile shows its raw win rate here; faded tiles have under " + CFG.fewGames + " games here, so they lean on the mode and top out at A. Tap or hover a brawler for its stats.</p>";
     return h;
   }
@@ -173,14 +182,14 @@
       return arr.length ? arr.map(function (p) { return '<span class="tpp">' + icon(p.id, "tpi", true) + esc(nm(p.id)) + " <small>" + pct(p.w / p.g) + " · " + p.g + "</small></span>"; }).join("") : '<span class="tnone">Not enough games</span>';
     }
     var h = '<div class="tch">' + icon(r.id, "tci", true) + "<span><b>" + esc(nm(r.id)) + "</b><small>#" + r.rank + " of " + L.rows.length + " · " +
-      esc(L.kind === "map" ? L.name : "All " + modeName(L.name) + " maps") + '</small></span><span class="tgrade t-' + r.tier + '"><b>' + r.tier + "</b>" + Math.round(r.score) + "</span>" +
+      esc(listName(L)) + '</small></span><span class="tgrade t-' + r.tier + '"><b>' + r.tier + "</b>" + Math.round(r.score) + "</span>" +
       '<button class="tx" data-act="close" aria-label="Close">✕</button></div>';
     h += '<div class="tstats">' +
       (L.kind === "map" ? stat("Win rate here", winHere) : "") +
-      stat("Win rate in " + modeName(L.mode), modeWin) +
+      stat(L.kind === "all" ? "Win rate" : "Win rate in " + modeName(L.mode), modeWin) +
       stat("Pick rate", L.games ? pct(r.g / L.games, 1) + " <small>" + r.g + " games</small>" : "–") +
       stat("Ban rate", L.games ? pct(r.bans / L.games, 1) + " <small>" + r.bans + " bans</small>" : "–") +
-      stat("Objective", Math.round(r.obj) + " <small>" + (r.objN ? r.objN + " games" : "no games") + "</small>") +
+      stat(L.kind === "all" ? "Objective (all modes)" : "Objective", Math.round(r.obj) + " <small>" + (r.objN ? r.objN + " games" : "no games") + "</small>") +
       stat("Adjusted win", pct(r.wr, 1)) + "</div>";
     h += '<div class="tparts"><span>Score ' + Math.round(r.score) + " = 50</span>" +
       part("win", r.parts.win) + part("popularity", r.parts.pop) + part("objective", r.parts.obj) + "</div>";
@@ -190,6 +199,7 @@
     h += '<div class="tpl"><h5>Best with <small>all modes</small></h5>' + plist(syn.slice(0, 3)) + "</div>";
     return h;
   }
+  function listName(L) { return L.kind === "map" ? L.name : L.kind === "all" ? "All ranked maps" : "All " + modeName(L.name) + " maps"; }
   function stat(l, v) { return "<div><small>" + esc(l) + "</small><b>" + v + "</b></div>"; }
   function part(l, v) { return '<span class="' + (v >= 0.05 ? "up" : v <= -0.05 ? "dn" : "") + '">' + sgn(v) + " " + l + "</span>"; }
 

@@ -10,6 +10,8 @@
 .tmode h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font: 800 16px/1 "Barlow Condensed", system-ui, sans-serif;
   letter-spacing: .12em; text-transform: uppercase; color: var(--d-muted); }
 .tmh { width: 24px; height: 24px; object-fit: contain; }
+.tall { display: inline-grid; place-items: center; border-radius: 7px; font-size: 15px; color: #fff; letter-spacing: 0;
+  background: linear-gradient(135deg, var(--d-us), #7a5cff 55%, var(--d-them)); }
 .tmap { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; padding: 8px 12px; min-height: 54px; margin-bottom: 6px;
   background: linear-gradient(180deg, var(--d-panel2), var(--d-panel)); border: 1px solid var(--d-line); border-radius: 13px; }
 .tmap[hidden] { display: none; }
