@@ -63,7 +63,8 @@
       var o = { t: Date.parse(g.time), map: g.map, mode: g.mode, win: g.result === "victory", me: null, co: null, rnd: null, en: [] };
       g.ours.forEach(function (p) {
         S.names[p.brawler.id] = S.names[p.brawler.id] || p.brawler.name;
-        if (p.tag === me) o.me = p.brawler.id; else if (p.tag === co) o.co = p.brawler.id; else o.rnd = p.brawler.id;
+        var gr = p.grade ? { ovr: p.grade.ovr, obj: p.grade.ratings && p.grade.ratings.obj ? p.grade.ratings.obj.rating : null } : null;
+        if (p.tag === me) { o.me = p.brawler.id; o.meG = gr; } else if (p.tag === co) { o.co = p.brawler.id; o.coG = gr; } else o.rnd = p.brawler.id;
       });
       g.enemies.forEach(function (p) { S.names[p.brawler.id] = S.names[p.brawler.id] || p.brawler.name; o.en.push(p.brawler.id); });
       if (!o.me || !o.co) return;
@@ -74,6 +75,12 @@
     S.games.sort(function (a, b) { return a.t - b.t; });
     S.games.forEach(function (g) {
       ["me", "co"].forEach(function (pl) { (S.by[pl][g[pl]] = S.by[pl][g[pl]] || []).push(g); });
+    });
+    // Each player's average game rating (the baseline their brawler ratings are compared with).
+    S.avg = {};
+    ["me", "co"].forEach(function (pl) {
+      var r = S.games.map(function (g) { return g[pl + "G"]; }).filter(Boolean);
+      S.avg[pl] = r.length ? r.reduce(function (a, x) { return a + x.ovr; }, 0) / r.length : 69.5;
     });
     Object.keys(S.meta.maps || {}).forEach(function (m) {
       if (!S.mapInfo[m]) S.mapInfo[m] = { mode: S.meta.maps[m].mode, modeId: S.meta.maps[m].modeId };
@@ -172,13 +179,45 @@
   function scorePick(pl, b, ctx, kind) {
     var W = S.cfg.weights[kind], chip = S.cfg.chips, parts = {}, why = [], warn = [];
     var CE = chip.chipEdge;
-    var om = ourMap(pl, b, ctx), ov = rec(S.by[pl][b] || []), of = ourForm(pl, b);
-    var mm = metaMap(b, ctx), mo = metaRow(S.meta.all, b);
+    // Mode first: everything here is about THIS map/mode. Nothing carries over from other modes
+    // except a little experience credit (see the experience factor at the end).
+    var allg = S.by[pl][b] || [], mg = allg.filter(function (g) { return g.mode === ctx.mode; });
+    var om = ourMap(pl, b, ctx), ov = rec(allg), of = ourForm(pl, b);
+    var mm = metaMap(b, ctx), MN = modeName(ctx.mode), OC = S.cfg.objective, avg = S.avg[pl];
+    var sumOf = function (a) { return a.reduce(function (s, x) { return s + x; }, 0); };
     if (W.ourMap) parts.ourMap = { e: edgeOf(om.r, K()), w: W.ourMap };
-    if (W.ourOverall) parts.ourOverall = { e: edgeOf(ov, K()), w: W.ourOverall };
     if (W.ourForm) parts.ourForm = { e: of ? edgeOf(of, K()) : 0, w: W.ourForm };
     if (W.metaMap) parts.metaMap = { e: edgeOf(mm.r, KM()), w: W.metaMap };
-    if (W.metaOverall) parts.metaOverall = { e: edgeOf(mo, KM()), w: W.metaOverall };
+    // Our game rating (40-99) on this brawler in this mode, vs our own average.
+    var rs = mg.map(function (g) { return g[pl + "G"]; }).filter(Boolean), rk = S.cfg.ratingAdjustGames;
+    var rating = (sumOf(rs.map(function (x) { return x.ovr; })) + rk * avg) / (rs.length + rk);
+    if (W.ourRating) parts.ourRating = { e: (rating - avg) / 100, w: W.ourRating };
+    if (rs.length >= 3) {
+      var ra = sumOf(rs.map(function (x) { return x.ovr; })) / rs.length;
+      if (ra >= avg + 5) why.push("Rating " + Math.round(ra) + " in " + MN);
+      else if (ra <= avg - 7) warn.push("Rating " + Math.round(ra) + " in " + MN);
+    }
+    // Objective: the brawler's objective rating in this mode across the meta, blended with ours.
+    var mo = (S.meta.obj && S.meta.obj[ctx.mode] && S.meta.obj[ctx.mode].b[b]) || [0, 0];
+    var metaObj = (mo[0] + OC.metaAdjustGames * 69.5) / (mo[1] + OC.metaAdjustGames);
+    var ob = rs.map(function (x) { return x.obj; }).filter(function (x) { return x != null; });
+    var ourObj = (sumOf(ob) + OC.adjustGames * 69.5) / (ob.length + OC.adjustGames);
+    var objR = OC.metaShare * metaObj + (1 - OC.metaShare) * ourObj, ow = OC.weights[ctx.mode] != null ? OC.weights[ctx.mode] : OC.weights.other;
+    if (ow) parts.objective = { e: (objR - 69.5) / 100, w: ow };
+    if (mo[1] >= OC.chipGames) {
+      var mavg = mo[0] / mo[1];
+      if (mavg >= 75) why.push("OBJ " + Math.round(mavg) + " in " + MN + " (meta)");
+      else if (mavg <= 60) warn.push("Low OBJ in " + MN + " (" + Math.round(mavg) + ")");
+    }
+    if (ob.length >= 3 && sumOf(ob) / ob.length >= 80) why.push("Your OBJ " + Math.round(sumOf(ob) / ob.length) + " in " + MN);
+    // Off-meta: Diamond+ players rarely pick it in this mode.
+    var OM = S.cfg.offMeta, md = S.meta.modes && S.meta.modes[ctx.mode], penalty = 0;
+    if (md && md.games >= OM.minModeGames) {
+      var share = metaRow(md, b)[1] / (md.games * 6);
+      if (share < OM.rare) { penalty = OM.rarePenalty; warn.unshift("Off-meta in " + MN + " (" + (share * 100).toFixed(1) + "% of picks)"); }
+      else if (share < OM.low) penalty = OM.lowPenalty;
+    }
+    if (!mg.length && allg.length) warn.push("New in " + MN);
     // chips: our record, form, meta
     if (om.r[1]) (parts.ourMap.e <= -CE ? warn : why).push(wl(om.r[0], om.r[1]) + " " + om.where);
     if (of) {
@@ -236,14 +275,19 @@
       }
     }
     if (!ov[1]) warn.unshift("Untested");
-    // Most useful chips first: this map/mode, pair, matchups, meta, form.
-    var prio = function (c) { return / (on|in) /.test(c) && !/^Meta/.test(c) ? 0 : /^Pair|with random/.test(c) ? 1 : / vs |^Counter/.test(c) ? 2 : /^Meta/.test(c) ? 3 : 4; };
+    // Most useful chips first: objective, this map/mode, rating, pair, matchups, meta, form.
+    var prio = function (c) { return /^Off-meta/.test(c) ? -1 : /OBJ/.test(c) ? 0 : /^\d+–\d+ (on|in) /.test(c) ? 1 : /^Rating|^New in/.test(c) ? 2 : /^Pair|with random/.test(c) ? 3 : / vs |^Counter/.test(c) ? 4 : /^Meta/.test(c) ? 5 : 6; };
     var byPrio = function (a, b) { return prio(a) - prio(b); };
     why.sort(byPrio); warn.sort(byPrio);
     var score = combine(parts);
+    // Experience: a good score only counts fully with games behind it in this mode
+    // (games in other modes give partial credit). Then the off-meta penalty.
+    var EX = S.cfg.experience, eff = mg.length + EX.otherModeCredit * (allg.length - mg.length), fam = eff / (eff + EX.games);
+    score = fam * score + (1 - fam) * EX.unfamiliar;
+    score -= penalty;
     return { id: b, pl: pl, score: score, parts: parts, why: why.slice(0, 4), warn: warn.slice(0, 2),
-             conf: confidence(om.n, mm.r[1]), line: om.r[1] ? nm(b) + " · " + wl(om.r[0], om.r[1]) + " " + om.where
-             : ov[1] ? nm(b) + " · " + wl(ov[0], ov[1]) + " overall" : nm(b) + " · untested" };
+             conf: confidence(om.n, Math.max(mm.r[1], mo[1])), line: om.r[1] ? nm(b) + " · " + wl(om.r[0], om.r[1]) + " " + om.where
+             : ov[1] ? nm(b) + " · new in " + MN + " (" + ov[1] + " games elsewhere)" : nm(b) + " · untested" };
   }
   function topPicks(pl, ctx, kind, taken, n) {
     var cand = pool(pl);

@@ -15,6 +15,7 @@ Env vars:
   BATTLELOG_DIR   local testing: read battlelog-<TAG>.json files from this folder instead of
                   the API (a missing file behaves like a failed fetch for that player)
 """
+import bisect
 import json
 import os
 import re
@@ -1433,7 +1434,17 @@ def _meta_game(item):
             "a": ids(a), "b": ids(o), "w": 1 if b.get("result") == "victory" else 0,
             "ban": [(p.get("bannedBrawler") or {}).get("id") for t in teams for p in t if p.get("bannedBrawler")],
             "tier": round(sum(tiers) / len(tiers), 1) if tiers else None,
-            "p": [norm_tag(p.get("tag", "")) for t in (a, o) for p in t]}
+            "p": [norm_tag(p.get("tag", "")) for t in (a, o) for p in t],
+            # Each player's stats (team a then b): kills, deaths, damage, healing, mode stat.
+            "d": b.get("duration") if isinstance(b.get("duration"), int) else None,
+            "s": [_meta_stats(p) for t in (a, o) for p in t]}
+
+
+def _meta_stats(p):
+    st = p.get("stats") or {}
+    ms = st.get("modeStat") or {}
+    vals = [st.get("kills"), st.get("deaths"), st.get("damageDealt"), st.get("healing"), ms.get("value")]
+    return [v if isinstance(v, int) else None for v in vals]
 
 
 def _meta_files():
@@ -1453,12 +1464,23 @@ def crawl_meta(key, tags, stores, now):
         for g in read_json(f, []):
             if g["k"] not in keys:
                 keys.add(g["k"]); games.append(g)
-    added = []
+    added, upgraded = [], set()
+    by_key = {g["k"]: g for g in games}
 
     def add(item, owner):
         g = _meta_game(dict(item, player=owner))
-        if g and g["k"] not in keys and parse_battle_time(g["t"]) >= cutoff:
-            keys.add(g["k"]); games.append(g); added.append(g)
+        if not g or parse_battle_time(g["t"]) < cutoff:
+            return
+        old = by_key.get(g["k"])
+        if old is None:
+            keys.add(g["k"]); by_key[g["k"]] = g; games.append(g); added.append(g)
+        elif "s" not in old and g["k"].split("|")[0] == old["t"]:
+            # Games saved before stats were kept: fill in the stats (same game, same order of teams?).
+            if sorted(old["a"]) == sorted(g["a"]):
+                old["s"], old["d"] = g["s"], g["d"]
+            else:
+                old["s"], old["d"] = g["s"][3:] + g["s"][:3], g["d"]
+            upgraded.add(old["t"][:8])
 
     # Our own games are part of the meta too.
     for t in tags:
@@ -1497,17 +1519,14 @@ def crawl_meta(key, tags, stores, now):
             fetched[p] = iso(now)
             time.sleep(0.15)
         log("notice", "meta: fetched %d logs (%d failed), %d new games, %d kept" % (n_ok, n_fail, len(added), len(games)))
-    if added:
-        by_day = {}
-        for g in added:
-            by_day.setdefault(g["t"][:8], []).append(g)
-        for day, gs in by_day.items():
-            f = META_DIR / ("games-%s.json" % day)
-            old = read_json(f, [])
-            META_DIR.mkdir(parents=True, exist_ok=True)
-            write_if_changed(f, old + gs, compact=True)
+    if added or upgraded:
+        # Rewrite each touched day's file from the full list (keeps upgraded games' stats too).
+        days = {g["t"][:8] for g in added} | upgraded
+        META_DIR.mkdir(parents=True, exist_ok=True)
+        for day in days:
+            write_if_changed(META_DIR / ("games-%s.json" % day), [g for g in games if g["t"][:8] == day], compact=True)
     write_if_changed(META_STATE, {"fetched": dict(sorted(fetched.items()))})
-    return games, len(fetched), bool(added)
+    return games, len(fetched), bool(added or upgraded)
 
 
 def build_meta(games, players_fetched, now):
@@ -1538,9 +1557,40 @@ def build_meta(games, players_fetched, now):
         for x in set(g.get("ban") or []):
             for d in (m, md, allb):
                 bump(d["b"], str(x), 0, ban=True)
+    # Objective rating per brawler in each mode: each player-game's objective value (same rules as
+    # the cards' OBJ: per minute or raw, Knockout = net kills/min) as a 40-99 percentile among every
+    # player-game in that mode, then summed per brawler: obj[mode][id] = [rating sum, games].
+    vals = {}
+    for g in games:
+        s, dur = g.get("s"), g.get("d")
+        if not s or not dur or dur < 40:
+            continue
+        mode = g["mode"]
+        if mode not in CARD_OBJ:
+            continue
+        kind, per_min = CARD_OBJ[mode]
+        for bid, st in zip(g["a"] + g["b"], s):
+            if not st:
+                continue
+            v = (st[0] - st[1]) if kind == "netKills" and None not in st[:2] else st[4] if kind != "netKills" else None
+            if v is None:
+                continue
+            vals.setdefault(mode, []).append((bid, v / (dur / 60.0) if per_min else float(v)))
+    obj = {}
+    for mode, rows in vals.items():
+        allv = sorted(v for _, v in rows)
+        n = len(allv)
+        out = obj.setdefault(mode, {"games": n, "b": {}})
+        for bid, v in rows:
+            lo, hi = bisect.bisect_left(allv, v), bisect.bisect_right(allv, v)
+            q = (lo + (hi - lo) / 2.0) / n
+            r = out["b"].setdefault(str(bid), [0, 0])
+            r[0] += 40 + 59 * q; r[1] += 1
+        for r in out["b"].values():
+            r[0] = round(r[0], 1)
     keep = cfg["pairMinGames"]
     return {"updated": iso(now), "days": cfg["days"], "minTier": cfg["minTier"], "games": len(games),
-            "playersSampled": players_fetched, "all": allb, "modes": modes, "maps": maps,
+            "playersSampled": players_fetched, "all": allb, "modes": modes, "maps": maps, "obj": obj,
             "vs": {k: v for k, v in vs.items() if v[1] >= keep}, "syn": {k: v for k, v in syn.items() if v[1] >= keep}}
 
 

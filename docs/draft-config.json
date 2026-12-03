@@ -21,14 +21,27 @@
   "metaPairMinGames": 8,
   "formGames": 10,
 
-  "_weightsHelp": "Pick score = weighted sum of edges (adjusted win rate - 0.5). Parts that can't apply yet (no enemy picks, partner hasn't picked) are dropped and the rest re-weighted. Parts with no data count as 0 (neutral).",
+  "_weightsHelp": "Mode first. Pick score = weighted average of edges for THIS map/mode only. ourMap: our record on this map (3+ games) else this mode. ourRating: our 40-99 game rating on the brawler in this mode vs our own average. metaMap: meta win rate on this map (30+ games) else mode. The objective part is added from 'objective' below with a weight per mode. Parts that can't apply yet (no enemy picks, partner hasn't picked) are dropped and the rest re-weighted; parts with no data count as 0 (neutral).",
   "weights": {
-    "quick": { "ourMap": 0.30, "ourOverall": 0.10, "ourForm": 0.05, "metaMap": 0.35, "metaOverall": 0.20 },
+    "quick": { "ourMap": 0.20, "ourRating": 0.15, "ourForm": 0.05, "metaMap": 0.25 },
     "mythic": {
-      "ourMap": 0.20, "ourPair": 0.15, "ourMatchups": 0.10, "ourRandomFit": 0.05, "ourOverall": 0.05, "ourForm": 0.05,
-      "metaMap": 0.20, "metaCounters": 0.15, "metaSynergy": 0.05
+      "ourMap": 0.12, "ourRating": 0.10, "ourForm": 0.03, "ourPair": 0.12, "ourMatchups": 0.06, "ourRandomFit": 0.02,
+      "metaMap": 0.12, "metaCounters": 0.12, "metaSynergy": 0.04
     }
   },
+  "ratingAdjustGames": 5,
+
+  "_objectiveHelp": "Objective part: the brawler's objective rating (40-99) in this mode. Meta: every player-game in the meta, rated by percentile within the mode (safe damage/min in Heist, zone time/min in Hot Zone, gems or stars held, goals/min, net kills/min in Knockout). Ours: our OBJ ratings on it in this mode. Blended metaShare : rest, each pulled toward 69.5 (average) with adjust games. weights: how much the objective counts in each mode.",
+  "objective": {
+    "weights": { "heist": 0.30, "hotZone": 0.25, "gemGrab": 0.20, "brawlBall": 0.15, "bounty": 0.15, "knockout": 0.10, "other": 0.10 },
+    "metaShare": 0.7, "metaAdjustGames": 30, "adjustGames": 5, "chipGames": 15
+  },
+
+  "_offMetaHelp": "Brawlers Diamond+ players rarely pick in this mode get marked down (score minus the penalty) once the mode has minModeGames meta games. rare/low: share of all picks in the mode.",
+  "offMeta": { "minModeGames": 200, "rare": 0.01, "rarePenalty": 0.04, "low": 0.02, "lowPenalty": 0.015 },
+
+  "_experienceHelp": "Experience: f = e / (e + games), where e = games on that brawler in this mode + otherModeCredit x games in other modes. Score = f x score + (1 - f) x unfamiliar. So a brawler with little experience in this mode starts a bit below neutral, and its own numbers count more as games build up.",
+  "experience": { "games": 6, "otherModeCredit": 0.25, "unfamiliar": -0.02 },
 
   "_banHelp": "Ban score for an enemy brawler: ours = (0.5 - our adjusted win rate vs it) x how often we face it, times (1 + modeBoost x how much worse it is in this mode). metaThreat = (meta win rate on this map - 0.5) x its pick rate there, plus metaBanRate x its ban rate there. counters = how well it beats our top picks (meta) x its pick rate. Our own top picks for the map are never suggested as bans.",
   "ban": { "ours": 0.45, "metaThreat": 0.35, "counters": 0.20, "modeBoost": 2, "metaBanRate": 0.05 },
