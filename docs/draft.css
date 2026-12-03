@@ -169,7 +169,17 @@
   .dh-logo { width: 32px; height: 32px; font-size: 17px; }
   .dseg button { padding: 6px 9px; font-size: 13px; max-width: 96px; }
   .dseg.big button { font-size: 18px; }
-  .dpick .di { width: 34px; height: 34px; }
+  .dpick { padding: 3px 1px; gap: 6px; }
+  .dpick .di { width: 30px; height: 30px; }
+  .dpm small { font-size: 11px; }
+  .dbar { margin-top: 3px; height: 4px; }
+  .dmap { min-height: 50px; padding: 7px 12px; margin-bottom: 8px; }
+  .dmap b { font-size: 20px; }
+  .dh-row { margin-bottom: 8px; }
+  .dseg.big button { padding: 7px 8px; }
+  .dban { padding: 6px 8px; }
+  .dpair { padding: 4px 8px; margin-bottom: 5px; }
+  .dpair .di { width: 30px; height: 30px; }
   .dpm b { font-size: 15.5px; }
   .dban .di { width: 38px; height: 38px; }
   .dban b { font-size: 17px; }

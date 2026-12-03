@@ -469,7 +469,8 @@
     if (!ui.map) return '<div class="dh-empty">Pick the map to get bans, picks and pairs.</div>';
     var ctx = ctxFor(ui.map), taken = ui.quickBans.slice();
     var mine = { me: topPicks("me", ctx, "quick", taken, S.cfg.quickTop), co: topPicks("co", ctx, "quick", taken, S.cfg.quickTop) };
-    var protect = mine.me.map(function (x) { return x.id; }).concat(mine.co.map(function (x) { return x.id; }));
+    // Bans never target our own top 3 picks for this map.
+    var protect = mine.me.slice(0, 3).map(function (x) { return x.id; }).concat(mine.co.slice(0, 3).map(function (x) { return x.id; }));
     var bans = banList(ctx, taken, protect).slice(0, 2);
     var pairs = bestPairs(ctx, taken, 3);
     // tracker snapshot
