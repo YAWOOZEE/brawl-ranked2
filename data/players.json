@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-02T20:24:43Z",
+ "fetchedAt": "2026-12-03T00:18:12Z",
  "names": {
   "#QUJL8CLUC": "YAWOOZEE",
   "#2QL9URJRV": "cozzlo"
@@ -13,8 +13,8 @@
    "totalPrestigeLevel": 23,
    "expLevel": 154,
    "fameTierName": "SATURNIAN FAME I",
-   "rankedRankName": "MYTHIC I",
-   "rankedElo": 4728,
+   "rankedRankName": "DIAMOND III",
+   "rankedElo": 4184,
    "highestAllTimeRankedRankName": "MYTHIC I",
    "highestAllTimeRankedElo": 6078,
    "icon": 28001136,
@@ -59,7 +59,7 @@
     "16000038": "DIY SURGE",
     "16000039": "CUCKOO COLETTE",
     "16000040": "BUBBLE TROUBLE AMBER",
-    "16000041": "RUDE LOU",
+    "16000041": "BURGER LOU",
     "16000042": "OVERLORD BYRON",
     "16000043": "QUICKDRAW EDGAR",
     "16000044": "MARSHAL RUFFS",
@@ -137,8 +137,8 @@
    "totalPrestigeLevel": 7,
    "expLevel": 118,
    "fameTierName": "LUNAR FAME III",
-   "rankedRankName": "MYTHIC I",
-   "rankedElo": 4728,
+   "rankedRankName": "DIAMOND III",
+   "rankedElo": 4184,
    "highestAllTimeRankedRankName": "MYTHIC I",
    "highestAllTimeRankedElo": 5827,
    "icon": 28001134,
