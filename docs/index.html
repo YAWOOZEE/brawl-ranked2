@@ -7,7 +7,10 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="draft.css">
+<script>
+  // Draft Helper files load fresh every time (like stats.json), so an update never mixes old and new.
+  (function () { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "draft.css?t=" + Date.now(); document.head.appendChild(l); })();
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -941,7 +944,9 @@
 
   <div id="view-draft" hidden></div>
 </main>
-<script src="draft.js"></script>
+<script>
+  (function () { var s = document.createElement("script"); s.src = "draft.js?t=" + Date.now(); document.body.appendChild(s); })();
+</script>
 
 <script>
 (function () {
@@ -1239,7 +1244,7 @@
     selectButtons("views", "view", route.view);
     document.getElementById("view-player").hidden = duo || badges || records || cards || battles || draft;
     document.getElementById("view-draft").hidden = !draft;
-    if (draft && data && data.duo && window.DraftHelper) window.DraftHelper.open(data);
+    if (draft && data && data.duo) { window.__draftStats = data; if (window.DraftHelper) window.DraftHelper.open(data); }
     document.getElementById("view-cards").hidden = !cards;
     document.getElementById("view-battles").hidden = !battles;
     if (battles && data && data.battleLog) { loadBattles(); if (BL.data) layoutGradeCounts(); }

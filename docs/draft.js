@@ -727,4 +727,7 @@
       if (!S) load(); else render();
     }
   };
+  // draft.js loads after the page; if the Draft tab is already showing, open it now.
+  var v = document.getElementById("view-draft");
+  if (v && !v.hidden && window.__draftStats) window.DraftHelper.open(window.__draftStats);
 })();
