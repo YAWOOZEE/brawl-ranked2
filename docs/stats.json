@@ -2336,7 +2336,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-04T00:36:33Z",
+   "lastChecked": "2026-12-04T04:02:09Z",
    "lastError": null,
    "possibleGaps": 1
   },
@@ -4444,7 +4444,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-04T00:36:33Z",
+   "lastChecked": "2026-12-04T04:02:09Z",
    "lastError": null,
    "possibleGaps": 1
   }
@@ -10711,7 +10711,7 @@
      "expLevel": 154,
      "fameTierName": "SATURNIAN FAME I",
      "rankedRankName": "MYTHIC I",
-     "rankedElo": 4577,
+     "rankedElo": 4603,
      "highestAllTimeRankedRankName": "MYTHIC I",
      "highestAllTimeRankedElo": 6078,
      "icon": 28001136
@@ -10824,7 +10824,7 @@
      "expLevel": 118,
      "fameTierName": "LUNAR FAME III",
      "rankedRankName": "MYTHIC I",
-     "rankedElo": 4577,
+     "rankedElo": 4603,
      "highestAllTimeRankedRankName": "MYTHIC I",
      "highestAllTimeRankedElo": 5827,
      "icon": 28001134
