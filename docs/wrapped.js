@@ -1,12 +1,12 @@
-/* Session Wrapped: the archive (Wrapped tab) and the tap-through story for one session.
+/* Session Wrapped: a banner above each wrapped session in the Battle Log, and the tap-through story.
    Data: wrapped/index.json and wrapped/<id>.json, written by scripts/wrapped.py.
    Uses the page's own helpers through window.SiteKit (badge medals, brawler icons, grade badges). */
 (function () {
   "use strict";
   var CDN = "https://cdn.brawlify.com/";
-  var root = null, K = null, IDX = null, loading = false, cache = {};
+  var K = null, IDX = null, cache = {};
   var ST = null; // story state
-  var LET = null; // grade letter cutoffs (from the archive index)
+  var LET = null; // grade letter cutoffs (from wrapped/index.json or the Wrapped itself)
 
   var CROWN = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>';
   var PAUSE = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>', PLAY = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
@@ -38,38 +38,26 @@
   function wa(d, inner, cls) { return '<div class="wa' + (cls ? " " + cls : "") + '" style="--d:' + d + 'ms">' + inner + "</div>"; }
   function count(n, fmt) { return '<span class="wcount" data-to="' + n + '"' + (fmt ? ' data-fmt="' + fmt + '"' : "") + ">0</span>"; }
 
-  // ---------- archive ----------
-  function load() {
-    if (IDX || loading) return;
-    loading = true;
-    root.innerHTML = '<div class="wh"><p class="wempty">Loading…</p></div>';
-    getJSON("wrapped/index.json").then(function (d) { IDX = d.wrapped || []; LET = d.letters || null; })
-      .catch(function () { IDX = []; })
-      .then(function () { loading = false; renderArchive(); openFromHash(); });
+  // ---------- Battle Log banner (one above each wrapped session's games) ----------
+  // index.json entries -> map of the session's last game time -> entry. The Battle Log is newest
+  // first, so the banner goes right above the session's last game.
+  function loadIndex() {
+    if (IDX) return Promise.resolve(IDX);
+    return getJSON("wrapped/index.json").then(function (d) { IDX = d.wrapped || []; LET = d.letters || null; return IDX; })
+      .catch(function () { IDX = []; return IDX; });
   }
-  function renderArchive() {
-    var names = K.names();
-    var h = '<div class="wh"><div class="wh-hero"><div class="wh-logo">W</div><div><b>SESSION WRAPPED</b><small>A story recap of every session we play together</small></div></div>';
-    if (!IDX.length) {
-      h += '<p class="wempty">No Wrapped yet. One is made automatically 30 minutes after a session of 10+ games ends, or right away when the workflow is run by hand.</p></div>';
-      root.innerHTML = h; return;
-    }
-    IDX.forEach(function (e, i) {
-      var won = e.w > e.l, elo = e.elo;
-      h += '<button type="button" class="wcard' + (i === 0 ? " latest" : "") + (won ? " up" : e.w < e.l ? " dn" : "") + '" data-id="' + esc(e.id) + '">' +
-        (i === 0 ? '<span class="wlatest">Latest session</span>' : "") +
-        '<span class="wc-top"><span class="wc-day"><b>' + esc(shortDay(e.start)) + "</b><small>" + esc(clock(e.start)) + " – " + esc(clock(e.end)) + " · " + e.games + " games</small></span>" +
-        '<span class="wc-rec">' + rec(e.w, e.l, e.d) + "</span></span>" +
-        '<span class="wc-bot">' + (elo ? '<span class="wpts ' + (elo.delta >= 0 ? "up" : "dn") + '">' + sign(elo.delta) + " pts</span>" : '<span class="wpts na">Points not tracked</span>') +
-        Object.keys(e.grades || {}).map(function (t) { return '<span class="wc-g">' + grade(e.grades[t]) + "<small>" + esc(names[t] || "") + (e.mvp === t ? " ★" : "") + "</small></span>"; }).join("") +
-        '<span class="wc-br">' + (e.top || []).map(function (id) { return img(id, "wcbi"); }).join("") + '</span><span class="wplay">▶</span></span></button>';
-    });
-    h += '<p class="wfoot">Made automatically 30 minutes after a session of 10+ games (games less than 30 minutes apart), or right away when the workflow is run by hand. Tap one to watch it.</p></div>';
-    root.innerHTML = h;
+  function byEnd() { var m = {}; (IDX || []).forEach(function (e) { m[e.end] = e; }); return m; }
+  function banner(e) {
+    var names = (window.SiteKit && window.SiteKit.names()) || {}, elo = e.elo;
+    return '<button type="button" class="blw' + (e.w > e.l ? " up" : e.w < e.l ? " dn" : "") + '" data-wrapped="' + esc(e.id) + '">' +
+      '<span class="blw-l"><span class="blw-k">Session Wrapped</span><b>' + esc(clock(e.start)) + " – " + esc(clock(e.end)) + " · " + e.games + " games</b>" +
+      '<span class="blw-s"><em>' + rec(e.w, e.l, e.d) + "</em>" + (elo ? '<span class="wpts ' + (elo.delta >= 0 ? "up" : "dn") + '">' + sign(elo.delta) + " pts</span>" : "") +
+      Object.keys(e.grades || {}).map(function (t) { return '<span class="wc-g">' + grade(e.grades[t]) + "<small>" + esc(names[t] || "") + (e.mvp === t ? " ★" : "") + "</small></span>"; }).join("") +
+      '</span></span><span class="blw-play">▶<small>Watch</small></span></button>';
   }
   function openFromHash() {
     var m = /^#wrapped\/(.+)$/.exec(location.hash);
-    if (m && IDX && IDX.some(function (e) { return e.id === m[1]; })) openStory(m[1]);
+    if (m) openStory(m[1]);
   }
 
   // ---------- story ----------
@@ -300,6 +288,7 @@
   // ---------- player ----------
   function startStory(W) {
     closeStory(true);
+    if (W.letters) LET = W.letters;
     var S = slides(W);
     var el = document.createElement("div");
     el.className = "wstory";
@@ -325,7 +314,7 @@
     ST.el.remove();
     ST = null;
     document.documentElement.classList.remove("wlock");
-    if (!silent) try { history.replaceState(null, "", "#wrapped"); } catch (e) {}
+    if (!silent) try { history.replaceState(null, "", "#battles"); } catch (e) {}
   }
   function go(i) {
     if (!ST) return;
@@ -516,17 +505,15 @@
 
   // ---------- wiring ----------
   window.SessionWrapped = {
-    open: function () {
-      K = window.SiteKit;
-      if (!K) return;
-      if (!root) {
-        root = document.getElementById("view-wrapped");
-        root.addEventListener("click", function (e) { var c = e.target.closest(".wcard"); if (c) openStory(c.dataset.id); });
-      }
-      if (!IDX) load(); else { renderArchive(); openFromHash(); }
-    },
+    // Battle Log: loadIndex() before rendering, then byEnd()[game.time] -> banner(entry).
+    loadIndex: loadIndex, byEnd: byEnd, banner: banner,
+    play: function (id) { K = window.SiteKit; openStory(id); },
     close: function () { closeStory(true); }
   };
-  var v = document.getElementById("view-wrapped");
-  if (v && !v.hidden && window.SiteKit && window.SiteKit.ready()) window.SessionWrapped.open();
+  if (window.SiteKit && window.SiteKit.wrappedReady) loadIndex().then(function () { window.SiteKit.wrappedReady(); });
+  // Old links (#wrapped/<id>) open the story over the Battle Log.
+  if (/^#wrapped\//.test(location.hash)) {
+    var tryOpen = function () { if (window.SiteKit && window.SiteKit.ready()) { K = window.SiteKit; openFromHash(); } else setTimeout(tryOpen, 300); };
+    tryOpen();
+  }
 })();

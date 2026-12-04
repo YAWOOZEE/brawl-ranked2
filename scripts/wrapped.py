@@ -10,7 +10,8 @@ session's first game, so a session is never wrapped twice: if more games join a 
 its Wrapped was made (a manual run mid-session), the next run rebuilds that same Wrapped.
 Sessions need MIN_GAMES games.
 
-Output: docs/wrapped/index.json (the archive) and docs/wrapped/<id>.json (one per session).
+Output: docs/wrapped/index.json (one entry per session: the Battle Log shows a banner above each
+wrapped session) and docs/wrapped/<id>.json (the full story data, one per session).
 Each file is a frozen snapshot, so later grade changes never rewrite an old recap.
 
 Run by hand (demo / rebuild):  python3 scripts/wrapped.py --session 2026-12-02 [--trigger manual]

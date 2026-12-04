@@ -1,37 +1,25 @@
-/* Session Wrapped: archive (Wrapped tab) and the full-screen story. Grade badges (.gr) and
+/* Session Wrapped: Battle Log banners and the full-screen story. Grade badges (.gr) and
    medals come from the main page's styles. */
-.wh { max-width: 640px; margin: 0 auto; }
-.wh-hero { display: flex; align-items: center; gap: 12px; padding: 18px; border-radius: 20px; margin-bottom: 14px; color: #fff;
-  background: radial-gradient(120% 140% at 90% 0%, #ff4fb8 0%, transparent 45%), radial-gradient(120% 140% at 0% 100%, #29e3ff 0%, transparent 45%),
-              linear-gradient(135deg, #3a1d8f, #160d3d); box-shadow: 0 10px 30px rgba(58, 29, 143, .35); }
-.wh-logo { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; flex: none; background: #ffc93c; color: #2a1500;
-  font: 800 30px/1 "Barlow Condensed", system-ui, sans-serif; transform: rotate(-6deg); box-shadow: 0 4px 14px rgba(255, 201, 60, .5); }
-.wh-hero b { display: block; font: 800 28px/1 "Barlow Condensed", system-ui, sans-serif; letter-spacing: .06em; }
-.wh-hero small { display: block; opacity: .8; font-size: 13px; margin-top: 4px; }
-.wempty, .wfoot { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 14px 4px; }
-.wcard { position: relative; display: block; width: 100%; text-align: left; font: inherit; color: var(--text); cursor: pointer;
-  background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--muted); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px;
-  transition: transform .15s, box-shadow .15s; }
-.wcard:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0, 0, 0, .12); }
-.wcard.up { border-left-color: var(--good); } .wcard.dn { border-left-color: var(--bad); }
-.wcard.latest { padding-top: 30px; border-width: 2px 2px 2px 6px; border-color: #7a5cff; border-left-color: inherit; }
-.wcard.latest.up { border-left-color: var(--good); } .wcard.latest.dn { border-left-color: var(--bad); }
-.wlatest { position: absolute; top: 9px; left: 14px; font: 800 12px/1 "Barlow Condensed", system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #7a5cff; }
-.wc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.wc-day b { display: block; font: 800 22px/1.05 "Barlow Condensed", system-ui, sans-serif; letter-spacing: .02em; }
-.wc-day small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
-.wc-rec { font: 800 34px/1 "Barlow Condensed", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-.wc-bot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-.wpts { font-weight: 800; font-size: 13px; padding: 4px 9px; border-radius: 999px; }
-.wpts.up { background: rgba(31, 138, 76, .14); color: var(--good); } .wpts.dn { background: rgba(194, 65, 45, .14); color: var(--bad); }
-.wpts.na { color: var(--muted); background: var(--hover); font-weight: 600; }
-.wc-g { display: inline-flex; align-items: center; gap: 6px; }
-.wc-g .gr { width: 36px; height: 34px; } .wc-g .gr b { font-size: 16px; }
-.wc-g small { font-size: 12.5px; font-weight: 700; }
-.wc-br { display: flex; gap: 3px; margin-left: auto; }
-.wcbi { width: 30px; height: 30px; object-fit: contain; border-radius: 8px; background: var(--hover); }
-.wplay { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #7a5cff; color: #fff; font-size: 13px; flex: none; }
-@media (max-width: 480px) { .wc-br { display: none; } .wplay { margin-left: auto; } }
+/* Battle Log banner above each wrapped session */
+.blw { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; color: #fff; cursor: pointer; border: 0;
+  margin: 4px 0 10px; padding: 12px 14px; border-radius: 16px; position: relative; overflow: hidden;
+  background: radial-gradient(120% 160% at 100% 0%, #ff4fb8 0%, transparent 50%), radial-gradient(120% 160% at 0% 100%, #29e3ff 0%, transparent 45%),
+              linear-gradient(135deg, #3a1d8f, #160d3d);
+  box-shadow: 0 8px 24px rgba(58, 29, 143, .3); transition: transform .15s, box-shadow .15s; }
+.blw:hover { transform: translateY(-1px); box-shadow: 0 12px 30px rgba(58, 29, 143, .45); }
+.blw-l { flex: 1; min-width: 0; }
+.blw-k { display: block; font: 800 12px/1 "Barlow Condensed", system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #ffc93c; }
+.blw b { display: block; font: 800 19px/1.15 "Barlow Condensed", system-ui, sans-serif; letter-spacing: .02em; margin-top: 3px; }
+.blw-s { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 7px; }
+.blw-s em { font: 800 24px/1 "Barlow Condensed", system-ui, sans-serif; font-style: normal; }
+.blw .wpts { font-weight: 800; font-size: 12.5px; padding: 4px 8px; border-radius: 999px; background: rgba(0, 0, 0, .3); }
+.blw .wpts.up { color: #6dffa0; } .blw .wpts.dn { color: #ff8a96; }
+.wc-g { display: inline-flex; align-items: center; gap: 5px; }
+.wc-g .gr { width: 34px; height: 32px; flex: none; } .wc-g .gr b { font-size: 15px; } .wc-g .gr small { font-size: 9.5px; }
+.wc-g small { font-size: 12px; font-weight: 700; }
+.blw-play { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: #ffc93c; color: #2a1500;
+  font-size: 17px; line-height: 1; box-shadow: 0 4px 14px rgba(255, 201, 60, .45); }
+.blw-play small { display: block; font: 800 10px/1 "Barlow Condensed", system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; margin-top: 2px; }
 
 /* ---------- story ---------- */
 html.wlock, html.wlock body { overflow: hidden; }
@@ -148,7 +136,7 @@ html.wlock, html.wlock body { overflow: hidden; }
 .wpl-h { display: flex; align-items: center; gap: 12px; }
 .wpl-h b { display: block; font: 800 24px/1 "Barlow Condensed", system-ui, sans-serif; }
 .wpl-h small { display: block; font-size: 12.5px; opacity: .8; margin-top: 3px; }
-.wstory .gr, .wh .gr { flex: none !important; }
+.wstory .gr { flex: none !important; }
 .wstory .gr small { display: block; flex: none; }
 .gr.wgbig { width: 62px; height: 58px; border-radius: 14px; } .gr.wgbig b { font-size: 30px; } .gr.wgbig small { font-size: 12px; }
 .wbars { margin-top: 8px; display: grid; gap: 4px; }

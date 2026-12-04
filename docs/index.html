@@ -701,7 +701,6 @@
       <button type="button" role="tab" data-view="battles" aria-selected="false" hidden>Battles</button>
       <button type="button" role="tab" data-view="draft" aria-selected="false" hidden>Draft</button>
       <button type="button" role="tab" data-view="meta" aria-selected="false" hidden>Meta</button>
-      <button type="button" role="tab" data-view="wrapped" aria-selected="false" hidden>Wrapped</button>
     </div>
   </header>
 
@@ -950,7 +949,6 @@
 
   <div id="view-draft" hidden></div>
   <div id="view-meta" hidden></div>
-  <div id="view-wrapped" hidden></div>
 </main>
 <script>
   (function () { var s = document.createElement("script"); s.src = "draft.js?t=" + Date.now(); document.body.appendChild(s); })();
@@ -1235,14 +1233,14 @@
     var h = location.hash.slice(1).split("/");
     if (SUBS.player.indexOf(h[0]) >= 0) return { view: "me", sub: h[0] };
     if (h[0] === "battles" && h[1]) BL_FOCUS = decodeURIComponent(h.slice(1).join("/"));
-    if (["badges", "records", "cards", "battles", "draft", "meta", "wrapped"].indexOf(h[0]) >= 0) return { view: h[0], sub: null };
+    if (h[0] === "wrapped") return { view: "battles", sub: null };   // old Wrapped links: the story opens over the Battle Log
+    if (["badges", "records", "cards", "battles", "draft", "meta"].indexOf(h[0]) >= 0) return { view: h[0], sub: null };
     var view = ["me", "partner", "duo"].indexOf(h[0]) >= 0 ? h[0] : "me";
     var subs = view === "duo" ? SUBS.duo : SUBS.player;
     return { view: view, sub: subs.indexOf(h[1]) >= 0 ? h[1] : subs[0] };
   }
   function writeHash() {
-    if (route.view === "wrapped" && /^#wrapped\//.test(location.hash)) return;
-    if (["badges", "records", "cards", "battles", "draft", "meta", "wrapped"].indexOf(route.view) >= 0) { try { history.replaceState(null, "", "#" + route.view); } catch (e) {} return; }
+    if (["badges", "records", "cards", "battles", "draft", "meta"].indexOf(route.view) >= 0) { try { history.replaceState(null, "", "#" + route.view); } catch (e) {} return; }
     var first = route.view === "duo" ? "pairs" : "brawlers";
     var h = route.view === "me" && route.sub === "brawlers" ? "" : "#" + route.view + (route.sub === first ? "" : "/" + route.sub);
     try { history.replaceState(null, "", h || location.pathname + location.search); } catch (e) {}
@@ -1253,15 +1251,13 @@
     });
   }
   function show() {
-    var duo = route.view === "duo", badges = route.view === "badges", records = route.view === "records", cards = route.view === "cards", battles = route.view === "battles", draft = route.view === "draft", metaV = route.view === "meta", wrapV = route.view === "wrapped";
+    var duo = route.view === "duo", badges = route.view === "badges", records = route.view === "records", cards = route.view === "cards", battles = route.view === "battles", draft = route.view === "draft", metaV = route.view === "meta";
     selectButtons("views", "view", route.view);
-    document.getElementById("view-player").hidden = duo || badges || records || cards || battles || draft || metaV || wrapV;
+    document.getElementById("view-player").hidden = duo || badges || records || cards || battles || draft || metaV;
     document.getElementById("view-draft").hidden = !draft;
     document.getElementById("view-meta").hidden = !metaV;
     if (metaV && data && data.roster) { window.__draftStats = data; if (window.MetaTiers) window.MetaTiers.open(data); }
     else if (window.MetaTiers) window.MetaTiers.close();
-    document.getElementById("view-wrapped").hidden = !wrapV;
-    if (wrapV && data && data.battleLog && window.SessionWrapped) window.SessionWrapped.open();
     if (draft && data && data.duo) { window.__draftStats = data; if (window.DraftHelper) window.DraftHelper.open(data); }
     document.getElementById("view-cards").hidden = !cards;
     document.getElementById("view-battles").hidden = !battles;
@@ -1271,7 +1267,7 @@
     document.getElementById("view-records").hidden = !records;
     if (!badges && renderBadges.close) renderBadges.close();
     if (!records && renderRecords.close) renderRecords.close();
-    if (badges || records || cards || battles || draft || metaV || wrapV) return;
+    if (badges || records || cards || battles || draft || metaV) return;
     var subs = duo ? SUBS.duo : SUBS.player;
     selectButtons(duo ? "duotabs" : "subtabs", "tab", route.sub);
     subs.forEach(function (t) { document.getElementById("tab-" + t).hidden = t !== route.sub; });
@@ -1279,9 +1275,9 @@
   }
   document.querySelectorAll("#views button").forEach(function (b) {
     b.addEventListener("click", function () {
-      var v = b.dataset.view, kind = function (x) { return x === "duo" || x === "badges" || x === "records" || x === "cards" || x === "battles" || x === "draft" || x === "meta" || x === "wrapped" ? x : "player"; };
+      var v = b.dataset.view, kind = function (x) { return x === "duo" || x === "badges" || x === "records" || x === "cards" || x === "battles" || x === "draft" || x === "meta" ? x : "player"; };
       var keepSub = kind(v) === kind(route.view) && route.sub;
-      route = { view: v, sub: v === "badges" || v === "records" || v === "cards" || v === "battles" || v === "draft" || v === "meta" || v === "wrapped" ? null : keepSub ? route.sub : (v === "duo" ? "pairs" : "brawlers") };
+      route = { view: v, sub: v === "badges" || v === "records" || v === "cards" || v === "battles" || v === "draft" || v === "meta" ? null : keepSub ? route.sub : (v === "duo" ? "pairs" : "brawlers") };
       show(); writeHash();
     });
   });
@@ -2061,7 +2057,13 @@
     records: function () { return RECORDS; },
     medal: function (b, size) { return medal(b, size); },
     names: function () { var o = {}; ((data && data.players) || []).forEach(function (p) { o[p.player] = p.name; }); return o; },
-    openBattle: openBattle
+    openBattle: openBattle,
+    // wrapped.js arrived after the Battle Log rendered: add the banners now.
+    wrappedReady: function () {
+      if (!BL.data || !BL.more || !window.SessionWrapped) return;
+      var m = window.SessionWrapped.byEnd();
+      if (Object.keys(m).length && Object.keys(BL.wrapped || {}).length !== Object.keys(m).length) { BL.wrapped = m; renderBattles(); }
+    }
   };
   var BL_PAGE = 20;
   var STAR_SVG = '<svg class="starm" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#ffd23c" stroke="#7a4b00" stroke-width="1.4" stroke-linejoin="round"/></svg>';
@@ -2070,9 +2072,11 @@
   function loadBattles() {
     if (BL.data || BL.loading) return;
     BL.loading = true;
-    fetch("battles.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (d) { BL.data = d; renderBattles(); })
+    // Session Wrapped banners load alongside (missing or failing is fine: no banners).
+    var wl = window.SessionWrapped ? window.SessionWrapped.loadIndex() : Promise.resolve([]);
+    Promise.all([fetch("battles.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }), wl.catch(function () { return []; })])
+      .then(function (r) { BL.data = r[0]; BL.wrapped = window.SessionWrapped ? window.SessionWrapped.byEnd() : {}; renderBattles(); })
       .catch(function (e) { document.getElementById("bl-list").innerHTML = '<p class="empty">Could not load battles (' + esc(e.message) + ").</p>"; })
       .then(function () { BL.loading = false; });
   }
@@ -2268,6 +2272,7 @@
       var list = BL.list, el = document.getElementById("bl-list"), from = BL.shown, to = Math.min(list.length, from + BL_PAGE), html = "";
       for (var i = from; i < to; i++) {
         if (i === 0 || dayKey(list[i].time) !== dayKey(list[i - 1].time)) html += dayHead(list[i].time, list);
+        if (BL.wrapped && BL.wrapped[list[i].time]) html += window.SessionWrapped.banner(BL.wrapped[list[i].time]);
         html += card(list[i], i);
       }
       if (!list.length) html = '<p class="empty">No games match these filters.</p>';
@@ -2285,6 +2290,8 @@
         }, { rootMargin: "400px" }).observe(document.getElementById("bl-load"));
       }
       document.getElementById("bl-list").addEventListener("click", function (ev) {
+        var wb = ev.target.closest("[data-wrapped]");
+        if (wb && window.SessionWrapped) { window.SessionWrapped.play(wb.dataset.wrapped); return; }
         var hd = ev.target.closest(".bg-hd");
         if (!hd) return;
         var art = hd.parentNode, k = art.dataset.k, g = BL.data.games.filter(function (x) { return x.time === k; })[0];
@@ -2322,11 +2329,10 @@
       btns[6].hidden = !data.battleLog;
       btns[7].hidden = !(data.duo && data.battleLog && data.roster);
       btns[8].hidden = !data.roster;
-      btns[9].hidden = !data.battleLog;
       if ((route.view === "partner" && !data.players[1]) || (route.view === "duo" && !data.duo) ||
           (route.view === "badges" && !data.badges) || (route.view === "records" && !data.records) ||
           (route.view === "cards" && !data.cards) || (route.view === "battles" && !data.battleLog) ||
-          (route.view === "draft" && !(data.duo && data.battleLog && data.roster)) || (route.view === "meta" && !data.roster) || (route.view === "wrapped" && !data.battleLog)) route = { view: "me", sub: "brawlers" };
+          (route.view === "draft" && !(data.duo && data.battleLog && data.roster)) || (route.view === "meta" && !data.roster)) route = { view: "me", sub: "brawlers" };
       if (data.duo) renderDuo(data.duo, data.players);
       if (data.badges) renderBadges(data.badges, data.players);
       if (data.records) renderRecords(data.records, data.players);
