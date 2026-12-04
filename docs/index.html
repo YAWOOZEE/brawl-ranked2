@@ -11,6 +11,7 @@
   // Draft Helper files load fresh every time (like stats.json), so an update never mixes old and new.
   (function () { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "draft.css?t=" + Date.now(); document.head.appendChild(l); })();
   (function () { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "tiers.css?t=" + Date.now(); document.head.appendChild(l); })();
+  (function () { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "wrapped.css?t=" + Date.now(); document.head.appendChild(l); })();
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
 <style>
@@ -100,7 +101,7 @@
   .tabs button:hover { color: var(--text); }
   .tabs button[aria-selected="true"] { background: var(--hover); color: var(--text); }
   .tabs.views { display: flex; margin: 0 0 16px; }
-  .tabs.views button { flex: 1; font-size: 14px; padding: 8px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tabs.views button { flex: 1 1 auto; font-size: 14px; padding: 8px 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pair { display: flex; align-items: center; gap: 4px; }
   .pair .plus { color: var(--muted); font-size: 12px; }
   .pair .names { margin-left: 6px; }
@@ -548,6 +549,8 @@
   .vs .ph { display: grid; place-items: center; font-size: 10px; color: var(--muted); }
   .chev2 { flex: none; color: var(--muted); font-size: 12px; transition: transform .25s; }
   .bg.open .chev2 { transform: rotate(180deg); }
+  .bg.flash { animation: bgflash 2.2s ease-out; }
+  @keyframes bgflash { 0%, 30% { box-shadow: 0 0 0 3px #ffc93c; } 100% { box-shadow: 0 0 0 3px transparent; } }
 
   .bg-pl { display: grid; gap: 2px; padding: 0 12px 10px 16px; }
   .pl { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 4px 0; }
@@ -698,6 +701,7 @@
       <button type="button" role="tab" data-view="battles" aria-selected="false" hidden>Battles</button>
       <button type="button" role="tab" data-view="draft" aria-selected="false" hidden>Draft</button>
       <button type="button" role="tab" data-view="meta" aria-selected="false" hidden>Meta</button>
+      <button type="button" role="tab" data-view="wrapped" aria-selected="false" hidden>Wrapped</button>
     </div>
   </header>
 
@@ -946,10 +950,12 @@
 
   <div id="view-draft" hidden></div>
   <div id="view-meta" hidden></div>
+  <div id="view-wrapped" hidden></div>
 </main>
 <script>
   (function () { var s = document.createElement("script"); s.src = "draft.js?t=" + Date.now(); document.body.appendChild(s); })();
   (function () { var s = document.createElement("script"); s.src = "tiers.js?t=" + Date.now(); document.body.appendChild(s); })();
+  (function () { var s = document.createElement("script"); s.src = "wrapped.js?t=" + Date.now(); document.body.appendChild(s); })();
 </script>
 
 <script>
@@ -1223,17 +1229,20 @@
   // Old links (#matchups, #maps) still open my tab.
   var SUBS = { player: ["brawlers", "matchups", "maps"], duo: ["pairs", "thirds"] };
   var data = null;
+  var BL_FOCUS = null;   // a game to open once the Battle Log loads (#battles/<time>)
   var route = parseHash();
   function parseHash() {
     var h = location.hash.slice(1).split("/");
     if (SUBS.player.indexOf(h[0]) >= 0) return { view: "me", sub: h[0] };
-    if (["badges", "records", "cards", "battles", "draft", "meta"].indexOf(h[0]) >= 0) return { view: h[0], sub: null };
+    if (h[0] === "battles" && h[1]) BL_FOCUS = decodeURIComponent(h.slice(1).join("/"));
+    if (["badges", "records", "cards", "battles", "draft", "meta", "wrapped"].indexOf(h[0]) >= 0) return { view: h[0], sub: null };
     var view = ["me", "partner", "duo"].indexOf(h[0]) >= 0 ? h[0] : "me";
     var subs = view === "duo" ? SUBS.duo : SUBS.player;
     return { view: view, sub: subs.indexOf(h[1]) >= 0 ? h[1] : subs[0] };
   }
   function writeHash() {
-    if (["badges", "records", "cards", "battles", "draft", "meta"].indexOf(route.view) >= 0) { try { history.replaceState(null, "", "#" + route.view); } catch (e) {} return; }
+    if (route.view === "wrapped" && /^#wrapped\//.test(location.hash)) return;
+    if (["badges", "records", "cards", "battles", "draft", "meta", "wrapped"].indexOf(route.view) >= 0) { try { history.replaceState(null, "", "#" + route.view); } catch (e) {} return; }
     var first = route.view === "duo" ? "pairs" : "brawlers";
     var h = route.view === "me" && route.sub === "brawlers" ? "" : "#" + route.view + (route.sub === first ? "" : "/" + route.sub);
     try { history.replaceState(null, "", h || location.pathname + location.search); } catch (e) {}
@@ -1244,13 +1253,15 @@
     });
   }
   function show() {
-    var duo = route.view === "duo", badges = route.view === "badges", records = route.view === "records", cards = route.view === "cards", battles = route.view === "battles", draft = route.view === "draft", metaV = route.view === "meta";
+    var duo = route.view === "duo", badges = route.view === "badges", records = route.view === "records", cards = route.view === "cards", battles = route.view === "battles", draft = route.view === "draft", metaV = route.view === "meta", wrapV = route.view === "wrapped";
     selectButtons("views", "view", route.view);
-    document.getElementById("view-player").hidden = duo || badges || records || cards || battles || draft || metaV;
+    document.getElementById("view-player").hidden = duo || badges || records || cards || battles || draft || metaV || wrapV;
     document.getElementById("view-draft").hidden = !draft;
     document.getElementById("view-meta").hidden = !metaV;
     if (metaV && data && data.roster) { window.__draftStats = data; if (window.MetaTiers) window.MetaTiers.open(data); }
     else if (window.MetaTiers) window.MetaTiers.close();
+    document.getElementById("view-wrapped").hidden = !wrapV;
+    if (wrapV && data && data.battleLog && window.SessionWrapped) window.SessionWrapped.open();
     if (draft && data && data.duo) { window.__draftStats = data; if (window.DraftHelper) window.DraftHelper.open(data); }
     document.getElementById("view-cards").hidden = !cards;
     document.getElementById("view-battles").hidden = !battles;
@@ -1260,7 +1271,7 @@
     document.getElementById("view-records").hidden = !records;
     if (!badges && renderBadges.close) renderBadges.close();
     if (!records && renderRecords.close) renderRecords.close();
-    if (badges || records || cards || battles || draft || metaV) return;
+    if (badges || records || cards || battles || draft || metaV || wrapV) return;
     var subs = duo ? SUBS.duo : SUBS.player;
     selectButtons(duo ? "duotabs" : "subtabs", "tab", route.sub);
     subs.forEach(function (t) { document.getElementById("tab-" + t).hidden = t !== route.sub; });
@@ -1268,9 +1279,9 @@
   }
   document.querySelectorAll("#views button").forEach(function (b) {
     b.addEventListener("click", function () {
-      var v = b.dataset.view, kind = function (x) { return x === "duo" || x === "badges" || x === "records" || x === "cards" || x === "battles" || x === "draft" || x === "meta" ? x : "player"; };
+      var v = b.dataset.view, kind = function (x) { return x === "duo" || x === "badges" || x === "records" || x === "cards" || x === "battles" || x === "draft" || x === "meta" || x === "wrapped" ? x : "player"; };
       var keepSub = kind(v) === kind(route.view) && route.sub;
-      route = { view: v, sub: v === "badges" || v === "records" || v === "cards" || v === "battles" || v === "draft" || v === "meta" ? null : keepSub ? route.sub : (v === "duo" ? "pairs" : "brawlers") };
+      route = { view: v, sub: v === "badges" || v === "records" || v === "cards" || v === "battles" || v === "draft" || v === "meta" || v === "wrapped" ? null : keepSub ? route.sub : (v === "duo" ? "pairs" : "brawlers") };
       show(); writeHash();
     });
   });
@@ -2024,6 +2035,34 @@
   // Games and grades come from battles.json (scripts/poll.py, build_battles), loaded the first
   // time this tab opens. Grades: each game rated like the cards (40-99), then a letter.
   var BL = { data: null, loading: false, shown: 0, list: [], open: {} };
+  // Open one game in the Battle Log (links like #battles/2026-12-02T23:32:03Z, used by Session Wrapped).
+  function focusBattle(t) {
+    BL.focus = BL_FOCUS = null;
+    if (!BL.list || !BL.more) return;
+    var f = document.getElementById("bl-filters");
+    if (BL.list.every(function (g) { return g.time !== t; }) && f) { f.querySelectorAll("select").forEach(function (s) { s.value = ""; }); f.dispatchEvent(new Event("change")); }
+    while (BL.shown < BL.list.length && !document.querySelector('#bl-list .bg[data-k="' + t + '"]')) BL.more();
+    var art = document.querySelector('#bl-list .bg[data-k="' + t + '"]');
+    if (!art) return;
+    if (!art.classList.contains("open")) art.querySelector(".bg-hd").click();
+    setTimeout(function () { art.scrollIntoView({ behavior: "smooth", block: "start" }); art.classList.add("flash"); setTimeout(function () { art.classList.remove("flash"); }, 2200); }, 80);
+  }
+  function openBattle(t) {
+    route = { view: "battles", sub: null };
+    try { history.replaceState(null, "", "#battles/" + t); } catch (e) {}
+    BL.focus = t;
+    show();
+    if (BL.data && BL.more) focusBattle(t);
+  }
+  // Shared with Session Wrapped (wrapped.js): badge/record definitions, medals, names, Battle Log links.
+  window.SiteKit = {
+    ready: function () { return !!data; },
+    badges: function () { return BADGES; },
+    records: function () { return RECORDS; },
+    medal: function (b, size) { return medal(b, size); },
+    names: function () { var o = {}; ((data && data.players) || []).forEach(function (p) { o[p.player] = p.name; }); return o; },
+    openBattle: openBattle
+  };
   var BL_PAGE = 20;
   var STAR_SVG = '<svg class="starm" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#ffd23c" stroke="#7a4b00" stroke-width="1.4" stroke-linejoin="round"/></svg>';
   var GRADE_STATS = [["dmg", "DMG"], ["kil", "KIL"], ["sur", "SUR"], ["sup", "SUP"], ["obj", "OBJ"]];
@@ -2263,6 +2302,7 @@
       "Grades measure how you played, not the result. Medals: records this game still holds (top 3).";
     applyFilters();
     layoutGradeCounts();
+    if (BL.focus || BL_FOCUS) focusBattle(BL.focus || BL_FOCUS);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutGradeCounts);
   }
 
@@ -2282,10 +2322,11 @@
       btns[6].hidden = !data.battleLog;
       btns[7].hidden = !(data.duo && data.battleLog && data.roster);
       btns[8].hidden = !data.roster;
+      btns[9].hidden = !data.battleLog;
       if ((route.view === "partner" && !data.players[1]) || (route.view === "duo" && !data.duo) ||
           (route.view === "badges" && !data.badges) || (route.view === "records" && !data.records) ||
           (route.view === "cards" && !data.cards) || (route.view === "battles" && !data.battleLog) ||
-          (route.view === "draft" && !(data.duo && data.battleLog && data.roster)) || (route.view === "meta" && !data.roster)) route = { view: "me", sub: "brawlers" };
+          (route.view === "draft" && !(data.duo && data.battleLog && data.roster)) || (route.view === "meta" && !data.roster) || (route.view === "wrapped" && !data.battleLog)) route = { view: "me", sub: "brawlers" };
       if (data.duo) renderDuo(data.duo, data.players);
       if (data.badges) renderBadges(data.badges, data.players);
       if (data.records) renderRecords(data.records, data.players);

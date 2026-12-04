@@ -41,6 +41,7 @@ META_DIR = ROOT / "data" / "meta"
 META_STATE = META_DIR / "state.json"
 META_OUT = ROOT / "docs" / "meta.json"
 DRAFT_CONFIG = ROOT / "docs" / "draft-config.json"
+ELO = ROOT / "data" / "elo.json"           # ranked points history (Session Wrapped)
 
 API_BASE = os.environ.get("BS_API_BASE", "https://bsproxy.royaleapi.dev/v1").rstrip("/")
 RANKED_TYPE = "soloRanked"
@@ -231,6 +232,35 @@ def refresh_names(tags, key):
     if ok:
         write_if_changed(NAMES, {"fetchedAt": iso(now_utc()), "names": names, "profiles": profiles})
     return names, profiles
+
+
+def record_elo(tags, key, profiles):
+    """Ranked points for each player, read every run (one small profile call each). A reading is
+    saved only when someone's points changed, so data/elo.json only changes after games.
+    Session Wrapped uses it for points gained or lost. A failed lookup is skipped."""
+    hist = read_json(ELO, {"points": []})
+    points = hist.get("points") or []
+    last = {}
+    for p in points:
+        for t in tags:
+            if p.get(t) is not None:
+                last[t] = p[t]
+    now = {}
+    for tag in tags:
+        try:
+            prof = api_get("/players/%s" % urllib.parse.quote(tag, safe=""), key, attempts=2)
+            if isinstance(prof.get("rankedElo"), int):
+                now[tag] = prof["rankedElo"]
+                if tag in profiles:
+                    for k in ("rankedElo", "rankedRankName", "highestAllTimeRankedElo", "highestAllTimeRankedRankName"):
+                        if prof.get(k) is not None:
+                            profiles[tag][k] = prof[k]
+        except FetchError as e:
+            log("warning", "Ranked points for %s: lookup failed: %s" % (tag, e))
+    if now and any(last.get(t) != v for t, v in now.items()):
+        points.append(dict({"t": iso(now_utc())}, **now))
+        write_if_changed(ELO, {"_help": "Ranked points readings, saved when they change (Session Wrapped).", "points": points})
+        log("notice", "Ranked points: %s" % ", ".join("%s %s" % (t, v) for t, v in now.items()))
 
 
 # ---------- storage ----------
@@ -1692,6 +1722,8 @@ def main():
 
     brawler_list = refresh_brawlers(key).get("items", [])
     names, profiles = refresh_names(tags, key)
+    if key:
+        record_elo(tags, key, profiles)
     # Meta for the Draft Helper: its own try so a problem here never stops the stats.
     try:
         meta_games, n_sampled, meta_new = crawl_meta(key, tags, stores, started)
@@ -1719,6 +1751,9 @@ def main():
     if battles:
         write_if_changed(BATTLES, battles, compact=True)
         stats["battleLog"] = {"games": len(battles["games"]), "grades": battles["grades"]}
+    # Session Wrapped: made on scheduled runs (30+ min after a session) and manual runs.
+    import wrapped
+    wrapped.maybe_wrap(os.environ.get("WRAPPED_TRIGGER", "local"), battles=battles, profiles=profiles, records=stats.get("records"))
 
     old = read_json(STATS, {})
     olds = old.get("players") or []
