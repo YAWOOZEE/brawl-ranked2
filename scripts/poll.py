@@ -757,7 +757,7 @@ def solo_badges(item, team, p):
     star = ((b.get("starPlayer") or {}).get("tag"))
     if result == "defeat" and star and norm_tag(star) == norm_tag(p.get("tag", "")):
         out.append("sga")
-    if heal is not None and heal > 60000:
+    if heal is not None and heal >= 90000:
         out.append("healer")
     if dmg is not None and dmg < 5000:
         out.append("afk")
