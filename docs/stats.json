@@ -2480,7 +2480,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-05T01:15:00Z",
+   "lastChecked": "2026-12-05T03:02:40Z",
    "lastError": null,
    "possibleGaps": 1
   },
@@ -4676,7 +4676,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-05T01:15:00Z",
+   "lastChecked": "2026-12-05T03:02:40Z",
    "lastError": null,
    "possibleGaps": 1
   }
@@ -7422,8 +7422,8 @@
    },
    "healer": {
     "#QUJL8CLUC": 0,
-    "#2QL9URJRV": 4,
-    "randoms": 2
+    "#2QL9URJRV": 2,
+    "randoms": 0
    },
    "afk": {
     "#QUJL8CLUC": 1,
@@ -7479,20 +7479,6 @@
      }
     ],
     "name": null
-   },
-   "healer": {
-    "badge": "healer",
-    "who": "randoms",
-    "time": "2026-12-05T01:11:13Z",
-    "map": "Sneaky Fields",
-    "mode": "brawlBall",
-    "brawlers": [
-     {
-      "id": 16000071,
-      "name": "DOUG"
-     }
-    ],
-    "name": "SRK|Ivan"
    },
    "smooth": {
     "badge": "smooth",
@@ -7582,6 +7568,20 @@
      {
       "id": 16000043,
       "name": "EDGAR"
+     }
+    ],
+    "name": null
+   },
+   "healer": {
+    "badge": "healer",
+    "who": "#2QL9URJRV",
+    "time": "2026-12-04T23:27:07Z",
+    "map": "Pinball Dreams",
+    "mode": "brawlBall",
+    "brawlers": [
+     {
+      "id": 16000020,
+      "name": "FRANK"
      }
     ],
     "name": null
@@ -7789,34 +7789,6 @@
     "name": null
    },
    {
-    "badge": "healer",
-    "who": "randoms",
-    "time": "2026-12-05T01:11:13Z",
-    "map": "Sneaky Fields",
-    "mode": "brawlBall",
-    "brawlers": [
-     {
-      "id": 16000071,
-      "name": "DOUG"
-     }
-    ],
-    "name": "SRK|Ivan"
-   },
-   {
-    "badge": "healer",
-    "who": "randoms",
-    "time": "2026-12-05T01:05:53Z",
-    "map": "Gem Fort",
-    "mode": "gemGrab",
-    "brawlers": [
-     {
-      "id": 16000016,
-      "name": "PAM"
-     }
-    ],
-    "name": "Mochi"
-   },
-   {
     "badge": "smooth",
     "who": "randoms",
     "time": "2026-12-05T00:54:39Z",
@@ -7935,6 +7907,42 @@
      }
     ],
     "name": "Angel"
+   },
+   {
+    "badge": "healer",
+    "who": "#2QL9URJRV",
+    "time": "2026-12-04T23:27:07Z",
+    "map": "Pinball Dreams",
+    "mode": "brawlBall",
+    "brawlers": [
+     {
+      "id": 16000020,
+      "name": "FRANK"
+     }
+    ],
+    "name": null
+   },
+   {
+    "badge": "graveyard",
+    "who": "team",
+    "time": "2026-12-04T23:14:32Z",
+    "map": "Out in the Open",
+    "mode": "knockout",
+    "brawlers": [
+     {
+      "id": 16000043,
+      "name": "EDGAR"
+     },
+     {
+      "id": 16000064,
+      "name": "GRAY"
+     },
+     {
+      "id": 16000046,
+      "name": "BELLE"
+     }
+    ],
+    "name": null
    }
   ],
   "games": 240
