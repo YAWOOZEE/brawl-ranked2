@@ -1,5 +1,533 @@
 [
  {
+  "battleTime": "20261205T003004.000Z",
+  "event": {
+   "id": 15000072,
+   "mode": "heist",
+   "modeId": 2,
+   "map": "Bridge Too Far"
+  },
+  "battle": {
+   "mode": "heist",
+   "type": "soloRanked",
+   "result": "defeat",
+   "duration": 79,
+   "starPlayer": {
+    "tag": "#2R0GGQ8RL8",
+    "name": "Ekio",
+    "brawler": {
+     "id": 16000075,
+     "name": "MICO",
+     "power": 11,
+     "trophies": 13
+    }
+   },
+   "teams": [
+    [
+     {
+      "tag": "#LRPG0VP92",
+      "name": "🪐|slxzzy",
+      "brawler": {
+       "id": 16000005,
+       "name": "SPIKE",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000039,
+       "name": "COLETTE"
+      },
+      "stats": {
+       "kills": 6,
+       "deaths": 1,
+       "damageDealt": 29620,
+       "healing": 7302,
+       "damageTaken": 15822,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 8824
+       }
+      }
+     },
+     {
+      "tag": "#RL0VV2CVL",
+      "name": "╰⁔╯⺐ㅤNISHIKIㅤ→웃",
+      "brawler": {
+       "id": 16000001,
+       "name": "COLT",
+       "power": 11,
+       "trophies": 12
+      },
+      "bannedBrawler": {
+       "id": 16000007,
+       "name": "JESSIE"
+      },
+      "stats": {
+       "kills": 2,
+       "deaths": 1,
+       "damageDealt": 46108,
+       "healing": 1612,
+       "damageTaken": 7812,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 22016
+       }
+      }
+     },
+     {
+      "tag": "#LR0RJLPUR",
+      "name": "weaner67",
+      "brawler": {
+       "id": 16000003,
+       "name": "BROCK",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000019,
+       "name": "PENNY"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 1,
+       "damageDealt": 19632,
+       "healing": 3120,
+       "damageTaken": 10860,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 49160
+       }
+      }
+     }
+    ],
+    [
+     {
+      "tag": "#2QL9URJRV",
+      "name": "cozzlo",
+      "brawler": {
+       "id": 16000043,
+       "name": "EDGAR",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000027,
+       "name": "8-BIT"
+      },
+      "stats": {
+       "kills": 1,
+       "deaths": 3,
+       "damageDealt": 9240,
+       "healing": 7305,
+       "damageTaken": 33115,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 6480
+       }
+      }
+     },
+     {
+      "tag": "#QUJL8CLUC",
+      "name": "YAWOOZEE",
+      "brawler": {
+       "id": 16000089,
+       "name": "MEEPLE",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000007,
+       "name": "JESSIE"
+      },
+      "stats": {
+       "kills": 2,
+       "deaths": 1,
+       "damageDealt": 14652,
+       "healing": 14586,
+       "damageTaken": 24590,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 0
+       }
+      }
+     },
+     {
+      "tag": "#2R0GGQ8RL8",
+      "name": "Ekio",
+      "brawler": {
+       "id": 16000075,
+       "name": "MICO",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000002,
+       "name": "BULL"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 4,
+       "damageDealt": 10602,
+       "healing": 4095,
+       "damageTaken": 37655,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 23028
+       }
+      }
+     }
+    ]
+   ]
+  },
+  "player": "#QUJL8CLUC"
+ },
+ {
+  "battleTime": "20261205T002827.000Z",
+  "event": {
+   "id": 15000072,
+   "mode": "heist",
+   "modeId": 2,
+   "map": "Bridge Too Far"
+  },
+  "battle": {
+   "mode": "heist",
+   "type": "soloRanked",
+   "result": "defeat",
+   "duration": 93,
+   "starPlayer": null,
+   "teams": [
+    [
+     {
+      "tag": "#LRPG0VP92",
+      "name": "🪐|slxzzy",
+      "brawler": {
+       "id": 16000005,
+       "name": "SPIKE",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000039,
+       "name": "COLETTE"
+      },
+      "stats": {
+       "kills": 3,
+       "deaths": 2,
+       "damageDealt": 31404,
+       "healing": 6930,
+       "damageTaken": 18930,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 9456
+       }
+      }
+     },
+     {
+      "tag": "#RL0VV2CVL",
+      "name": "╰⁔╯⺐ㅤNISHIKIㅤ→웃",
+      "brawler": {
+       "id": 16000001,
+       "name": "COLT",
+       "power": 11,
+       "trophies": 12
+      },
+      "bannedBrawler": {
+       "id": 16000007,
+       "name": "JESSIE"
+      },
+      "stats": {
+       "kills": 2,
+       "deaths": 0,
+       "damageDealt": 26800,
+       "healing": 3520,
+       "damageTaken": 7040,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 31156
+       }
+      }
+     },
+     {
+      "tag": "#LR0RJLPUR",
+      "name": "weaner67",
+      "brawler": {
+       "id": 16000003,
+       "name": "BROCK",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000019,
+       "name": "PENNY"
+      },
+      "stats": {
+       "kills": 1,
+       "deaths": 3,
+       "damageDealt": 24162,
+       "healing": 780,
+       "damageTaken": 18780,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 39388
+       }
+      }
+     }
+    ],
+    [
+     {
+      "tag": "#2QL9URJRV",
+      "name": "cozzlo",
+      "brawler": {
+       "id": 16000043,
+       "name": "EDGAR",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000027,
+       "name": "8-BIT"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 2,
+       "damageDealt": 5400,
+       "healing": 18220,
+       "damageTaken": 33020,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 5400
+       }
+      }
+     },
+     {
+      "tag": "#QUJL8CLUC",
+      "name": "YAWOOZEE",
+      "brawler": {
+       "id": 16000089,
+       "name": "MEEPLE",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000007,
+       "name": "JESSIE"
+      },
+      "stats": {
+       "kills": 2,
+       "deaths": 1,
+       "damageDealt": 28130,
+       "healing": 7722,
+       "damageTaken": 17290,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 0
+       }
+      }
+     },
+     {
+      "tag": "#2R0GGQ8RL8",
+      "name": "Ekio",
+      "brawler": {
+       "id": 16000075,
+       "name": "MICO",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000002,
+       "name": "BULL"
+      },
+      "stats": {
+       "kills": 3,
+       "deaths": 3,
+       "damageDealt": 11220,
+       "healing": 11056,
+       "damageTaken": 32056,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 55632
+       }
+      }
+     }
+    ]
+   ]
+  },
+  "player": "#QUJL8CLUC"
+ },
+ {
+  "battleTime": "20261205T002631.000Z",
+  "event": {
+   "id": 15000072,
+   "mode": "heist",
+   "modeId": 2,
+   "map": "Bridge Too Far"
+  },
+  "battle": {
+   "mode": "heist",
+   "type": "soloRanked",
+   "result": "victory",
+   "duration": 78,
+   "starPlayer": null,
+   "teams": [
+    [
+     {
+      "tag": "#LRPG0VP92",
+      "name": "🪐|slxzzy",
+      "brawler": {
+       "id": 16000005,
+       "name": "SPIKE",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000039,
+       "name": "COLETTE"
+      },
+      "stats": {
+       "kills": 2,
+       "deaths": 2,
+       "damageDealt": 32180,
+       "healing": 5142,
+       "damageTaken": 17142,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 0
+       }
+      }
+     },
+     {
+      "tag": "#RL0VV2CVL",
+      "name": "╰⁔╯⺐ㅤNISHIKIㅤ→웃",
+      "brawler": {
+       "id": 16000001,
+       "name": "COLT",
+       "power": 11,
+       "trophies": 12
+      },
+      "bannedBrawler": {
+       "id": 16000007,
+       "name": "JESSIE"
+      },
+      "stats": {
+       "kills": 4,
+       "deaths": 2,
+       "damageDealt": 28378,
+       "healing": 2418,
+       "damageTaken": 20062,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 7632
+       }
+      }
+     },
+     {
+      "tag": "#LR0RJLPUR",
+      "name": "weaner67",
+      "brawler": {
+       "id": 16000003,
+       "name": "BROCK",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000019,
+       "name": "PENNY"
+      },
+      "stats": {
+       "kills": 2,
+       "deaths": 3,
+       "damageDealt": 14833,
+       "healing": 0,
+       "damageTaken": 19000,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 33640
+       }
+      }
+     }
+    ],
+    [
+     {
+      "tag": "#2QL9URJRV",
+      "name": "cozzlo",
+      "brawler": {
+       "id": 16000043,
+       "name": "EDGAR",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000027,
+       "name": "8-BIT"
+      },
+      "stats": {
+       "kills": 3,
+       "deaths": 3,
+       "damageDealt": 15014,
+       "healing": 7028,
+       "damageTaken": 29228,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 16844
+       }
+      }
+     },
+     {
+      "tag": "#QUJL8CLUC",
+      "name": "YAWOOZEE",
+      "brawler": {
+       "id": 16000089,
+       "name": "MEEPLE",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000007,
+       "name": "JESSIE"
+      },
+      "stats": {
+       "kills": 3,
+       "deaths": 1,
+       "damageDealt": 24498,
+       "healing": 7468,
+       "damageTaken": 14068,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 0
+       }
+      }
+     },
+     {
+      "tag": "#2R0GGQ8RL8",
+      "name": "Ekio",
+      "brawler": {
+       "id": 16000075,
+       "name": "MICO",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000002,
+       "name": "BULL"
+      },
+      "stats": {
+       "kills": 1,
+       "deaths": 4,
+       "damageDealt": 16692,
+       "healing": 4095,
+       "damageTaken": 32095,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 63156
+       }
+      }
+     }
+    ]
+   ]
+  },
+  "player": "#QUJL8CLUC"
+ },
+ {
   "battleTime": "20261205T001459.000Z",
   "event": {
    "id": 15000072,
