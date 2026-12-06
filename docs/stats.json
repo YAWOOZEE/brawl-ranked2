@@ -2512,7 +2512,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-06T03:58:13Z",
+   "lastChecked": "2026-12-06T05:05:07Z",
    "lastError": null,
    "possibleGaps": 1
   },
@@ -4748,7 +4748,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-06T03:58:13Z",
+   "lastChecked": "2026-12-06T05:05:07Z",
    "lastError": null,
    "possibleGaps": 1
   }
@@ -8366,7 +8366,7 @@
      "value": 15
     }
    ],
-   "new": true
+   "new": false
   },
   "kills": {
    "top": [
@@ -8670,7 +8670,7 @@
      "value": 9
     }
    ],
-   "new": true
+   "new": false
   },
   "damage": {
    "top": [
@@ -8974,7 +8974,7 @@
      "value": 1080
     }
    ],
-   "new": true
+   "new": false
   },
   "noDeathKills": {
    "top": [
@@ -10762,7 +10762,7 @@
      "value": 21
     }
    ],
-   "new": true
+   "new": false
   },
   "winStreak": {
    "top": [
@@ -11177,14 +11177,14 @@
      "name": "GRIFF"
     },
     "trend": {
-     "dmg": 0,
-     "kil": -1,
+     "dmg": 1,
+     "kil": 0,
      "sup": 1,
      "sur": 0,
-     "obj": 0,
-     "clu": -2,
-     "ovr": -1,
-     "games": 240
+     "obj": -1,
+     "clu": -1,
+     "ovr": 0,
+     "games": 221
     },
     "title": "Gojira",
     "art": null,
@@ -11300,14 +11300,14 @@
      "name": "EDGAR"
     },
     "trend": {
-     "dmg": 0,
-     "kil": 1,
-     "sup": 0,
+     "dmg": 1,
+     "kil": 2,
+     "sup": 1,
      "sur": 0,
-     "obj": 1,
-     "clu": 0,
-     "ovr": 0,
-     "games": 240
+     "obj": 2,
+     "clu": 1,
+     "ovr": 1,
+     "games": 221
     },
     "title": "Gojira",
     "art": null,
