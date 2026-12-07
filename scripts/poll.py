@@ -42,6 +42,7 @@ META_STATE = META_DIR / "state.json"
 META_OUT = ROOT / "docs" / "meta.json"
 DRAFT_CONFIG = ROOT / "docs" / "draft-config.json"
 ELO = ROOT / "data" / "elo.json"           # ranked points history (Session Wrapped)
+RANKED_OUT = ROOT / "docs" / "ranked.json"  # last rank seen in each ranked season (Brawl Pets season eggs)
 
 API_BASE = os.environ.get("BS_API_BASE", "https://bsproxy.royaleapi.dev/v1").rstrip("/")
 RANKED_TYPE = "soloRanked"
@@ -234,6 +235,20 @@ def refresh_names(tags, key):
     return names, profiles
 
 
+def record_seasons(seen):
+    """Keep the latest rank seen in each ranked season per player, so the last reading of a
+    season is where it ended. Brawl Pets reads docs/ranked.json to give season-end eggs."""
+    if not seen:
+        return
+    data = read_json(RANKED_OUT, {})
+    seasons = data.setdefault("seasons", {})
+    for tag, r in seen.items():
+        seasons.setdefault(tag, {})[str(r["season"])] = {"rank": r["rank"], "elo": r["elo"]}
+    data["_help"] = "Latest ranked rank seen in each season, per player. The last reading of a season is where it ended."
+    data["current"] = {tag: r["season"] for tag, r in seen.items()}
+    write_if_changed(RANKED_OUT, data)
+
+
 def record_elo(tags, key, profiles):
     """Ranked points for each player, read every run (one small profile call each). A reading is
     saved only when someone's points changed, so data/elo.json only changes after games.
@@ -245,10 +260,12 @@ def record_elo(tags, key, profiles):
         for t in tags:
             if p.get(t) is not None:
                 last[t] = p[t]
-    now = {}
+    now, seen = {}, {}
     for tag in tags:
         try:
             prof = api_get("/players/%s" % urllib.parse.quote(tag, safe=""), key, attempts=2)
+            if isinstance(prof.get("rankedSeasonId"), int) and prof.get("rankedRankName"):
+                seen[tag] = {"season": prof["rankedSeasonId"], "rank": prof["rankedRankName"], "elo": prof.get("rankedElo")}
             if isinstance(prof.get("rankedElo"), int):
                 now[tag] = prof["rankedElo"]
                 if tag in profiles:
@@ -257,6 +274,7 @@ def record_elo(tags, key, profiles):
                             profiles[tag][k] = prof[k]
         except FetchError as e:
             log("warning", "Ranked points for %s: lookup failed: %s" % (tag, e))
+    record_seasons(seen)
     if now and any(last.get(t) != v for t, v in now.items()):
         points.append(dict({"t": iso(now_utc())}, **now))
         write_if_changed(ELO, {"_help": "Ranked points readings, saved when they change (Session Wrapped).", "points": points})
