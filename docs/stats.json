@@ -2544,7 +2544,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-07T01:44:52Z",
+   "lastChecked": "2026-12-07T02:46:20Z",
    "lastError": null,
    "possibleGaps": 1
   },
@@ -4804,7 +4804,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-07T01:44:52Z",
+   "lastChecked": "2026-12-07T02:46:20Z",
    "lastError": null,
    "possibleGaps": 1
   }
@@ -9320,7 +9320,7 @@
      "value": 7
     }
    ],
-   "new": true
+   "new": false
   },
   "dpkHigh": {
    "top": [
@@ -11376,9 +11376,9 @@
      "sup": 1,
      "sur": -2,
      "obj": 0,
-     "clu": 0,
+     "clu": -1,
      "ovr": 0,
-     "games": 208
+     "games": 196
     },
     "title": "Gojira",
     "art": null,
@@ -11494,14 +11494,14 @@
      "name": "EDGAR"
     },
     "trend": {
-     "dmg": 1,
+     "dmg": 0,
      "kil": 2,
-     "sup": 2,
-     "sur": 1,
-     "obj": 2,
-     "clu": 0,
+     "sup": 3,
+     "sur": 0,
+     "obj": 3,
+     "clu": 1,
      "ovr": 2,
-     "games": 208
+     "games": 196
     },
     "title": "Gojira",
     "art": null,
