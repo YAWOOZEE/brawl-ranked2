@@ -1,0 +1,21 @@
+{
+ "seasons": {
+  "#QUJL8CLUC": {
+   "51": {
+    "rank": "MYTHIC I",
+    "elo": 4987
+   }
+  },
+  "#2QL9URJRV": {
+   "51": {
+    "rank": "MYTHIC I",
+    "elo": 4987
+   }
+  }
+ },
+ "_help": "Latest ranked rank seen in each season, per player. The last reading of a season is where it ended.",
+ "current": {
+  "#QUJL8CLUC": 51,
+  "#2QL9URJRV": 51
+ }
+}
