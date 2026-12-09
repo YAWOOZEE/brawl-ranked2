@@ -1,5 +1,312 @@
 [
  {
+  "battleTime": "20261209T013125.000Z",
+  "event": {
+   "id": 15000368,
+   "mode": "knockout",
+   "modeId": 20,
+   "map": "Belle's Rock"
+  },
+  "battle": {
+   "mode": "knockout",
+   "type": "soloRanked",
+   "result": "victory",
+   "duration": 100,
+   "starPlayer": {
+    "tag": "#2QL9URJRV",
+    "name": "cozzlo",
+    "brawler": {
+     "id": 16000103,
+     "name": "NAJIA",
+     "power": 11,
+     "trophies": 13
+    }
+   },
+   "teams": [
+    [
+     {
+      "tag": "#9VL2VLYY2",
+      "name": "sayu",
+      "brawler": {
+       "id": 16000015,
+       "name": "PIPER",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000100,
+       "name": "GIGI"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 2,
+       "damageDealt": 7133,
+       "healing": 0,
+       "damageTaken": 11200
+      }
+     },
+     {
+      "tag": "#YQ8QVLQGJ",
+      "name": "maxi",
+      "brawler": {
+       "id": 16000047,
+       "name": "SQUEAK",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000075,
+       "name": "MICO"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 2,
+       "damageDealt": 19664,
+       "healing": 8528,
+       "damageTaken": 23728
+      }
+     },
+     {
+      "tag": "#2200CRL80Q",
+      "name": "el pichiss",
+      "brawler": {
+       "id": 16000029,
+       "name": "BEA",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000022,
+       "name": "TICK"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 2,
+       "damageDealt": 17951,
+       "healing": 9728,
+       "damageTaken": 20928
+      }
+     }
+    ],
+    [
+     {
+      "tag": "#2QL9URJRV",
+      "name": "cozzlo",
+      "brawler": {
+       "id": 16000103,
+       "name": "NAJIA",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000049,
+       "name": "BUZZ"
+      },
+      "stats": {
+       "kills": 3,
+       "deaths": 0,
+       "damageDealt": 25408,
+       "healing": 6596,
+       "damageTaken": 7933
+      }
+     },
+     {
+      "tag": "#QUJL8CLUC",
+      "name": "YAWOOZEE",
+      "brawler": {
+       "id": 16000064,
+       "name": "GRAY",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000065,
+       "name": "MANDY"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 0,
+       "damageDealt": 17920,
+       "healing": 8244,
+       "damageTaken": 14755
+      }
+     },
+     {
+      "tag": "#2QGC8URVLU",
+      "name": "Arath",
+      "brawler": {
+       "id": 16000070,
+       "name": "CORDELIUS",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000043,
+       "name": "EDGAR"
+      },
+      "stats": {
+       "kills": 3,
+       "deaths": 0,
+       "damageDealt": 11408,
+       "healing": 20231,
+       "damageTaken": 23420
+      }
+     }
+    ]
+   ]
+  },
+  "player": "#QUJL8CLUC"
+ },
+ {
+  "battleTime": "20261209T012927.000Z",
+  "event": {
+   "id": 15000368,
+   "mode": "knockout",
+   "modeId": 20,
+   "map": "Belle's Rock"
+  },
+  "battle": {
+   "mode": "knockout",
+   "type": "soloRanked",
+   "result": "victory",
+   "duration": 92,
+   "starPlayer": null,
+   "teams": [
+    [
+     {
+      "tag": "#9VL2VLYY2",
+      "name": "sayu",
+      "brawler": {
+       "id": 16000015,
+       "name": "PIPER",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000100,
+       "name": "GIGI"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 2,
+       "damageDealt": 19774,
+       "healing": 2388,
+       "damageTaken": 13588
+      }
+     },
+     {
+      "tag": "#YQ8QVLQGJ",
+      "name": "maxi",
+      "brawler": {
+       "id": 16000047,
+       "name": "SQUEAK",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000075,
+       "name": "MICO"
+      },
+      "stats": {
+       "kills": 1,
+       "deaths": 2,
+       "damageDealt": 16340,
+       "healing": 0,
+       "damageTaken": 15200
+      }
+     },
+     {
+      "tag": "#2200CRL80Q",
+      "name": "el pichiss",
+      "brawler": {
+       "id": 16000029,
+       "name": "BEA",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000022,
+       "name": "TICK"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 2,
+       "damageDealt": 5865,
+       "healing": 5128,
+       "damageTaken": 16328
+      }
+     }
+    ],
+    [
+     {
+      "tag": "#2QL9URJRV",
+      "name": "cozzlo",
+      "brawler": {
+       "id": 16000103,
+       "name": "NAJIA",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000049,
+       "name": "BUZZ"
+      },
+      "stats": {
+       "kills": 1,
+       "deaths": 0,
+       "damageDealt": 19836,
+       "healing": 10196,
+       "damageTaken": 17888
+      }
+     },
+     {
+      "tag": "#QUJL8CLUC",
+      "name": "YAWOOZEE",
+      "brawler": {
+       "id": 16000064,
+       "name": "GRAY",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000065,
+       "name": "MANDY"
+      },
+      "stats": {
+       "kills": 3,
+       "deaths": 0,
+       "damageDealt": 14448,
+       "healing": 8803,
+       "damageTaken": 8803
+      }
+     },
+     {
+      "tag": "#2QGC8URVLU",
+      "name": "Arath",
+      "brawler": {
+       "id": 16000070,
+       "name": "CORDELIUS",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000043,
+       "name": "EDGAR"
+      },
+      "stats": {
+       "kills": 2,
+       "deaths": 1,
+       "damageDealt": 10832,
+       "healing": 8288,
+       "damageTaken": 15288
+      }
+     }
+    ]
+   ]
+  },
+  "player": "#QUJL8CLUC"
+ },
+ {
   "battleTime": "20261209T002728.000Z",
   "event": {
    "id": 15000118,
