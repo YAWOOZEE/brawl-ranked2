@@ -1,5 +1,533 @@
 [
  {
+  "battleTime": "20261209T051851.000Z",
+  "event": {
+   "id": 15000019,
+   "mode": "heist",
+   "modeId": 2,
+   "map": "Safe Zone"
+  },
+  "battle": {
+   "mode": "heist",
+   "type": "soloRanked",
+   "result": "defeat",
+   "duration": 150,
+   "starPlayer": {
+    "tag": "#2RJJGGG2JY",
+    "name": "Mikeee",
+    "brawler": {
+     "id": 16000007,
+     "name": "JESSIE",
+     "power": 11,
+     "trophies": 13
+    }
+   },
+   "teams": [
+    [
+     {
+      "tag": "#LJYC89R0P",
+      "name": "puff",
+      "brawler": {
+       "id": 16000022,
+       "name": "TICK",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000019,
+       "name": "PENNY"
+      },
+      "stats": {
+       "kills": 4,
+       "deaths": 6,
+       "damageDealt": 44840,
+       "healing": 624,
+       "damageTaken": 31744,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 24400
+       }
+      }
+     },
+     {
+      "tag": "#2VG8UV22VJ",
+      "name": "Sweet Chunk",
+      "brawler": {
+       "id": 16000027,
+       "name": "8-BIT",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000075,
+       "name": "MICO"
+      },
+      "stats": {
+       "kills": 7,
+       "deaths": 8,
+       "damageDealt": 45496,
+       "healing": 6084,
+       "damageTaken": 89284,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 11696
+       }
+      }
+     },
+     {
+      "tag": "#2RJJGGG2JY",
+      "name": "Mikeee",
+      "brawler": {
+       "id": 16000007,
+       "name": "JESSIE",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000073,
+       "name": "CHUCK"
+      },
+      "stats": {
+       "kills": 8,
+       "deaths": 6,
+       "damageDealt": 71910,
+       "healing": 8239,
+       "damageTaken": 48919,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 40755
+       }
+      }
+     }
+    ],
+    [
+     {
+      "tag": "#2QL9URJRV",
+      "name": "cozzlo",
+      "brawler": {
+       "id": 16000005,
+       "name": "SPIKE",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000065,
+       "name": "MANDY"
+      },
+      "stats": {
+       "kills": 8,
+       "deaths": 5,
+       "damageDealt": 49866,
+       "healing": 22340,
+       "damageTaken": 55060,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 2160
+       }
+      }
+     },
+     {
+      "tag": "#QUJL8CLUC",
+      "name": "YAWOOZEE",
+      "brawler": {
+       "id": 16000003,
+       "name": "BROCK",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000107,
+       "name": "NORI"
+      },
+      "stats": {
+       "kills": 5,
+       "deaths": 6,
+       "damageDealt": 68790,
+       "healing": 11310,
+       "damageTaken": 52750,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 2320
+       }
+      }
+     },
+     {
+      "tag": "#2Q00PR2VY9",
+      "name": "sxs|cool kid",
+      "brawler": {
+       "id": 16000001,
+       "name": "COLT",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000043,
+       "name": "EDGAR"
+      },
+      "stats": {
+       "kills": 7,
+       "deaths": 8,
+       "damageDealt": 51291,
+       "healing": 4836,
+       "damageTaken": 54436,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 14800
+       }
+      }
+     }
+    ]
+   ]
+  },
+  "player": "#2QL9URJRV"
+ },
+ {
+  "battleTime": "20261209T051603.000Z",
+  "event": {
+   "id": 15000019,
+   "mode": "heist",
+   "modeId": 2,
+   "map": "Safe Zone"
+  },
+  "battle": {
+   "mode": "heist",
+   "type": "soloRanked",
+   "result": "defeat",
+   "duration": 146,
+   "starPlayer": null,
+   "teams": [
+    [
+     {
+      "tag": "#LJYC89R0P",
+      "name": "puff",
+      "brawler": {
+       "id": 16000022,
+       "name": "TICK",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000019,
+       "name": "PENNY"
+      },
+      "stats": {
+       "kills": 6,
+       "deaths": 4,
+       "damageDealt": 43884,
+       "healing": 2496,
+       "damageTaken": 21696,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 23720
+       }
+      }
+     },
+     {
+      "tag": "#2VG8UV22VJ",
+      "name": "Sweet Chunk",
+      "brawler": {
+       "id": 16000027,
+       "name": "8-BIT",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000075,
+       "name": "MICO"
+      },
+      "stats": {
+       "kills": 1,
+       "deaths": 5,
+       "damageDealt": 37372,
+       "healing": 26072,
+       "damageTaken": 81312,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 13642
+       }
+      }
+     },
+     {
+      "tag": "#2RJJGGG2JY",
+      "name": "Mikeee",
+      "brawler": {
+       "id": 16000007,
+       "name": "JESSIE",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000073,
+       "name": "CHUCK"
+      },
+      "stats": {
+       "kills": 7,
+       "deaths": 5,
+       "damageDealt": 73905,
+       "healing": 2703,
+       "damageTaken": 41895,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 42638
+       }
+      }
+     }
+    ],
+    [
+     {
+      "tag": "#2QL9URJRV",
+      "name": "cozzlo",
+      "brawler": {
+       "id": 16000005,
+       "name": "SPIKE",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000065,
+       "name": "MANDY"
+      },
+      "stats": {
+       "kills": 6,
+       "deaths": 3,
+       "damageDealt": 61246,
+       "healing": 31302,
+       "damageTaken": 54687,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 2160
+       }
+      }
+     },
+     {
+      "tag": "#QUJL8CLUC",
+      "name": "YAWOOZEE",
+      "brawler": {
+       "id": 16000003,
+       "name": "BROCK",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000107,
+       "name": "NORI"
+      },
+      "stats": {
+       "kills": 4,
+       "deaths": 3,
+       "damageDealt": 50346,
+       "healing": 26158,
+       "damageTaken": 44158,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 39408
+       }
+      }
+     },
+     {
+      "tag": "#2Q00PR2VY9",
+      "name": "sxs|cool kid",
+      "brawler": {
+       "id": 16000001,
+       "name": "COLT",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000043,
+       "name": "EDGAR"
+      },
+      "stats": {
+       "kills": 4,
+       "deaths": 8,
+       "damageDealt": 33311,
+       "healing": 5642,
+       "damageTaken": 56316,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 21492
+       }
+      }
+     }
+    ]
+   ]
+  },
+  "player": "#2QL9URJRV"
+ },
+ {
+  "battleTime": "20261209T051319.000Z",
+  "event": {
+   "id": 15000019,
+   "mode": "heist",
+   "modeId": 2,
+   "map": "Safe Zone"
+  },
+  "battle": {
+   "mode": "heist",
+   "type": "soloRanked",
+   "result": "victory",
+   "duration": 150,
+   "starPlayer": null,
+   "teams": [
+    [
+     {
+      "tag": "#LJYC89R0P",
+      "name": "puff",
+      "brawler": {
+       "id": 16000022,
+       "name": "TICK",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000019,
+       "name": "PENNY"
+      },
+      "stats": {
+       "kills": 5,
+       "deaths": 5,
+       "damageDealt": 34223,
+       "healing": 5792,
+       "damageTaken": 30800,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 10880
+       }
+      }
+     },
+     {
+      "tag": "#2VG8UV22VJ",
+      "name": "Sweet Chunk",
+      "brawler": {
+       "id": 16000027,
+       "name": "8-BIT",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000075,
+       "name": "MICO"
+      },
+      "stats": {
+       "kills": 3,
+       "deaths": 9,
+       "damageDealt": 28130,
+       "healing": 1800,
+       "damageTaken": 95400,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 17156
+       }
+      }
+     },
+     {
+      "tag": "#2RJJGGG2JY",
+      "name": "Mikeee",
+      "brawler": {
+       "id": 16000007,
+       "name": "JESSIE",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000073,
+       "name": "CHUCK"
+      },
+      "stats": {
+       "kills": 5,
+       "deaths": 8,
+       "damageDealt": 58709,
+       "healing": 6181,
+       "damageTaken": 58981,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 20958
+       }
+      }
+     }
+    ],
+    [
+     {
+      "tag": "#2QL9URJRV",
+      "name": "cozzlo",
+      "brawler": {
+       "id": 16000005,
+       "name": "SPIKE",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000065,
+       "name": "MANDY"
+      },
+      "stats": {
+       "kills": 6,
+       "deaths": 3,
+       "damageDealt": 47622,
+       "healing": 23471,
+       "damageTaken": 41471,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 6388
+       }
+      }
+     },
+     {
+      "tag": "#QUJL8CLUC",
+      "name": "YAWOOZEE",
+      "brawler": {
+       "id": 16000003,
+       "name": "BROCK",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000107,
+       "name": "NORI"
+      },
+      "stats": {
+       "kills": 6,
+       "deaths": 5,
+       "damageDealt": 71522,
+       "healing": 5842,
+       "damageTaken": 40072,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 37304
+       }
+      }
+     },
+     {
+      "tag": "#2Q00PR2VY9",
+      "name": "sxs|cool kid",
+      "brawler": {
+       "id": 16000001,
+       "name": "COLT",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000043,
+       "name": "EDGAR"
+      },
+      "stats": {
+       "kills": 10,
+       "deaths": 5,
+       "damageDealt": 66037,
+       "healing": 8519,
+       "damageTaken": 39519,
+       "modeStat": {
+        "type": "safeDamage",
+        "value": 23576
+       }
+      }
+     }
+    ]
+   ]
+  },
+  "player": "#2QL9URJRV"
+ },
+ {
   "battleTime": "20261209T050815.000Z",
   "event": {
    "id": 15000300,
