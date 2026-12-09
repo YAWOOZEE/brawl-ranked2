@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-09T19:45:45Z",
+ "fetchedAt": "2026-12-09T23:29:54Z",
  "names": {
   "#QUJL8CLUC": "YAWOOZEE",
   "#2QL9URJRV": "cozzlo"
@@ -14,7 +14,7 @@
    "expLevel": 155,
    "fameTierName": "SATURNIAN FAME I",
    "rankedRankName": "MYTHIC I",
-   "rankedElo": 4907,
+   "rankedElo": 4623,
    "highestAllTimeRankedRankName": "MYTHIC II",
    "highestAllTimeRankedElo": 6078,
    "icon": 28001136,
@@ -138,7 +138,7 @@
    "expLevel": 119,
    "fameTierName": "LUNAR FAME III",
    "rankedRankName": "MYTHIC I",
-   "rankedElo": 4901,
+   "rankedElo": 4623,
    "highestAllTimeRankedRankName": "MYTHIC II",
    "highestAllTimeRankedElo": 5827,
    "icon": 28001134,
