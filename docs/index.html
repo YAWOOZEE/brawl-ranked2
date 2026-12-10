@@ -54,6 +54,7 @@
   .stat { min-width: 0; }
   .stat .v { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .stat .l { font-size: 12px; color: var(--muted); }
+  .stat .perday { font-size: 11px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
   .meta { font-size: 12px; color: var(--muted); margin: 8px 2px 20px; }
   .meta .warn { color: var(--bad); }
   /* Tables scroll sideways inside their card when the screen is narrower than the table. */
@@ -728,7 +729,7 @@
   <div id="view-player">
     <div class="summary five">
       <div class="stat"><div class="v" id="wr">–</div><div class="l">Win rate</div></div>
-      <div class="stat"><div class="v" id="games">–</div><div class="l">Ranked games</div></div>
+      <div class="stat"><div class="v" id="games">–</div><div class="l">Ranked games</div><div class="perday" id="perday"></div></div>
       <div class="stat"><div class="v" id="record">–</div><div class="l">W – L</div></div>
       <div class="stat"><div class="v" id="pkd">–</div><div class="l">K/D</div></div>
       <div class="stat"><div class="v" id="pdpk">–</div><div class="l">Damage per kill</div></div>
@@ -2348,6 +2349,14 @@
       var t = s.totals;
       document.getElementById("wr").textContent = fmtPct(pct(t));
       document.getElementById("games").textContent = t.games;
+      // Games per day this season: season games ÷ days since the season started (or since the
+      // site went up, for the season that was already running), counting days with no games.
+      var pd = document.getElementById("perday"), se = s.season;
+      if (se && se.since) {
+        var days = Math.max((Date.now() - Date.parse(se.since)) / 864e5, 1), avg = se.games / days;
+        pd.textContent = (avg >= 10 ? Math.round(avg) : avg.toFixed(1)) + " a day this season";
+        pd.title = se.games + " games in " + days.toFixed(1) + " days since " + new Date(se.since).toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " (Season " + se.id + ")";
+      } else { pd.textContent = ""; pd.title = ""; }
       document.getElementById("record").textContent = t.wins + "–" + t.losses;
       document.getElementById("stars").textContent = fmtPct(star(t));
       document.getElementById("stars").title = starTitle(t);

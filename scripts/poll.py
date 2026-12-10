@@ -42,6 +42,7 @@ META_STATE = META_DIR / "state.json"
 META_OUT = ROOT / "docs" / "meta.json"
 DRAFT_CONFIG = ROOT / "docs" / "draft-config.json"
 ELO = ROOT / "data" / "elo.json"           # ranked points history (Session Wrapped)
+SITE_SEASON, SITE_START = "51", "2026-11-29T03:27:49Z"  # the season running when the site went up
 RANKED_OUT = ROOT / "docs" / "ranked.json"  # last rank seen in each ranked season (Brawl Pets season eggs)
 
 API_BASE = os.environ.get("BS_API_BASE", "https://bsproxy.royaleapi.dev/v1").rstrip("/")
@@ -246,7 +247,26 @@ def record_seasons(seen):
         seasons.setdefault(tag, {})[str(r["season"])] = {"rank": r["rank"], "elo": r["elo"]}
     data["_help"] = "Latest ranked rank seen in each season, per player. The last reading of a season is where it ended."
     data["current"] = {tag: r["season"] for tag, r in seen.items()}
+    # When each season was first seen (games per day this season). Season 51 was already
+    # running when the site went up, so it counts from then.
+    started = data.setdefault("started", {SITE_SEASON: SITE_START})
+    for r in seen.values():
+        started.setdefault(str(r["season"]), iso(now_utc()))
     write_if_changed(RANKED_OUT, data)
+
+
+def season_games(tag, battles):
+    """This season's ranked games for a player and when the season started (as tracked).
+    The page divides by days since then, so stats.json only changes when games do."""
+    data = read_json(RANKED_OUT, {})
+    season = (data.get("current") or {}).get(tag)
+    since = (data.get("started") or {}).get(str(season)) if season is not None else None
+    if not since:
+        return None
+    t0 = parse_iso(since)
+    n = sum(1 for b in battles if parse_battle_time(b["battleTime"]) >= t0 and
+            (b.get("battle") or {}).get("result") in RESULTS and find_me(b, tag))
+    return {"id": season, "since": since, "games": n}
 
 
 def record_elo(tags, key, profiles):
@@ -1757,6 +1777,7 @@ def main():
         ps["lastChecked"] = st.get("lastSuccess")
         ps["lastError"] = st.get("lastError")
         ps["possibleGaps"] = len(st.get("gaps", []))
+        ps["season"] = season_games(tag, stores[tag])
         players.append(ps)
     stats = {"players": players, "roster": [{"id": b["id"], "name": b["name"]} for b in brawler_list]}
     if len(tags) >= 2:
