@@ -2728,9 +2728,14 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-10T00:41:16Z",
+   "lastChecked": "2026-12-10T01:30:21Z",
    "lastError": null,
-   "possibleGaps": 1
+   "possibleGaps": 1,
+   "season": {
+    "id": 51,
+    "since": "2026-11-29T03:27:49Z",
+    "games": 369
+   }
   },
   {
    "player": "#2QL9URJRV",
@@ -5108,9 +5113,14 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-10T00:41:16Z",
+   "lastChecked": "2026-12-10T01:30:21Z",
    "lastError": null,
-   "possibleGaps": 1
+   "possibleGaps": 1,
+   "season": {
+    "id": 51,
+    "since": "2026-11-29T03:27:49Z",
+    "games": 369
+   }
   }
  ],
  "roster": [
