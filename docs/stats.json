@@ -2912,7 +2912,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-12T08:05:56Z",
+   "lastChecked": "2026-12-12T08:27:21Z",
    "lastError": null,
    "possibleGaps": 1,
    "season": {
@@ -5481,7 +5481,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-12T08:05:56Z",
+   "lastChecked": "2026-12-12T08:27:21Z",
    "lastError": null,
    "possibleGaps": 1,
    "season": {
@@ -8875,6 +8875,9 @@
    "superteam": {
     "team": 2
    },
+   "dday": {
+    "team": 5
+   },
    "liability": {
     "#QUJL8CLUC": 0,
     "#2QL9URJRV": 0,
@@ -9170,6 +9173,28 @@
      {
       "id": 16000075,
       "name": "MICO"
+     }
+    ],
+    "name": null
+   },
+   "dday": {
+    "badge": "dday",
+    "who": "team",
+    "time": "2026-12-11T00:08:01Z",
+    "map": "Flaring Phoenix",
+    "mode": "knockout",
+    "brawlers": [
+     {
+      "id": 16000001,
+      "name": "COLT"
+     },
+     {
+      "id": 16000111,
+      "name": "THUNDER FROGS"
+     },
+     {
+      "id": 16000054,
+      "name": "FANG"
      }
     ],
     "name": null
