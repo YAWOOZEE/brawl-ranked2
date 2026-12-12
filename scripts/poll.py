@@ -726,7 +726,7 @@ def build_duo(a, b, stores):
 # and their team. Rules only fire when every stat they need is present (never estimated).
 # Thresholds are mirrored in the badge text on the page (docs/index.html, BADGES).
 
-TEAM_BADGES = ("flawless", "graveyard", "speedrun", "weass", "deathrow", "superteam")
+TEAM_BADGES = ("flawless", "graveyard", "speedrun", "weass", "deathrow", "superteam", "dday")
 SOLO_BADGES = ("liability", "onemanarmy", "dmgdealer", "grim", "charity", "alien", "vulture",
                "bark", "sga", "healer", "afk", "heistking", "squatter", "smooth", "tourist")
 RECENT_BADGES = 12
@@ -851,7 +851,7 @@ def build_badges(tags, stores):
     # Duo games: team badges and the random third's individual badges.
     if len(tags) >= 2:
         a, b = tags[0], tags[1]
-        # Super Team uses the Battle Log grades (same pool and cutoffs).
+        # Super Team and D-Day use the Battle Log grades (same pool and cutoffs).
         gcfg = grade_config()
         gpool, _ = _card_rows(tags, stores)
         gpool_by = _pool_by(gpool)
@@ -872,6 +872,8 @@ def build_badges(tags, stores):
                 grades = [_game_grade(q, mode, dur / 60.0, gpool_by, gcfg) for q in team]
                 if len(grades) == 3 and all(g and g["letter"] == "S" for g in grades):
                     earn("superteam", "team", item, team)
+                if len(grades) == 3 and all(g and g["letter"] == "D" for g in grades):
+                    earn("dday", "team", item, team)
             for q in team:
                 if norm_tag(q.get("tag", "")) not in (a, b):
                     for bid in solo_badges(item, team, q):
