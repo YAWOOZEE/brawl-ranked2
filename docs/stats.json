@@ -2912,7 +2912,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-13T00:28:03Z",
+   "lastChecked": "2026-12-13T02:20:16Z",
    "lastError": null,
    "possibleGaps": 1,
    "season": {
@@ -5481,7 +5481,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-13T00:28:03Z",
+   "lastChecked": "2026-12-13T02:20:16Z",
    "lastError": null,
    "possibleGaps": 1,
    "season": {
@@ -10277,7 +10277,7 @@
      "value": 124691
     }
    ],
-   "new": true
+   "new": false
   },
   "damageLow": {
    "top": [
@@ -12266,7 +12266,7 @@
      "end": "2026-11-30T06:38:51Z"
     }
    ],
-   "new": true
+   "new": false
   },
   "careerStars": {
    "top": [
@@ -12640,9 +12640,9 @@
      "sup": 0,
      "sur": 2,
      "obj": 1,
-     "clu": 8,
+     "clu": 9,
      "ovr": 2,
-     "games": 214
+     "games": 210
     },
     "title": "Gojira",
     "art": null,
@@ -12762,10 +12762,10 @@
      "kil": -1,
      "sup": 1,
      "sur": -1,
-     "obj": -1,
+     "obj": -2,
      "clu": 1,
      "ovr": -1,
-     "games": 214
+     "games": 210
     },
     "title": "Gojira",
     "art": null,
