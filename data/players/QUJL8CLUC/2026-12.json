@@ -1,5 +1,461 @@
 [
  {
+  "battleTime": "20261213T051157.000Z",
+  "event": {
+   "id": 15000548,
+   "mode": "knockout",
+   "modeId": 20,
+   "map": "Out in the Open"
+  },
+  "battle": {
+   "mode": "knockout",
+   "type": "soloRanked",
+   "result": "defeat",
+   "duration": 55,
+   "starPlayer": {
+    "tag": "#98CPLV8R9",
+    "name": "BIG_Ryan",
+    "brawler": {
+     "id": 16000011,
+     "name": "MORTIS",
+     "power": 11,
+     "trophies": 13
+    }
+   },
+   "teams": [
+    [
+     {
+      "tag": "#2QL9URJRV",
+      "name": "cozzlo",
+      "brawler": {
+       "id": 16000103,
+       "name": "NAJIA",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000003,
+       "name": "BROCK"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 2,
+       "damageDealt": 12474,
+       "healing": 1260,
+       "damageTaken": 14860
+      }
+     },
+     {
+      "tag": "#QUJL8CLUC",
+      "name": "YAWOOZEE",
+      "brawler": {
+       "id": 16000031,
+       "name": "MR. P",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000022,
+       "name": "TICK"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 2,
+       "damageDealt": 5788,
+       "healing": 2160,
+       "damageTaken": 16960
+      }
+     },
+     {
+      "tag": "#2L98U99VYY",
+      "name": "compa sebas",
+      "brawler": {
+       "id": 16000041,
+       "name": "LOU",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000006,
+       "name": "BARLEY"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 2,
+       "damageDealt": 13304,
+       "healing": 0,
+       "damageTaken": 14000
+      }
+     }
+    ],
+    [
+     {
+      "tag": "#2VLUCR9UR0",
+      "name": "munyguapeton",
+      "brawler": {
+       "id": 16000061,
+       "name": "GUS",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000110,
+       "name": "VINCE"
+      },
+      "stats": {
+       "kills": 2,
+       "deaths": 0,
+       "damageDealt": 13820,
+       "healing": 2358,
+       "damageTaken": 4564
+      }
+     },
+     {
+      "tag": "#2V9LLG20JL",
+      "name": "crepperxd",
+      "brawler": {
+       "id": 16000107,
+       "name": "NORI",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000043,
+       "name": "EDGAR"
+      },
+      "stats": {
+       "kills": 3,
+       "deaths": 0,
+       "damageDealt": 10930,
+       "healing": 7280,
+       "damageTaken": 12930
+      }
+     },
+     {
+      "tag": "#98CPLV8R9",
+      "name": "BIG_Ryan",
+      "brawler": {
+       "id": 16000011,
+       "name": "MORTIS",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000059,
+       "name": "OTIS"
+      },
+      "stats": {
+       "kills": 1,
+       "deaths": 0,
+       "damageDealt": 21070,
+       "healing": 7642,
+       "damageTaken": 14072
+      }
+     }
+    ]
+   ]
+  },
+  "player": "#QUJL8CLUC"
+ },
+ {
+  "battleTime": "20261213T051044.000Z",
+  "event": {
+   "id": 15000548,
+   "mode": "knockout",
+   "modeId": 20,
+   "map": "Out in the Open"
+  },
+  "battle": {
+   "mode": "knockout",
+   "type": "soloRanked",
+   "result": "victory",
+   "duration": 112,
+   "starPlayer": null,
+   "teams": [
+    [
+     {
+      "tag": "#2QL9URJRV",
+      "name": "cozzlo",
+      "brawler": {
+       "id": 16000103,
+       "name": "NAJIA",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000003,
+       "name": "BROCK"
+      },
+      "stats": {
+       "kills": 2,
+       "deaths": 2,
+       "damageDealt": 22976,
+       "healing": 4870,
+       "damageTaken": 18470
+      }
+     },
+     {
+      "tag": "#QUJL8CLUC",
+      "name": "YAWOOZEE",
+      "brawler": {
+       "id": 16000031,
+       "name": "MR. P",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000022,
+       "name": "TICK"
+      },
+      "stats": {
+       "kills": 2,
+       "deaths": 1,
+       "damageDealt": 40432,
+       "healing": 5673,
+       "damageTaken": 15040
+      }
+     },
+     {
+      "tag": "#2L98U99VYY",
+      "name": "compa sebas",
+      "brawler": {
+       "id": 16000041,
+       "name": "LOU",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000006,
+       "name": "BARLEY"
+      },
+      "stats": {
+       "kills": 3,
+       "deaths": 1,
+       "damageDealt": 31960,
+       "healing": 5726,
+       "damageTaken": 24364
+      }
+     }
+    ],
+    [
+     {
+      "tag": "#2VLUCR9UR0",
+      "name": "munyguapeton",
+      "brawler": {
+       "id": 16000061,
+       "name": "GUS",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000110,
+       "name": "VINCE"
+      },
+      "stats": {
+       "kills": 1,
+       "deaths": 2,
+       "damageDealt": 20408,
+       "healing": 8158,
+       "damageTaken": 23508
+      }
+     },
+     {
+      "tag": "#2V9LLG20JL",
+      "name": "crepperxd",
+      "brawler": {
+       "id": 16000107,
+       "name": "NORI",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000043,
+       "name": "EDGAR"
+      },
+      "stats": {
+       "kills": 1,
+       "deaths": 3,
+       "damageDealt": 12156,
+       "healing": 5290,
+       "damageTaken": 26290
+      }
+     },
+     {
+      "tag": "#98CPLV8R9",
+      "name": "BIG_Ryan",
+      "brawler": {
+       "id": 16000011,
+       "name": "MORTIS",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000059,
+       "name": "OTIS"
+      },
+      "stats": {
+       "kills": 2,
+       "deaths": 2,
+       "damageDealt": 25310,
+       "healing": 21727,
+       "damageTaken": 45570
+      }
+     }
+    ]
+   ]
+  },
+  "player": "#QUJL8CLUC"
+ },
+ {
+  "battleTime": "20261213T050834.000Z",
+  "event": {
+   "id": 15000548,
+   "mode": "knockout",
+   "modeId": 20,
+   "map": "Out in the Open"
+  },
+  "battle": {
+   "mode": "knockout",
+   "type": "soloRanked",
+   "result": "defeat",
+   "duration": 45,
+   "starPlayer": null,
+   "teams": [
+    [
+     {
+      "tag": "#2QL9URJRV",
+      "name": "cozzlo",
+      "brawler": {
+       "id": 16000103,
+       "name": "NAJIA",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000003,
+       "name": "BROCK"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 2,
+       "damageDealt": 10601,
+       "healing": 0,
+       "damageTaken": 13600
+      }
+     },
+     {
+      "tag": "#QUJL8CLUC",
+      "name": "YAWOOZEE",
+      "brawler": {
+       "id": 16000031,
+       "name": "MR. P",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000022,
+       "name": "TICK"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 2,
+       "damageDealt": 7776,
+       "healing": 1443,
+       "damageTaken": 16243
+      }
+     },
+     {
+      "tag": "#2L98U99VYY",
+      "name": "compa sebas",
+      "brawler": {
+       "id": 16000041,
+       "name": "LOU",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000006,
+       "name": "BARLEY"
+      },
+      "stats": {
+       "kills": 0,
+       "deaths": 2,
+       "damageDealt": 5315,
+       "healing": 0,
+       "damageTaken": 14000
+      }
+     }
+    ],
+    [
+     {
+      "tag": "#2VLUCR9UR0",
+      "name": "munyguapeton",
+      "brawler": {
+       "id": 16000061,
+       "name": "GUS",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000110,
+       "name": "VINCE"
+      },
+      "stats": {
+       "kills": 1,
+       "deaths": 0,
+       "damageDealt": 5580,
+       "healing": 620,
+       "damageTaken": 620
+      }
+     },
+     {
+      "tag": "#2V9LLG20JL",
+      "name": "crepperxd",
+      "brawler": {
+       "id": 16000107,
+       "name": "NORI",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000043,
+       "name": "EDGAR"
+      },
+      "stats": {
+       "kills": 1,
+       "deaths": 0,
+       "damageDealt": 8500,
+       "healing": 2460,
+       "damageTaken": 9447
+      }
+     },
+     {
+      "tag": "#98CPLV8R9",
+      "name": "BIG_Ryan",
+      "brawler": {
+       "id": 16000011,
+       "name": "MORTIS",
+       "power": 11,
+       "trophies": 13
+      },
+      "bannedBrawler": {
+       "id": 16000059,
+       "name": "OTIS"
+      },
+      "stats": {
+       "kills": 4,
+       "deaths": 0,
+       "damageDealt": 29763,
+       "healing": 8138,
+       "damageTaken": 13625
+      }
+     }
+    ]
+   ]
+  },
+  "player": "#QUJL8CLUC"
+ },
+ {
   "battleTime": "20261212T080432.000Z",
   "event": {
    "id": 15000368,
