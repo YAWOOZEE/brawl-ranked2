@@ -2913,7 +2913,7 @@
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
    "lastChecked": "2026-12-16T05:58:01Z",
-   "lastError": "2026-12-16T06:54:49Z: HTTP 503 inMaintenance",
+   "lastError": "2026-12-16T07:57:53Z: HTTP 503 inMaintenance",
    "possibleGaps": 1,
    "season": {
     "id": 51,
@@ -5490,7 +5490,7 @@
    "mapsSkipped": 0,
    "name": "cozzlo",
    "lastChecked": "2026-12-16T05:58:01Z",
-   "lastError": "2026-12-16T06:54:49Z: HTTP 503 inMaintenance",
+   "lastError": "2026-12-16T07:57:53Z: HTTP 503 inMaintenance",
    "possibleGaps": 1,
    "season": {
     "id": 51,
@@ -12672,9 +12672,9 @@
      "sup": -1,
      "sur": 3,
      "obj": 4,
-     "clu": 12,
+     "clu": 13,
      "ovr": 3,
-     "games": 118
+     "games": 109
     },
     "title": "Gojira",
     "art": null,
@@ -12791,13 +12791,13 @@
     },
     "trend": {
      "dmg": -2,
-     "kil": -5,
+     "kil": -3,
      "sup": -1,
      "sur": -1,
      "obj": -2,
-     "clu": -1,
+     "clu": -4,
      "ovr": -3,
-     "games": 118
+     "games": 109
     },
     "title": "Gojira",
     "art": null,
