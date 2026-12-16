@@ -1,17 +1,17 @@
 {
  "players": {
   "#QUJL8CLUC": {
-   "consecutiveFailures": 2,
-   "lastError": "2026-12-16T07:57:53Z: HTTP 503 inMaintenance",
-   "lastSuccess": "2026-12-16T05:58:01Z",
+   "consecutiveFailures": 0,
+   "lastError": null,
+   "lastSuccess": "2026-12-16T15:28:58Z",
    "gaps": [
     "20261201T202656.000Z..20261201T202958.000Z"
    ]
   },
   "#2QL9URJRV": {
-   "consecutiveFailures": 2,
-   "lastError": "2026-12-16T07:57:53Z: HTTP 503 inMaintenance",
-   "lastSuccess": "2026-12-16T05:58:01Z",
+   "consecutiveFailures": 0,
+   "lastError": null,
+   "lastSuccess": "2026-12-16T15:28:58Z",
    "gaps": [
     "20261201T202656.000Z..20261201T202958.000Z"
    ]

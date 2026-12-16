@@ -2912,8 +2912,8 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-16T05:58:01Z",
-   "lastError": "2026-12-16T07:57:53Z: HTTP 503 inMaintenance",
+   "lastChecked": "2026-12-16T15:28:58Z",
+   "lastError": null,
    "possibleGaps": 1,
    "season": {
     "id": 51,
@@ -5489,8 +5489,8 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-16T05:58:01Z",
-   "lastError": "2026-12-16T07:57:53Z: HTTP 503 inMaintenance",
+   "lastChecked": "2026-12-16T15:28:58Z",
+   "lastError": null,
    "possibleGaps": 1,
    "season": {
     "id": 51,
