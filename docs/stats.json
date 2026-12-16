@@ -2913,7 +2913,7 @@
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
    "lastChecked": "2026-12-16T05:58:01Z",
-   "lastError": null,
+   "lastError": "2026-12-16T06:54:49Z: HTTP 503 inMaintenance",
    "possibleGaps": 1,
    "season": {
     "id": 51,
@@ -5490,7 +5490,7 @@
    "mapsSkipped": 0,
    "name": "cozzlo",
    "lastChecked": "2026-12-16T05:58:01Z",
-   "lastError": null,
+   "lastError": "2026-12-16T06:54:49Z: HTTP 503 inMaintenance",
    "possibleGaps": 1,
    "season": {
     "id": 51,
@@ -10005,7 +10005,7 @@
      "value": 12
     }
    ],
-   "new": true
+   "new": false
   },
   "deaths": {
    "top": [
@@ -10613,7 +10613,7 @@
      "value": 7
     }
    ],
-   "new": true
+   "new": false
   },
   "dpkHigh": {
    "top": [
@@ -12667,14 +12667,14 @@
      "name": "GRIFF"
     },
     "trend": {
-     "dmg": -1,
+     "dmg": 0,
      "kil": 0,
-     "sup": 0,
-     "sur": 4,
-     "obj": 3,
-     "clu": 11,
+     "sup": -1,
+     "sur": 3,
+     "obj": 4,
+     "clu": 12,
      "ovr": 3,
-     "games": 130
+     "games": 118
     },
     "title": "Gojira",
     "art": null,
@@ -12790,14 +12790,14 @@
      "name": "EDGAR"
     },
     "trend": {
-     "dmg": -1,
-     "kil": -3,
+     "dmg": -2,
+     "kil": -5,
      "sup": -1,
      "sur": -1,
-     "obj": -1,
-     "clu": 1,
-     "ovr": -2,
-     "games": 130
+     "obj": -2,
+     "clu": -1,
+     "ovr": -3,
+     "games": 118
     },
     "title": "Gojira",
     "art": null,
