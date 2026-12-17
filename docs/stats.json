@@ -2912,14 +2912,10 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-17T22:18:45Z",
+   "lastChecked": "2026-12-17T22:52:17Z",
    "lastError": null,
    "possibleGaps": 1,
-   "season": {
-    "id": 51,
-    "since": "2026-11-29T03:27:49Z",
-    "games": 454
-   }
+   "season": null
   },
   {
    "player": "#2QL9URJRV",
@@ -5489,13 +5485,13 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-17T22:18:45Z",
+   "lastChecked": "2026-12-17T22:52:17Z",
    "lastError": null,
    "possibleGaps": 1,
    "season": {
-    "id": 51,
-    "since": "2026-11-29T03:27:49Z",
-    "games": 454
+    "id": 52,
+    "since": "2026-12-17T22:52:21Z",
+    "games": 0
    }
   }
  ],
@@ -12809,10 +12805,11 @@
      "totalPrestigeLevel": 7,
      "expLevel": 119,
      "fameTierName": "LUNAR FAME III",
-     "rankedElo": 0,
+     "rankedElo": 3500,
      "highestAllTimeRankedRankName": "MYTHIC II",
      "highestAllTimeRankedElo": 5827,
-     "icon": 28001134
+     "icon": 28001134,
+     "rankedRankName": "DIAMOND II"
     },
     "skin": "MECHA EDGAR"
    },
