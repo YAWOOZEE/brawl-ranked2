@@ -2912,7 +2912,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-18T00:19:35Z",
+   "lastChecked": "2026-12-18T01:26:45Z",
    "lastError": null,
    "possibleGaps": 1,
    "season": null
@@ -5485,7 +5485,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-18T00:19:35Z",
+   "lastChecked": "2026-12-18T01:26:45Z",
    "lastError": null,
    "possibleGaps": 1,
    "season": {
@@ -12439,7 +12439,7 @@
      "value": 7
     }
    ],
-   "new": true
+   "new": false
   },
   "bWin": {
    "top": [
@@ -12663,14 +12663,14 @@
      "name": "GRIFF"
     },
     "trend": {
-     "dmg": -2,
+     "dmg": -3,
      "kil": 0,
-     "sup": 0,
-     "sur": 3,
-     "obj": 5,
+     "sup": 1,
+     "sur": 4,
+     "obj": 6,
      "clu": 18,
      "ovr": 3,
-     "games": 78
+     "games": 70
     },
     "title": "Gojira",
     "art": null,
@@ -12785,14 +12785,14 @@
      "name": "EDGAR"
     },
     "trend": {
-     "dmg": -3,
-     "kil": -3,
-     "sup": -1,
+     "dmg": -4,
+     "kil": -5,
+     "sup": -3,
      "sur": 0,
-     "obj": -1,
+     "obj": -6,
      "clu": -7,
-     "ovr": -3,
-     "games": 78
+     "ovr": -4,
+     "games": 70
     },
     "title": "Gojira",
     "art": null,
@@ -12805,11 +12805,11 @@
      "totalPrestigeLevel": 7,
      "expLevel": 119,
      "fameTierName": "LUNAR FAME III",
+     "rankedRankName": "DIAMOND II",
      "rankedElo": 3500,
      "highestAllTimeRankedRankName": "MYTHIC II",
      "highestAllTimeRankedElo": 5827,
-     "icon": 28001134,
-     "rankedRankName": "DIAMOND II"
+     "icon": 28001134
     },
     "skin": "MECHA EDGAR"
    },

@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-17T22:18:48Z",
+ "fetchedAt": "2026-12-18T01:26:49Z",
  "names": {
   "#QUJL8CLUC": "YAWOOZEE",
   "#2QL9URJRV": "cozzlo"
@@ -136,7 +136,8 @@
    "totalPrestigeLevel": 7,
    "expLevel": 119,
    "fameTierName": "LUNAR FAME III",
-   "rankedElo": 0,
+   "rankedRankName": "DIAMOND II",
+   "rankedElo": 3500,
    "highestAllTimeRankedRankName": "MYTHIC II",
    "highestAllTimeRankedElo": 5827,
    "icon": 28001134,
