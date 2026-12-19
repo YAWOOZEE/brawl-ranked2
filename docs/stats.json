@@ -2912,7 +2912,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-19T06:49:52Z",
+   "lastChecked": "2026-12-19T07:35:37Z",
    "lastError": null,
    "possibleGaps": 1,
    "season": null
@@ -5485,7 +5485,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-19T06:49:52Z",
+   "lastChecked": "2026-12-19T07:35:37Z",
    "lastError": null,
    "possibleGaps": 1,
    "season": {
@@ -9697,7 +9697,7 @@
      "value": 58
     }
    ],
-   "new": true
+   "new": false
   },
   "stars": {
    "top": [
@@ -11962,7 +11962,7 @@
      "value": 58
     }
    ],
-   "new": true
+   "new": false
   },
   "fastLoss": {
    "top": [
@@ -12377,7 +12377,7 @@
      "value": 2.0469
     }
    ],
-   "new": true
+   "new": false
   },
   "bStars": {
    "top": [
@@ -12663,14 +12663,14 @@
      "name": "GRIFF"
     },
     "trend": {
-     "dmg": -6,
+     "dmg": -8,
      "kil": 2,
-     "sup": 0,
-     "sur": 5,
-     "obj": 2,
-     "clu": 3,
-     "ovr": 1,
-     "games": 21
+     "sup": -1,
+     "sur": -2,
+     "obj": -7,
+     "clu": -16,
+     "ovr": -4,
+     "games": 13
     },
     "title": "Gojira",
     "art": null,
@@ -12785,14 +12785,14 @@
      "name": "EDGAR"
     },
     "trend": {
-     "dmg": -9,
+     "dmg": -8,
      "kil": -14,
-     "sup": 3,
-     "sur": -4,
-     "obj": -11,
+     "sup": -5,
+     "sur": -9,
+     "obj": -14,
      "clu": -7,
-     "ovr": -8,
-     "games": 21
+     "ovr": -10,
+     "games": 13
     },
     "title": "Gojira",
     "art": null,
