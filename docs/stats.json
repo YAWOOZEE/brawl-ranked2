@@ -2912,7 +2912,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-19T00:18:51Z",
+   "lastChecked": "2026-12-19T01:25:17Z",
    "lastError": null,
    "possibleGaps": 1,
    "season": null
@@ -5485,7 +5485,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-19T00:18:51Z",
+   "lastChecked": "2026-12-19T01:25:17Z",
    "lastError": null,
    "possibleGaps": 1,
    "season": {
@@ -12663,14 +12663,14 @@
      "name": "GRIFF"
     },
     "trend": {
-     "dmg": -5,
-     "kil": 1,
-     "sup": 3,
-     "sur": 5,
-     "obj": 8,
-     "clu": 18,
+     "dmg": -4,
+     "kil": 3,
+     "sup": 5,
+     "sur": 3,
+     "obj": 6,
+     "clu": 13,
      "ovr": 4,
-     "games": 51
+     "games": 42
     },
     "title": "Gojira",
     "art": null,
@@ -12788,11 +12788,11 @@
      "dmg": -5,
      "kil": -7,
      "sup": -3,
-     "sur": -2,
-     "obj": -5,
+     "sur": -4,
+     "obj": -7,
      "clu": -7,
-     "ovr": -5,
-     "games": 51
+     "ovr": -6,
+     "games": 42
     },
     "title": "Gojira",
     "art": null,
