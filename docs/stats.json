@@ -2912,7 +2912,7 @@
    ],
    "mapsSkipped": 0,
    "name": "YAWOOZEE",
-   "lastChecked": "2026-12-20T05:11:49Z",
+   "lastChecked": "2026-12-20T05:53:03Z",
    "lastError": null,
    "possibleGaps": 1,
    "season": null
@@ -5485,7 +5485,7 @@
    ],
    "mapsSkipped": 0,
    "name": "cozzlo",
-   "lastChecked": "2026-12-20T05:11:49Z",
+   "lastChecked": "2026-12-20T05:53:03Z",
    "lastError": null,
    "possibleGaps": 1,
    "season": {
@@ -12563,7 +12563,7 @@
      "value": 16934.4
     }
    ],
-   "new": true
+   "new": false
   }
  },
  "cards": {
