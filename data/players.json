@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-20T15:25:05Z",
+ "fetchedAt": "2026-12-20T19:05:57Z",
  "names": {
   "#QUJL8CLUC": "YAWOOZEE",
   "#2QL9URJRV": "cozzlo"
@@ -13,7 +13,8 @@
    "totalPrestigeLevel": 23,
    "expLevel": 155,
    "fameTierName": "SATURNIAN FAME I",
-   "rankedElo": 0,
+   "rankedRankName": "DIAMOND II",
+   "rankedElo": 3500,
    "highestAllTimeRankedRankName": "MYTHIC II",
    "highestAllTimeRankedElo": 6078,
    "icon": 28001136,

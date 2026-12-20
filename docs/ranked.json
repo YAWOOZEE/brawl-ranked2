@@ -4,6 +4,10 @@
    "51": {
     "rank": "MYTHIC I",
     "elo": 4575
+   },
+   "52": {
+    "rank": "DIAMOND II",
+    "elo": 3500
    }
   },
   "#2QL9URJRV": {
@@ -19,6 +23,7 @@
  },
  "_help": "Latest ranked rank seen in each season, per player. The last reading of a season is where it ended.",
  "current": {
+  "#QUJL8CLUC": 52,
   "#2QL9URJRV": 52
  },
  "started": {
